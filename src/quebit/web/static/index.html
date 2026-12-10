@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueBit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <script>
+    // Apply the theme before first paint so the page never flashes.
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("quebit-theme"); } catch (e) {}
+      var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a class="brand" href="#/compiler">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2.2" fill="currentColor"/><circle cx="18" cy="17" r="2.2" fill="currentColor"/><path d="M6 7h8a4 4 0 0 1 4 4v6"/></svg>
+          </span>
+          <span class="brand-text"><strong>QueBit</strong><small>Quantum circuit compiler</small></span>
+        </a>
+      </div>
+      <nav class="sidebar-content" id="nav"></nav>
+      <div class="sidebar-footer">
+        <button class="menu-button" id="theme-toggle" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <span id="theme-label">Dark theme</span>
+        </button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="inset">
+      <header class="topbar">
+        <button class="icon-button" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <span class="topbar-rule"></span>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      </header>
+      <div class="scroll">
+        <div class="page" id="page"></div>
+      </div>
+    </main>
+  </div>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
