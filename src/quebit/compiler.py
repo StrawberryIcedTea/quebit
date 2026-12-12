@@ -21,8 +21,15 @@ from quebit.circuit import Circuit, Gate
 class Chip:
     """Physical qubits 0..num_qubits-1 and the pairs that can interact."""
 
-    def __init__(self, num_qubits: int, connections: list[tuple[int, int]]):
+    def __init__(
+        self,
+        num_qubits: int,
+        connections: list[tuple[int, int]],
+        positions: list[tuple[float, float]] | None = None,
+    ):
         self.num_qubits = num_qubits
+        self.positions = positions  # where to draw each qubit, for shapes that need it
+        self._distances: list[list[int]] | None = None
         self.neighbours: dict[int, list[int]] = {q: [] for q in range(num_qubits)}
         for a, b in connections:
             self.neighbours[a].append(b)
@@ -55,12 +62,66 @@ class Chip:
         """Every pair connected (trapped-ion style): nothing ever needs routing."""
         return cls(n, [(a, b) for a in range(n) for b in range(a + 1, n)])
 
+    @classmethod
+    def heavy_hex(cls, rows: int, width: int) -> "Chip":
+        """The layout style of IBM's current chips: sparse, so errors spread less.
+
+        `rows` long rows of `width` qubits each. Neighbouring rows are joined
+        only through single "bridge" qubits, one every fourth column, with the
+        bridges shifted by two columns on alternate gaps. No qubit has more
+        than 3 neighbours. Qubits are numbered row, then the bridges below it,
+        then the next row, the way IBM numbers them.
+
+            0 - 1 - 2 - 3 - 4 - 5 - 6
+            |               |
+            7               8
+            |               |
+            9 - 10- 11- 12- 13- 14- 15
+        """
+        connections: list[tuple[int, int]] = []
+        positions: list[tuple[float, float]] = []
+        row_start: list[int] = []
+        bridges: list[list[tuple[int, int]]] = []  # per gap: (column, qubit)
+        count = 0
+        for r in range(rows):
+            row_start.append(count)
+            connections += [(count + c, count + c + 1) for c in range(width - 1)]
+            positions += [(c, 2 * r) for c in range(width)]
+            count += width
+            if r < rows - 1:
+                columns = range(0 if r % 2 == 0 else 2, width, 4)
+                bridges.append([(c, count + i) for i, c in enumerate(columns)])
+                positions += [(c, 2 * r + 1) for c in columns]
+                count += len(columns)
+        for r, gap in enumerate(bridges):
+            for column, qubit in gap:
+                connections += [(row_start[r] + column, qubit), (qubit, row_start[r + 1] + column)]
+        return cls(count, connections, positions)
+
     @property
     def connections(self) -> list[tuple[int, int]]:
         return [(a, b) for a in self.neighbours for b in self.neighbours[a] if a < b]
 
     def connected(self, a: int, b: int) -> bool:
         return b in self.neighbours[a]
+
+    def distances(self) -> list[list[int]]:
+        """distances()[a][b] = fewest connections to cross from a to b. Worked out once, then kept."""
+        if self._distances is None:
+            table = []
+            for start in range(self.num_qubits):
+                row = [self.num_qubits] * self.num_qubits  # stays this large if unreachable
+                row[start] = 0
+                queue = deque([start])
+                while queue:
+                    here = queue.popleft()
+                    for nxt in self.neighbours[here]:
+                        if row[nxt] > row[here] + 1:
+                            row[nxt] = row[here] + 1
+                            queue.append(nxt)
+                table.append(row)
+            self._distances = table
+        return self._distances
 
     def shortest_path(self, start: int, end: int) -> list[int]:
         """Physical qubits from start to end inclusive (breadth-first search)."""
@@ -123,6 +184,9 @@ class Routed:
     inserted: list[bool] = field(default_factory=list)  # per gate: True if the router added it
     start: list[int] = field(default_factory=list)  # placement[program_qubit] at the START
     source: Circuit = field(default_factory=list)  # the circuit the router was given
+    # Per gate, in words: the original gate it is, or for a SWAP what it was added for.
+    # Routers that keep the gates in order can leave this empty.
+    serves: list[str] = field(default_factory=list)
 
 
 def route(circuit: Circuit, chip: Chip, placement: list[int] | None = None) -> Routed:

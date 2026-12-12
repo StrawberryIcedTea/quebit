@@ -14,7 +14,7 @@ from quebit import models
 from quebit.compiler import Chip
 from quebit.verify import MAX_SIMULATED_QUBITS, equivalent, legal
 
-MAX_QUBITS = 36
+MAX_QUBITS = 128
 
 
 def build_chip(spec: dict) -> tuple[Chip, dict]:
@@ -25,6 +25,14 @@ def build_chip(spec: dict) -> tuple[Chip, dict]:
             raise ValueError(f"grid must have between 1 and {MAX_QUBITS} qubits")
         chip = Chip.grid(rows, cols)
         return chip, {"shape": shape, "n": chip.num_qubits, "rows": rows, "cols": cols}
+    if shape == "heavyhex":
+        rows, width = int(spec["rows"]), int(spec["cols"])
+        if rows < 1 or width < 2:
+            raise ValueError("a heavy-hex chip needs at least 1 row of 2 qubits")
+        chip = Chip.heavy_hex(rows, width)
+        if chip.num_qubits > MAX_QUBITS:
+            raise ValueError(f"that heavy-hex chip has {chip.num_qubits} qubits; the limit is {MAX_QUBITS}")
+        return chip, {"shape": shape, "n": chip.num_qubits, "rows": rows, "cols": width, "positions": chip.positions}
     n = int(spec["n"])
     if not 2 <= n <= MAX_QUBITS:
         raise ValueError(f"chip must have between 2 and {MAX_QUBITS} qubits")
@@ -44,7 +52,7 @@ def routing_trace(routed) -> dict:
     where = list(start)
     steps = []
     source = 0  # index into `tidy` of the gate currently being served
-    for gate, inserted in zip(routed.circuit, routed.inserted):
+    for index, (gate, inserted) in enumerate(zip(routed.circuit, routed.inserted)):
         if inserted:
             a, b = gate.qubits
             where = [b if p == a else a if p == b else p for p in where]
@@ -53,7 +61,7 @@ def routing_trace(routed) -> dict:
                 "name": gate.name,
                 "qubits": list(gate.qubits),
                 "inserted": inserted,
-                "serves": str(tidy[source]),
+                "serves": routed.serves[index] if routed.serves else str(tidy[source]),
                 "placement": list(where),
             }
         )

@@ -172,3 +172,15 @@ def test_compiled_circuit_matches_original(chip, seed, needs_simulator):
     expected = simulate(circuit, n, start)
     actual = to_program_order(simulate(compiled.circuit, n, start), compiled.placement)
     np.testing.assert_allclose(actual, expected, atol=1e-10)
+
+
+def test_heavy_hex_chip_has_bridges_and_at_most_three_neighbours():
+    chip = Chip.heavy_hex(2, 7)
+    assert chip.num_qubits == 16
+    assert chip.connected(0, 7) and chip.connected(7, 9) and chip.connected(4, 8) and chip.connected(8, 13)
+    assert not chip.connected(0, 9)
+    for rows, width, expected in [(3, 9, 32), (5, 11, 67), (7, 15, 129)]:
+        big = Chip.heavy_hex(rows, width)
+        assert big.num_qubits == expected == len(big.positions)
+        assert max(len(n) for n in big.neighbours.values()) == 3
+        assert len(big.shortest_path(0, big.num_qubits - 1)) > 1  # connected

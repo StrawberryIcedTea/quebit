@@ -24,7 +24,7 @@ from quebit.circuit import Circuit, Gate, depth, two_qubit_count
 from quebit.compiler import Chip
 from quebit.verify import equivalent, legal
 
-SUITE_VERSION = 1
+SUITE_VERSION = 2  # 2: added 32 and 64 qubit cases and heavy-hex chips (was 24 cases, now 66)
 DEFAULT_DATA_DIR = Path("benchmarks")
 
 # --- circuit families -------------------------------------------------------
@@ -91,11 +91,20 @@ FAMILIES = {
     "random": ("Random", random_circuit),
 }
 
+# (circuit qubits, chip name) -> chip. The heavy-hex chip for 64-qubit circuits
+# has 67 qubits: a circuit smaller than its chip is the normal case on real hardware.
 CHIPS = {
     (8, "line"): lambda: Chip.line(8),
     (8, "grid"): lambda: Chip.grid(2, 4),
     (16, "line"): lambda: Chip.line(16),
     (16, "grid"): lambda: Chip.grid(4, 4),
+    (16, "heavyhex"): lambda: Chip.heavy_hex(2, 7),
+    (32, "line"): lambda: Chip.line(32),
+    (32, "grid"): lambda: Chip.grid(4, 8),
+    (32, "heavyhex"): lambda: Chip.heavy_hex(3, 9),
+    (64, "line"): lambda: Chip.line(64),
+    (64, "grid"): lambda: Chip.grid(8, 8),
+    (64, "heavyhex"): lambda: Chip.heavy_hex(5, 11),
 }
 
 
