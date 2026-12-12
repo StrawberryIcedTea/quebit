@@ -30,7 +30,7 @@ def test_depth_runs_independent_gates_in_parallel():
 
 def test_every_benchmark_case_compiles_to_a_legal_circuit():
     cases = suite()
-    assert len(cases) == 24 and len({case.id for case in cases}) == 24
+    assert len(cases) == 66 and len({case.id for case in cases}) == 66
     for case in cases:
         result = run_case(case)
         assert result["legal"], case.id
@@ -94,3 +94,69 @@ def test_worker_reports_the_model_and_where_the_router_ran():
     assert out["trace"]["start"] == [0, 1, 2]
     with pytest.raises(ValueError, match="unknown model"):
         compile_request({"text": "cx 0, 1", "chip": {"shape": "line", "n": 3}, "model": "nope"})
+
+
+# --- chunk router -----------------------------------------------------------
+
+
+def test_chunk_router_output_fits_the_chip_and_keeps_every_gate():
+    from quebit.bench import random_circuit
+    from quebit.chunk_router import route_chunked
+    from quebit.compiler import Chip
+    from quebit.verify import legal
+
+    for chip in (Chip.line(7), Chip.grid(2, 4), Chip.ring(6), Chip.star(6), Chip.heavy_hex(2, 7)):
+        circuit = random_circuit(chip.num_qubits, 80, seed=3)
+        routed = route_chunked(circuit, chip)
+        assert legal(routed.circuit, chip)
+        kept = [gate for gate, added in zip(routed.circuit, routed.inserted) if not added]
+        assert sorted(gate.name for gate in kept) == sorted(gate.name for gate in circuit)
+        assert sorted(routed.placement) == list(range(chip.num_qubits))
+        assert len(routed.serves) == len(routed.circuit)
+
+
+def test_chunk_router_adds_nothing_when_nothing_is_blocked():
+    from quebit.bench import ghz_chain
+    from quebit.chunk_router import route_chunked
+    from quebit.compiler import Chip
+
+    routed = route_chunked(ghz_chain(8), Chip.line(8))
+    assert routed.circuit == ghz_chain(8) and not any(routed.inserted)
+
+
+def test_chunk_model_is_correct_on_small_circuits():
+    """Simulates, so it is skipped until sim.apply_gate is written."""
+    from quebit import models
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+    from quebit.verify import equivalent
+
+    for seed in range(5):
+        for chip in (Chip.line(6), Chip.grid(2, 3), Chip.star(5)):
+            circuit = random_circuit(chip.num_qubits, 40, seed)
+            result = equivalent(circuit, models.get("chunk").compile(circuit, chip), chip)
+            if result is None:
+                pytest.skip("sim.apply_gate is not written yet")
+            assert result is True
+
+
+def test_worker_traces_the_chunk_model():
+    out = compile_request({"text": "cx 0, 3\ncx 1, 2\ncx 0, 2", "chip": {"shape": "line", "n": 4}, "model": "chunk"})
+    assert out["summary"]["legal"]
+    assert out["stages"][out["routed_stage"]]["name"] == "Routed in chunks"
+    swaps = [s for s in out["trace"]["steps"] if s["inserted"]]
+    assert swaps and "in the chunk" in swaps[0]["serves"]
+    assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
+
+
+def test_adaptive_model_is_never_worse_than_naive_or_the_fixed_chunk():
+    from quebit import models
+    from quebit.bench import all_pairs, bernstein_vazirani, random_circuit
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+    from quebit.verify import legal
+
+    for circuit, chip in [(all_pairs(8), Chip.grid(2, 4)), (bernstein_vazirani(8), Chip.line(8)), (random_circuit(8, 60, 1), Chip.heavy_hex(2, 7))]:
+        count = {key: two_qubit_count(models.get(key).compile(circuit, chip).circuit) for key in ("naive", "chunk", "adaptive")}
+        assert count["adaptive"] <= min(count["naive"], count["chunk"])
+        assert legal(models.get("adaptive").compile(circuit, chip).circuit, chip)

@@ -50,6 +50,30 @@ const PRESETS = [
     chip: { shape: "grid", rows: 2, cols: 4 },
     text: [...range(8).map((q) => `h ${q}`), ...range(8).map((i) => `cz ${i}, ${(i + 1) % 8}`), ...range(4).map((i) => `cz ${i}, ${i + 4}`)].join("\n"),
   },
+  {
+    key: "fanout32",
+    label: "GHZ fan-out (32 qubits, heavy-hex)",
+    chip: { shape: "heavyhex", rows: 3, cols: 9 },
+    text: "h 0\n" + range(31).map((i) => `cx 0, ${i + 1}`).join("\n"),
+  },
+  {
+    key: "qaoa32",
+    label: "QAOA pattern (32 qubits, 4 x 8 grid)",
+    chip: { shape: "grid", rows: 4, cols: 8 },
+    text: [...range(32).map((q) => `h ${q}`), ...range(32).map((i) => `cz ${i}, ${(i + 1) % 32}`), ...range(16).map((i) => `cz ${i}, ${i + 16}`)].join("\n"),
+  },
+  {
+    key: "bv64",
+    label: "Bernstein-Vazirani (64 qubits, 8 x 8 grid)",
+    chip: { shape: "grid", rows: 8, cols: 8 },
+    text: ["x 63", ...range(64).map((q) => `h ${q}`), ...range(63).map((q) => `cx ${q}, 63`), ...range(64).map((q) => `h ${q}`)].join("\n"),
+  },
+  {
+    key: "qaoa64",
+    label: "QAOA pattern (64 qubits, 67-qubit heavy-hex)",
+    chip: { shape: "heavyhex", rows: 5, cols: 11 },
+    text: [...range(64).map((q) => `h ${q}`), ...range(64).map((i) => `cz ${i}, ${(i + 1) % 64}`), ...range(32).map((i) => `cz ${i}, ${i + 32}`)].join("\n"),
+  },
 ];
 
 // --- state ---------------------------------------------------------------------
@@ -153,6 +177,16 @@ function selectBenchModel(key) {
 async function loadBench() {
   try {
     const [bench] = await Promise.all([api("/api/benchmarks"), loadModels()]);
+    // Totals from different versions of the suite cannot be compared, so only
+    // runs of the newest version are shown. Older ones stay in runs.json.
+    const version = Math.max(0, ...bench.runs.map((r) => r.suite_version || 1));
+    bench.suite_version = version;
+    bench.older = bench.runs.filter((r) => (r.suite_version || 1) !== version).length;
+    bench.runs = bench.runs.filter((r) => (r.suite_version || 1) === version);
+    if (bench.baselines && bench.baselines.suite_version !== version) {
+      bench.stale = bench.baselines.suite_version;
+      bench.baselines = null;
+    }
     state.bench = bench;
     state.benchError = null;
     const runs = state.bench.runs, models = allModels();
@@ -262,18 +296,29 @@ function statCard({ label, value, badge = "", foot = "", hint = "" }) {
     ${foot ? `<div class="stat-foot">${foot}</div>` : ""}${hint ? `<div class="stat-hint">${hint}</div>` : ""}</div>`;
 }
 
+const SHAPES = { line: "Line", ring: "Ring", grid: "Grid", heavyhex: "Heavy-hex (IBM style)", star: "Star", full: "Fully connected" };
+
+// Smallest heavy-hex chip, of a few standard proportions, with at least n qubits.
+function heavyHexFor(n) {
+  const size = (rows, cols) => rows * cols + range(rows - 1).reduce((sum, r) => sum + Math.ceil((cols - (r % 2 ? 2 : 0)) / 4), 0);
+  const options = [[2, 7], [3, 9], [4, 11], [5, 11], [6, 13], [7, 15]];
+  const [rows, cols] = options.find(([r, c]) => size(r, c) >= n) || options[options.length - 1];
+  return { shape: "heavyhex", rows, cols };
+}
+
 function chipLabel(chip) {
-  const names = { line: "Line", ring: "Ring", grid: "Grid", star: "Star", full: "Fully connected" };
-  return chip.shape === "grid" ? `Grid ${chip.rows} × ${chip.cols}` : `${names[chip.shape]}, ${chip.n} qubits`;
+  if (chip.shape === "grid") return `Grid ${chip.rows} × ${chip.cols}`;
+  if (chip.shape === "heavyhex") return `Heavy-hex, ${chip.rows} rows of ${chip.cols}, ${chip.n} qubits`;
+  return `${SHAPES[chip.shape]}, ${chip.n} qubits`;
 }
 
 function sourceControls() {
   const c = state.chip;
   const size =
-    c.shape === "grid"
-      ? `<label class="label">Rows<input class="field" type="number" min="1" max="6" value="${c.rows}" data-bind="rows"></label>
-         <label class="label">Columns<input class="field" type="number" min="1" max="6" value="${c.cols}" data-bind="cols"></label>`
-      : `<label class="label">Qubits<input class="field" type="number" min="2" max="36" value="${c.n}" data-bind="n"></label>`;
+    c.shape === "grid" || c.shape === "heavyhex"
+      ? `<label class="label">Rows<input class="field" type="number" min="1" max="16" value="${c.rows}" data-bind="rows"></label>
+         <label class="label">${c.shape === "grid" ? "Columns" : "Qubits per row"}<input class="field" type="number" min="${c.shape === "grid" ? 1 : 2}" max="32" value="${c.cols}" data-bind="cols"></label>`
+      : `<label class="label">Qubits<input class="field" type="number" min="2" max="128" value="${c.n}" data-bind="n"></label>`;
   const models = state.models || [{ key: state.model, name: state.model, description: "" }];
   const current = models.find((m) => m.key === state.model);
   return `<label class="label">Model
@@ -288,7 +333,7 @@ function sourceControls() {
     <div class="row">
       <label class="label">Chip shape
         <select class="field" data-bind="shape">
-          ${["line", "ring", "grid", "star", "full"].map((s) => `<option value="${s}" ${s === c.shape ? "selected" : ""}>${{ line: "Line", ring: "Ring", grid: "Grid", star: "Star", full: "Fully connected" }[s]}</option>`).join("")}
+          ${Object.keys(SHAPES).map((s) => `<option value="${s}" ${s === c.shape ? "selected" : ""}>${SHAPES[s]}</option>`).join("")}
         </select></label>
       ${size}
     </div>`;
@@ -400,9 +445,11 @@ function compilerPage() {
 // --- page: routing ---------------------------------------------------------------
 
 function chipPositions(chip) {
-  const S = 76, n = chip.n;
+  const n = chip.n, S = n > 40 ? 60 : 76;
   let points;
-  if (chip.shape === "grid") {
+  if (chip.positions) {
+    points = chip.positions.map(([px, py]) => [px * S, py * S]);
+  } else if (chip.shape === "grid") {
     points = range(n).map((i) => [(i % chip.cols) * S, Math.floor(i / chip.cols) * S]);
   } else if (chip.shape === "line") {
     const per = Math.min(n, 10); // long lines snake back and forth
@@ -436,6 +483,8 @@ function drawChip(result) {
     .join("");
   return `<svg id="chip-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Chip layout with the current position of each program qubit">${edges}${sites}${tokens}</svg>`;
 }
+
+const STEP_LIST_LIMIT = 1500;
 
 function routingPage() {
   const r = state.result;
@@ -471,12 +520,14 @@ function routingPage() {
         <div class="steps" id="steps">
           <button class="step" data-action="step" data-i="0"><span class="n">0</span><span class="badge outline">Start</span><span class="why">Starting placement</span></button>
           ${steps
+            .slice(0, STEP_LIST_LIMIT)
             .map(
               (s, i) => `<button class="step" data-action="step" data-i="${i + 1}"><span class="n">${i + 1}</span>
                 ${s.inserted ? '<span class="badge warning">SWAP</span>' : '<span class="badge info">Gate</span>'}
                 <span class="why"><span class="what">${esc(gateText(s))}</span>${s.inserted ? `<span class="for">for ${esc(s.serves)}</span>` : ""}</span></button>`,
             )
             .join("")}
+          ${steps.length > STEP_LIST_LIMIT ? `<p class="card-note" style="padding:0.75rem 1rem">Listing the first ${fmt(STEP_LIST_LIMIT)} of ${fmt(steps.length)} steps. The slider and Play still cover all of them.</p>` : ""}
         </div>
       </div>
     </div>`;
@@ -505,7 +556,7 @@ function updateRouting() {
       if (edge) edge.classList.add(kind);
     }
     const where = step.qubits.map((p) => "p" + p).join(" and ");
-    if (step.inserted) words = `<b>SWAP on ${where}.</b> The router added this to bring the qubits of “${esc(step.serves)}” next to each other. It costs 3 CX gates.`;
+    if (step.inserted) words = `<b>SWAP on ${where}.</b> The router added this for “${esc(step.serves)}”, to bring qubits that need to interact closer together. It costs 3 CX gates.`;
     else if (step.qubits.length === 2) words = `<b>“${esc(step.serves)}” runs on ${where}.</b> Those two physical qubits are connected, so the gate can run.`;
     else words = `<b>“${esc(step.serves)}” runs on ${where}.</b> Single-qubit gates never need routing.`;
   }
@@ -590,11 +641,12 @@ function deltaBadge(now, before) {
 
 function benchmarksPage() {
   const head = `<div class="page-head"><div><h1>Iterations</h1>
-    <p>Each model keeps its own history. Record a run each time you change a model. The suite is fixed at 24 cases (6 circuit families, at 8 and 16 qubits, on line and grid chips), so totals are comparable between iterations and between models.</p></div></div>`;
+    <p>Each model keeps its own history. Record a run each time you change a model. The suite is fixed at 66 cases (6 circuit families, at 8, 16, 32 and 64 qubits, on line, grid and heavy-hex chips), so totals are comparable between iterations and between models.</p></div></div>`;
   if (state.benchError) return `${head}<div class="error">${esc(state.benchError)}</div>`;
   if (!state.bench) return `${head}<div class="card"><div class="empty">Loading…</div></div>`;
   const models = allModels();
   const qiskit = tool("qiskit"), tket = tool("tket");
+  const notices = `${state.bench.older ? `<div class="card"><div class="card-content"><p class="muted">${fmt(state.bench.older)} earlier ${state.bench.older === 1 ? "run was" : "runs were"} recorded on an older, smaller version of the suite and ${state.bench.older === 1 ? "is" : "are"} not shown, because totals over different cases cannot be compared. ${state.bench.older === 1 ? "It is" : "They are"} still in <code>benchmarks/runs.json</code>.</p></div></div>` : ""}${state.bench.stale ? `<div class="error">The Qiskit and TKET baselines were measured on suite version ${state.bench.stale}, not the current version ${state.bench.suite_version}. Run <code>uv run --group baselines quebit-baselines</code> to refresh them.</div>` : ""}`;
   const model = models.find((m) => m.key === state.benchModel);
   if (!model) return `${head}<div class="card"><div class="empty">No models are registered. Add one in <code>src/quebit/models.py</code>.</div></div>`;
 
@@ -611,7 +663,7 @@ function benchmarksPage() {
   const modelsCard = `<div class="card"><div class="card-header"><div class="card-title">Models</div><div class="card-note">Select a model to record and inspect its iterations</div></div>
     <div class="table-wrap"><table><thead><tr><th>Model</th><th>Key</th><th class="num">Iterations</th><th class="num">Latest</th><th class="num">Best</th><th class="num">Best against Qiskit</th><th class="num">Best against TKET</th></tr></thead>
     <tbody>${modelRows.join("")}</tbody></table></div>
-    <div class="card-footer">Latest and Best are total two-qubit gates over the 24 cases. New models are added in <code>src/quebit/models.py</code>.</div></div>`;
+    <div class="card-footer">Latest and Best are total two-qubit gates over all cases of the suite. New models are added in <code>src/quebit/models.py</code>.</div></div>`;
 
   const recorder = model.missing
     ? ""
@@ -626,17 +678,17 @@ function benchmarksPage() {
   const chart = state.bench.runs.length
     ? `<div class="card"><div class="card-header"><div class="card-title">Total two-qubit gates after compiling, by iteration</div>${legend([...models.filter((m) => runsOf(m.key).length), ...TOOLS.filter((t) => tool(t.key))])}</div>
       <div class="chart" id="trend-chart"></div>
-      <div class="card-footer">Lower is better. Runs are in the order they were recorded, one line per model. The Qiskit and TKET lines are their totals on the same 24 cases.</div></div>`
+      <div class="card-footer">Lower is better. Runs are in the order they were recorded, one line per model. The Qiskit and TKET lines are their totals on the same cases.</div></div>`
     : "";
 
   const runs = runsOf(model.key);
-  if (!runs.length) return `${head}${modelsCard}${recorder}${chart}<div class="card"><div class="empty">No runs recorded for “${esc(model.name)}” yet. Record the first one to set its baseline.</div></div>`;
+  if (!runs.length) return `${head}${notices}${modelsCard}${recorder}${chart}<div class="card"><div class="empty">No runs recorded for “${esc(model.name)}” yet. Record the first one to set its baseline.</div></div>`;
 
   const latest = runs[runs.length - 1], previous = runs[runs.length - 2];
   const selected = runs.find((r) => r.id === state.runId) || latest;
   const stats = `<div class="stat-grid">
-    ${statCard({ label: "Two-qubit gates", value: fmt(latest.totals.two_qubit_out), badge: deltaBadge(latest.totals.two_qubit_out, previous && previous.totals.two_qubit_out), hint: `Latest run of this model, all 24 cases. ${fmt(latest.totals.two_qubit_in)} before compiling` })}
-    ${statCard({ label: "SWAPs added", value: fmt(latest.totals.swaps_added), badge: deltaBadge(latest.totals.swaps_added, previous && previous.totals.swaps_added), hint: "Latest run of this model, all 24 cases" })}
+    ${statCard({ label: "Two-qubit gates", value: fmt(latest.totals.two_qubit_out), badge: deltaBadge(latest.totals.two_qubit_out, previous && previous.totals.two_qubit_out), hint: `Latest run of this model, all ${latest.cases.length} cases. ${fmt(latest.totals.two_qubit_in)} before compiling` })}
+    ${statCard({ label: "SWAPs added", value: fmt(latest.totals.swaps_added), badge: deltaBadge(latest.totals.swaps_added, previous && previous.totals.swaps_added), hint: `Latest run of this model, all ${latest.cases.length} cases` })}
     ${statCard({ label: "Against Qiskit", value: qiskit ? ratio(latest.totals.two_qubit_out, qiskit.totals.two_qubit_out) : "–", hint: qiskit ? `Qiskit needs ${fmt(qiskit.totals.two_qubit_out)}. Below 1.00× means we win` : "No baseline measured" })}
     ${statCard({ label: "Against TKET", value: tket ? ratio(latest.totals.two_qubit_out, tket.totals.two_qubit_out) : "–", hint: tket ? `TKET needs ${fmt(tket.totals.two_qubit_out)}. Below 1.00× means we win` : "No baseline measured" })}
   </div>`;
@@ -668,12 +720,12 @@ function benchmarksPage() {
       : c.two_qubit_out <= Math.min(...others)
         ? '<span class="badge success">Best or equal</span>'
         : `<span class="badge outline">${ratio(c.two_qubit_out, Math.min(...others))} the best</span>`;
-    return `<tr><td>${esc(c.family_label)}</td><td class="num">${c.qubits}</td><td>${esc(c.chip)}</td><td class="num">${fmt(c.two_qubit_in)}</td>
+    return `<tr><td>${esc(c.family_label)}</td><td class="num">${c.qubits}</td><td>${chipName(c.chip)}</td><td class="num">${fmt(c.two_qubit_in)}</td>
       <td${mark(c.two_qubit_out)}>${fmt(c.two_qubit_out)}</td><td${q ? mark(q.two_qubit_out) : ' class="num"'}>${q ? fmt(q.two_qubit_out) : "–"}</td>
       <td${t ? mark(t.two_qubit_out) : ' class="num"'}>${t ? fmt(t.two_qubit_out) : "–"}</td><td>${verdict}</td></tr>`;
   });
 
-  return `${head}${modelsCard}${recorder}${stats}${chart}
+  return `${head}${notices}${modelsCard}${recorder}${stats}${chart}
     <div class="card"><div class="card-header"><div class="card-title">Iterations of “${esc(model.name)}”</div><div class="card-note">Newest first. Select a run to see its cases below</div></div>
       <div class="table-wrap"><table><thead><tr><th>Iteration</th><th>Recorded</th><th>Code</th><th class="num">Two-qubit gates</th><th class="num">SWAPs added</th><th class="num">Two-qubit depth</th><th class="num">Compile time</th><th class="num">Against Qiskit</th><th>Checks</th></tr></thead>
       <tbody>${runRows.join("")}</tbody></table></div></div>
@@ -738,6 +790,7 @@ function drawTrend(el) {
 
 // --- page: industry ----------------------------------------------------------------
 
+const chipName = (name) => ({ line: "Line", grid: "Grid", heavyhex: "Heavy-hex" })[name] || esc(name);
 const familyOf = (id) => id.replace(/-\d+-\w+$/, "");
 
 // Everything the industry page compares: each of our models at its best
@@ -772,11 +825,11 @@ function familyTotals(all, ids) {
 
 function industryPage() {
   const head = `<div class="page-head"><div><h1>Industry baselines</h1>
-    <p>The two main production compilers, run on this machine on exactly the same 24 cases as our own models. These are measurements, not figures quoted from papers. Each of our models is shown at its best recorded run.</p></div></div>`;
+    <p>The two main production compilers, run on this machine on exactly the same cases as our own models. These are measurements, not figures quoted from papers. Each of our models is shown at its best recorded run.</p></div></div>`;
   if (state.benchError) return `${head}<div class="error">${esc(state.benchError)}</div>`;
   if (!state.bench) return `${head}<div class="card"><div class="empty">Loading…</div></div>`;
   const base = state.bench.baselines;
-  if (!base) return `${head}<div class="card"><div class="empty">No baselines measured yet. Run <code>uv run --group baselines quebit-baselines</code> in the project folder.</div></div>`;
+  if (!base) return `${head}<div class="card"><div class="empty">${state.bench.stale ? "The baselines on disk were measured on an older version of the suite." : "No baselines measured yet."} Run <code>uv run --group baselines quebit-baselines</code> in the project folder.</div></div>`;
   const { ours, tools, all } = contenders();
   const best = Math.min(...all.map((c) => c.totals.two_qubit_out));
   const card = (c, tag, settings) => `<div class="card tool">
@@ -796,7 +849,7 @@ function industryPage() {
     const low = Math.min(...values.filter((v) => v != null));
     const [qubits, chip] = id.match(/-(\d+)-(\w+)$/).slice(1);
     const known = ours.map((c) => c.cases[id]).find(Boolean);
-    return `<tr><td>${esc(known ? known.family_label : familyOf(id))}</td><td class="num">${qubits}</td><td>${chip}</td><td class="num">${known ? fmt(known.two_qubit_in) : "–"}</td>
+    return `<tr><td>${esc(known ? known.family_label : familyOf(id))}</td><td class="num">${qubits}</td><td>${chipName(chip)}</td><td class="num">${known ? fmt(known.two_qubit_in) : "–"}</td>
       ${values.map((v) => `<td class="num ${v === low ? "best" : ""}">${v == null ? "–" : fmt(v)}</td>`).join("")}
       ${tools.map((c) => `<td class="num">${fmt(c.tool.cases[id].depth_out)}</td>`).join("")}</tr>`;
   });
@@ -804,7 +857,7 @@ function industryPage() {
   return `${head}<div class="tool-grid">${cards.join("")}</div>
     <div class="card"><div class="card-header"><div class="card-title">Two-qubit gates after compiling, by circuit family</div>${legend(all)}</div>
       <div class="chart" id="family-chart"></div>
-      <div class="card-footer">Each bar sums the four cases of a family (8 and 16 qubits, line and grid). Lower is better.</div></div>
+      <div class="card-footer">Each bar sums every case of a family (8 to 64 qubits, all chip shapes), so the 64-qubit cases dominate. Lower is better.</div></div>
     <div class="card"><div class="card-header"><div class="card-title">Every case</div><div class="card-note">Baselines measured ${when(base.measured_at)}. The lowest gate count in each row is bold</div></div>
       <div class="table-wrap"><table><thead><tr><th>Circuit</th><th class="num">Qubits</th><th>Chip</th><th class="num">Before</th>
         ${all.map((c) => `<th class="num">${esc(c.name)}</th>`).join("")}${tools.map((c) => `<th class="num">${esc(c.name)} depth</th>`).join("")}</tr></thead>
@@ -893,8 +946,11 @@ page.addEventListener("change", (event) => {
     Object.assign(state, { preset: preset.key, text: preset.text, chip: { ...preset.chip } });
     compile();
   } else if (bind === "shape") {
-    const n = state.chip.n || state.chip.rows * state.chip.cols;
-    state.chip = value === "grid" ? { shape: "grid", rows: 2, cols: Math.max(1, Math.ceil(n / 2)) } : { shape: value, n: Math.max(2, n) };
+    const n = (state.result && !state.error && state.result.chip.n) || state.chip.n || state.chip.rows * state.chip.cols;
+    const side = Math.max(1, Math.round(Math.sqrt(n)));
+    if (value === "grid") state.chip = { shape: "grid", rows: n > 16 ? side : 2, cols: n > 16 ? Math.ceil(n / side) : Math.max(1, Math.ceil(n / 2)) };
+    else if (value === "heavyhex") state.chip = heavyHexFor(n);
+    else state.chip = { shape: value, n: Math.max(2, n) };
     compile();
   } else if (bind === "n" || bind === "rows" || bind === "cols") {
     const number = Math.round(Number(value));
