@@ -27,11 +27,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from quebit import compiler
-from quebit.circuit import Circuit
-from quebit.compiler import Chip, Compiled, compile_circuit
+from quebit.chunk_router import route_chunked
+from quebit.circuit import Circuit, depth, two_qubit_count
+from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, route
 
 DEFAULT_MODEL = "naive"
+# The files whose contents decide what a model outputs. Add new router files here.
+COMPILER_FILES = ["circuit.py", "compiler.py", "chunk_router.py", "models.py"]
 
 
 @dataclass(frozen=True)
@@ -42,10 +44,11 @@ class Model:
     compile: Callable[[Circuit, Chip], Compiled]
 
     def code_hash(self) -> str:
-        """Fingerprint of the code this model runs: the shared passes plus its own file."""
-        files = {Path(compiler.__file__), Path(inspect.getsourcefile(self.compile))}
+        """Fingerprint of the compiler code: the passes, the routers and this file."""
+        package = Path(__file__).parent
+        files = [package / name for name in COMPILER_FILES] + [Path(inspect.getsourcefile(self.compile))]
         digest = hashlib.sha1()
-        for path in sorted(files):
+        for path in sorted(set(files)):
             digest.update(path.read_bytes())
         return digest.hexdigest()[:8]
 
@@ -82,6 +85,83 @@ def get(key: str) -> Model:
 )
 def naive(circuit: Circuit, chip: Chip) -> Compiled:
     return compile_circuit(circuit, chip)
+
+
+@model(
+    "chunk",
+    "Chunk router",
+    "Same passes as the naive model, but the router scores each SWAP against a chunk of the next "
+    "20 two-qubit gates instead of serving one gate at a time. Program qubit i starts on physical qubit i.",
+)
+def chunk(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    routed = route_chunked(tidy, chip)
+    expanded = expand_swaps(routed.circuit)
+    final = cancel(expanded)
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Routed in chunks",
+            routed.circuit,
+            "SWAPs (highlighted) were chosen by scoring each one against the next 20 two-qubit gates. "
+            "Gates on separate qubits may have changed order.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs expanded",
+            expanded,
+            "Each SWAP is written out as the three CX gates it costs on real hardware.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# Chunk sizes the adaptive model tries. None means no chunking: the naive router.
+ADAPTIVE_CHUNK_SIZES = (None, 5, 10, 20, 40, 80)
+
+
+@model(
+    "adaptive",
+    "Adaptive chunk",
+    "Picks the chunk size per circuit. Routes the circuit once with no chunking and once each with "
+    "chunks of 5, 10, 20, 40 and 80, then keeps whichever result has the fewest two-qubit gates. "
+    "Costs about six times the compile time of a single router.",
+)
+def adaptive(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    best = None
+    for size in ADAPTIVE_CHUNK_SIZES:
+        routed = route(tidy, chip) if size is None else route_chunked(tidy, chip, chunk_size=size)
+        expanded = expand_swaps(routed.circuit)
+        final = cancel(expanded)
+        # Fewest two-qubit gates wins; on a tie the shallower circuit, then the smaller chunk.
+        score = (two_qubit_count(final), depth(final, two_qubit_only=True))
+        if best is None or score < best[0]:
+            best = (score, size, routed, expanded, final)
+    _, size, routed, expanded, final = best
+    chosen = "no chunking (one gate at a time)" if size is None else f"a chunk of {size}"
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Routed, no chunking" if size is None else f"Routed, chunk of {size}",
+            routed.circuit,
+            f"Tried {len(ADAPTIVE_CHUNK_SIZES)} chunk sizes and kept {chosen}, which gave the fewest two-qubit gates. "
+            "SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs expanded",
+            expanded,
+            "Each SWAP is written out as the three CX gates it costs on real hardware.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
 
 
 # --- listing ----------------------------------------------------------------
