@@ -30,10 +30,11 @@ from pathlib import Path
 from quebit.chunk_router import route_chunked
 from quebit.circuit import Circuit, depth, two_qubit_count
 from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, route
+from quebit.qubit_router import route_per_qubit
 
 DEFAULT_MODEL = "naive"
 # The files whose contents decide what a model outputs. Add new router files here.
-COMPILER_FILES = ["circuit.py", "compiler.py", "chunk_router.py", "models.py"]
+COMPILER_FILES = ["circuit.py", "compiler.py", "chunk_router.py", "qubit_router.py", "models.py"]
 
 
 @dataclass(frozen=True)
@@ -151,6 +152,43 @@ def adaptive(circuit: Circuit, chip: Chip) -> Compiled:
             routed.circuit,
             f"Tried {len(ADAPTIVE_CHUNK_SIZES)} chunk sizes and kept {chosen}, which gave the fewest two-qubit gates. "
             "SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs expanded",
+            expanded,
+            "Each SWAP is written out as the three CX gates it costs on real hardware.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# Settings of the per-qubit router, shared by the models that use it.
+# experiments/chunk_experiments.py swept 1 to 6 gates and three weights; this was the best.
+PER_QUBIT = {"gates_per_qubit": 1, "layers": None, "later_weight": 0.25}
+
+
+@model(
+    "perqubit",
+    "Per-qubit router",
+    "Scores each SWAP only against the gates it affects: the gates blocked now, plus the next gate "
+    "of each of the two qubits the SWAP moves, at a quarter weight. One pass. Program qubit i starts on physical qubit i.",
+)
+def perqubit(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    routed = route_per_qubit(tidy, chip, **PER_QUBIT)
+    expanded = expand_swaps(routed.circuit)
+    final = cancel(expanded)
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Routed per qubit",
+            routed.circuit,
+            "SWAPs (highlighted) were chosen by scoring each one against the next gate of the two qubits it moves. "
+            "Gates on separate qubits may have changed order.",
             physical=True,
         ),
         Stage(
