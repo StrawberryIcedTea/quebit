@@ -21,100 +21,132 @@ finishes.
 
 Gates on different qubits can come out in a different order than they went in.
 That is safe: two gates that share no qubit give the same result either way.
+
+The work is done by `ChunkRouter`, which makes one decision per `step()`. That
+lets an experiment change the chunk size partway through a circuit, or copy the
+router, try several sizes for the next stretch, and keep the best.
+`route_chunked` is the plain version: one chunk size from start to finish.
 """
 
 from quebit.circuit import Circuit, Gate
 from quebit.compiler import Chip, Routed, _swap_occupants
 
 
-def route_chunked(
-    circuit: Circuit,
-    chip: Chip,
-    placement: list[int] | None = None,
-    chunk_size: int = 20,
-    later_weight: float = 0.5,
-) -> Routed:
-    start = list(placement) if placement is not None else list(range(chip.num_qubits))
-    where = list(start)  # where[program_qubit] = physical qubit, right now
-    distance = chip.distances()
-    out: list[Gate] = []
-    inserted: list[bool] = []
-    serves: list[str] = []
+class ChunkRouter:
+    """Routes a circuit one decision at a time. Call `step` until it returns False."""
 
-    # Which gates must wait for which: a gate waits for the previous gate on each of its qubits.
-    waiting = [0] * len(circuit)  # how many gates this one is still waiting for
-    unlocks: list[list[int]] = [[] for _ in circuit]  # gates that wait for this one
-    last_on: dict[int, int] = {}
-    for i, gate in enumerate(circuit):
-        before = {last_on[q] for q in gate.qubits if q in last_on}
-        waiting[i] = len(before)
-        for b in before:
-            unlocks[b].append(i)
-        for q in gate.qubits:
-            last_on[q] = i
-    ready = {i for i in range(len(circuit)) if waiting[i] == 0}  # nothing in front of these
-    done = [False] * len(circuit)
-    oldest = 0  # every gate before this index is done
+    def __init__(self, circuit: Circuit, chip: Chip, placement: list[int] | None = None, later_weight: float = 0.5):
+        self.circuit = circuit
+        self.chip = chip
+        self.later_weight = later_weight
+        self.distance = chip.distances()
+        self.start = list(placement) if placement is not None else list(range(chip.num_qubits))
+        self.where = list(self.start)  # where[program_qubit] = physical qubit, right now
+        self.out: list[Gate] = []
+        self.inserted: list[bool] = []
+        self.serves: list[str] = []
 
-    def run(i: int) -> None:
-        out.append(Gate(circuit[i].name, tuple(where[q] for q in circuit[i].qubits)))
-        inserted.append(False)
-        serves.append(str(circuit[i]))
-        done[i] = True
-        ready.discard(i)
-        for nxt in unlocks[i]:
-            waiting[nxt] -= 1
-            if waiting[nxt] == 0:
-                ready.add(nxt)
+        # Which gates must wait for which: a gate waits for the previous gate on each of its qubits.
+        self.waiting = [0] * len(circuit)  # how many gates this one is still waiting for
+        self.unlocks: list[list[int]] = [[] for _ in circuit]  # gates that wait for this one
+        last_on: dict[int, int] = {}
+        for i, gate in enumerate(circuit):
+            before = {last_on[q] for q in gate.qubits if q in last_on}
+            self.waiting[i] = len(before)
+            for b in before:
+                self.unlocks[b].append(i)
+            for q in gate.qubits:
+                last_on[q] = i
+        self.ready = {i for i in range(len(circuit)) if self.waiting[i] == 0}  # nothing in front of these
+        self.done = [False] * len(circuit)
+        self.oldest = 0  # every gate before this index is done
+        self.swaps_without_progress = 0
+        self.previous_swap: tuple[int, int] | None = None
+        self.two_qubit_gates_run = 0
+        self.swaps = 0
 
-    def swap(a: int, b: int, why: str) -> None:
-        out.append(Gate("swap", (a, b)))
-        inserted.append(True)
-        serves.append(why)
-        _swap_occupants(where, a, b)
+    def copy(self) -> "ChunkRouter":
+        """An independent router in the same state, to try something and throw it away."""
+        twin = object.__new__(ChunkRouter)
+        twin.__dict__.update(self.__dict__)  # the circuit, chip and dependency lists are shared, never changed
+        twin.where, twin.out, twin.inserted, twin.serves = list(self.where), list(self.out), list(self.inserted), list(self.serves)
+        twin.waiting, twin.ready, twin.done = list(self.waiting), set(self.ready), list(self.done)
+        return twin
 
-    def runnable(i: int) -> bool:
-        qubits = circuit[i].qubits
-        return len(qubits) == 1 or chip.connected(where[qubits[0]], where[qubits[1]])
+    def result(self) -> Routed:
+        return Routed(self.out, self.where, self.inserted, self.start, list(self.circuit), self.serves)
 
-    swaps_without_progress = 0
-    previous_swap: tuple[int, int] | None = None
-    while True:
-        # Step 1: run everything that can run. Running a gate can free more gates.
+    def _run(self, i: int) -> None:
+        gate = self.circuit[i]
+        self.out.append(Gate(gate.name, tuple(self.where[q] for q in gate.qubits)))
+        self.inserted.append(False)
+        self.serves.append(str(gate))
+        self.done[i] = True
+        self.ready.discard(i)
+        for nxt in self.unlocks[i]:
+            self.waiting[nxt] -= 1
+            if self.waiting[nxt] == 0:
+                self.ready.add(nxt)
+
+    def _swap(self, a: int, b: int, why: str) -> None:
+        self.out.append(Gate("swap", (a, b)))
+        self.inserted.append(True)
+        self.serves.append(why)
+        self.swaps += 1
+        _swap_occupants(self.where, a, b)
+
+    def _runnable(self, i: int) -> bool:
+        qubits = self.circuit[i].qubits
+        return len(qubits) == 1 or self.chip.connected(self.where[qubits[0]], self.where[qubits[1]])
+
+    def blocked(self) -> list[int]:
+        """Run everything that can run, then say which gates are stuck. Empty means finished."""
+        # Step 1. Running a gate can free more gates, so repeat until nothing moves.
         progressed = True
         while progressed:
             progressed = False
-            for i in sorted(ready):
-                if runnable(i):
-                    run(i)
+            for i in sorted(self.ready):
+                if self._runnable(i):
+                    self._run(i)
                     progressed = True
-                    if len(circuit[i].qubits) == 2:
-                        swaps_without_progress, previous_swap = 0, None
-        if not ready:
-            break
+                    if len(self.circuit[i].qubits) == 2:
+                        self.two_qubit_gates_run += 1
+                        self.swaps_without_progress, self.previous_swap = 0, None
+        return sorted(self.ready)
+
+    def step(self, chunk_size: int, later: list[int] | None = None) -> bool:
+        """Run what can run, then make one SWAP decision using this chunk size.
+
+        An experiment can pass `later` to choose the chunk's later gates itself
+        (as gate indexes); `chunk_size` is then ignored.
+        """
+        circuit, where, distance = self.circuit, self.where, self.distance
+        blocked = self.blocked()
+        if not blocked:
+            return False
 
         # Step 2: the chunk. Blocked gates first, then the next two-qubit gates in circuit order.
-        blocked = sorted(ready)
-        while oldest < len(circuit) and done[oldest]:
-            oldest += 1
-        later: list[int] = []
-        i = oldest
-        while i < len(circuit) and len(blocked) + len(later) < chunk_size:
-            if not done[i] and i not in ready and len(circuit[i].qubits) == 2:
-                later.append(i)
-            i += 1
+        while self.oldest < len(circuit) and self.done[self.oldest]:
+            self.oldest += 1
+        if later is None:
+            later = []
+            i = self.oldest
+            while i < len(circuit) and len(blocked) + len(later) < chunk_size:
+                if not self.done[i] and i not in self.ready and len(circuit[i].qubits) == 2:
+                    later.append(i)
+                i += 1
         why = str(circuit[blocked[0]])
         if len(blocked) + len(later) > 1:
             why += f" and {len(blocked) + len(later) - 1} more in the chunk"
 
         # Safety net: the chunk scoring is going in circles, so do what the naive router does.
-        if swaps_without_progress > chip.num_qubits:
+        if self.swaps_without_progress > self.chip.num_qubits:
             a, b = circuit[blocked[0]].qubits
-            path = chip.shortest_path(where[a], where[b])
+            path = self.chip.shortest_path(where[a], where[b])
             for here, nxt in zip(path, path[1:-1]):
-                swap(here, nxt, str(circuit[blocked[0]]))
-            swaps_without_progress, previous_swap = 0, None
-            continue
+                self._swap(here, nxt, str(circuit[blocked[0]]))
+            self.swaps_without_progress, self.previous_swap = 0, None
+            return True
 
         # Step 3: score every SWAP that touches a qubit of a blocked gate.
         def cost_after(a: int, b: int) -> float:
@@ -124,22 +156,34 @@ def route_chunked(
 
             now = sum(apart(i) for i in blocked) / len(blocked)
             soon = sum(apart(i) for i in later) / len(later) if later else 0.0
-            return now + later_weight * soon
+            return now + self.later_weight * soon
 
         candidates = sorted(
             {
                 (min(p, nb), max(p, nb))
                 for i in blocked
                 for p in (where[q] for q in circuit[i].qubits)
-                for nb in chip.neighbours[p]
+                for nb in self.chip.neighbours[p]
             }
-            - {previous_swap}  # never undo the SWAP just made
+            - {self.previous_swap}  # never undo the SWAP just made
         )
         best = min(candidates, key=lambda edge: (cost_after(*edge), edge))
 
         # Step 4: one SWAP, then look again.
-        swap(*best, why)
-        previous_swap = best
-        swaps_without_progress += 1
+        self._swap(*best, why)
+        self.previous_swap = best
+        self.swaps_without_progress += 1
+        return True
 
-    return Routed(out, where, inserted, start, list(circuit), serves)
+
+def route_chunked(
+    circuit: Circuit,
+    chip: Chip,
+    placement: list[int] | None = None,
+    chunk_size: int = 20,
+    later_weight: float = 0.5,
+) -> Routed:
+    router = ChunkRouter(circuit, chip, placement, later_weight)
+    while router.step(chunk_size):
+        pass
+    return router.result()
