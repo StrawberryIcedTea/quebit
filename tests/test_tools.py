@@ -224,3 +224,57 @@ def test_per_qubit_model_is_correct_on_small_circuits():
             if result is None:
                 pytest.skip("sim.apply_gate is not written yet")
             assert result is True
+
+
+# --- placement --------------------------------------------------------------
+
+
+def test_exchange_never_raises_the_cost_and_keeps_a_valid_placement():
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+    from quebit.placement import cost, improve_by_exchange, pair_weights
+
+    chip = Chip.grid(3, 4)
+    circuit = random_circuit(12, 80, seed=2)
+    weights = pair_weights(circuit)
+    start = list(range(12))
+    better = improve_by_exchange(weights, chip, start)
+    assert sorted(better) == start
+    assert cost(weights, chip, better) <= cost(weights, chip, start)
+
+
+def test_round_trip_finds_the_layout_a_chain_needs():
+    from quebit import models
+    from quebit.bench import ghz_chain
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+    from quebit.verify import legal
+
+    chip = Chip.grid(4, 4)  # a 16-qubit chain can snake through the grid with no SWAPs at all
+    compiled = models.get("roundtrip").compile(ghz_chain(16), chip)
+    assert legal(compiled.circuit, chip)
+    assert two_qubit_count(compiled.circuit) == 15
+    assert sorted(compiled.routed.start) == list(range(16)) and compiled.routed.start != list(range(16))
+
+
+def test_round_trip_model_is_correct_on_small_circuits():
+    """Simulates, so it is skipped until sim.apply_gate is written."""
+    from quebit import models
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+    from quebit.verify import equivalent
+
+    for seed in range(5):
+        for chip in (Chip.line(6), Chip.grid(2, 3), Chip.star(5)):
+            circuit = random_circuit(chip.num_qubits, 40, seed)
+            result = equivalent(circuit, models.get("roundtrip").compile(circuit, chip), chip)
+            if result is None:
+                pytest.skip("sim.apply_gate is not written yet")
+            assert result is True
+
+
+def test_worker_shows_the_starting_placement_of_the_round_trip_model():
+    out = compile_request({"text": "cx 0, 3\ncx 0, 3\ncx 1, 2\ncx 0, 2\ncx 3, 1", "chip": {"shape": "line", "n": 4}, "model": "roundtrip"})
+    assert out["summary"]["legal"]
+    assert sorted(out["trace"]["start"]) == [0, 1, 2, 3]
+    assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
