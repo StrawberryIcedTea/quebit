@@ -2,10 +2,11 @@
 
     uv run python experiments/chunk_experiments.py
 
-Two questions, each answered for all 66 benchmark cases:
+Three questions, each answered for all 66 benchmark cases:
 
   sweep      Which fixed chunk size is best, out of 38 sizes from 1 to 160?
   varying    Does changing the chunk size during a circuit beat the best fixed size?
+  perqubit   For the per-qubit router: how many gates per qubit, and what weight?
 
 Every number is two-qubit gates after the full pipeline (cancel, route, expand
 SWAPs, cancel), the same figure the benchmark records.
@@ -19,8 +20,9 @@ from pathlib import Path
 
 from quebit.bench import suite
 from quebit.chunk_router import ChunkRouter
-from quebit.circuit import depth, two_qubit_count
+from quebit.circuit import two_qubit_count
 from quebit.compiler import cancel, expand_swaps, route
+from quebit.qubit_router import route_per_qubit, two_qubit_layers
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -28,6 +30,8 @@ SWEEP_SIZES = [*range(1, 21), *range(22, 41, 2), 45, 50, 60, 70, 80, 100, 120, 1
 SEGMENT_SIZES = [2, 5, 10, 20, 40, 80]  # the sizes tried when varying within a circuit
 SEGMENT_LENGTHS = [10, 25, 50]  # re-choose the size after this many two-qubit gates have run
 FRONT_MULTIPLIERS = [2, 5, 10, 20]  # chunk = multiplier x gates blocked right now
+PER_QUBIT_GATES = [1, 2, 3, 4, 5, 6]
+PER_QUBIT_WEIGHTS = [0.25, 0.5, 1.0]
 
 
 def final_count(routed) -> int:
@@ -82,21 +86,27 @@ def random_sizes(tidy, chip, seed: int) -> int:
 def one_case(index: int) -> dict:
     case = suite()[index]
     tidy = cancel(case.circuit)
-    two_qubit = two_qubit_count(tidy)
-    layers = depth(tidy, two_qubit_only=True)
+    layers = two_qubit_layers(tidy)
+    two_qubit = len(layers)
+    depth = max(layers.values()) + 1
     out = {
         "id": case.id,
         "family": case.family,
         "qubits": case.qubits,
         "chip": case.chip_name,
         "two_qubit_in": two_qubit,
-        "layers": layers,
-        "gates_per_layer": round(two_qubit / layers, 2),
+        "layers": depth,
+        "gates_per_layer": round(two_qubit / depth, 2),
         "naive": final_count(route(tidy, case.chip)),
         "sweep": {str(size): fixed(tidy, case.chip, size) for size in SWEEP_SIZES},
         "greedy": {},
         "front": {str(m): by_front(tidy, case.chip, m) for m in FRONT_MULTIPLIERS},
         "random": [random_sizes(tidy, case.chip, seed) for seed in range(3)],
+        "perqubit": {
+            f"{k}@{w}": final_count(route_per_qubit(tidy, case.chip, gates_per_qubit=k, later_weight=w))
+            for k in PER_QUBIT_GATES
+            for w in PER_QUBIT_WEIGHTS
+        },
     }
     for length in SEGMENT_LENGTHS:
         count, chosen = greedy_segments(tidy, case.chip, length)
@@ -114,6 +124,8 @@ def main() -> None:
         "segment_sizes": SEGMENT_SIZES,
         "segment_lengths": SEGMENT_LENGTHS,
         "front_multipliers": FRONT_MULTIPLIERS,
+        "per_qubit_gates": PER_QUBIT_GATES,
+        "per_qubit_weights": PER_QUBIT_WEIGHTS,
     }
     (RESULTS / "chunk_experiments.json").write_text(json.dumps({"settings": settings, "cases": cases}, indent=1) + "\n")
     print(f"{len(cases)} cases in {time.time() - started:.0f} s, saved to {RESULTS / 'chunk_experiments.json'}")
