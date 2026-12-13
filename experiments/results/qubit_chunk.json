@@ -1,0 +1,1859 @@
+{
+ "gates_per_qubit": [
+  1,
+  2,
+  3,
+  4,
+  6
+ ],
+ "cases": [
+  {
+   "id": "ghz-chain-8-line",
+   "family": "ghz-chain",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 7,
+     "mean_chunk": 0.0
+    },
+    "2": {
+     "count": 7,
+     "mean_chunk": 0.0
+    },
+    "3": {
+     "count": 7,
+     "mean_chunk": 0.0
+    },
+    "4": {
+     "count": 7,
+     "mean_chunk": 0.0
+    },
+    "6": {
+     "count": 7,
+     "mean_chunk": 0.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-8-grid",
+   "family": "ghz-chain",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 14,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 14,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 14,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 14,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 14,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-16-line",
+   "family": "ghz-chain",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 15,
+     "mean_chunk": 0.0
+    },
+    "2": {
+     "count": 15,
+     "mean_chunk": 0.0
+    },
+    "3": {
+     "count": 15,
+     "mean_chunk": 0.0
+    },
+    "4": {
+     "count": 15,
+     "mean_chunk": 0.0
+    },
+    "6": {
+     "count": 15,
+     "mean_chunk": 0.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-16-grid",
+   "family": "ghz-chain",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 36,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 36,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 36,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 36,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 36,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-16-heavyhex",
+   "family": "ghz-chain",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 52,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 52,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 52,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 52,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 52,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-32-line",
+   "family": "ghz-chain",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 31,
+     "mean_chunk": 0.0
+    },
+    "2": {
+     "count": 31,
+     "mean_chunk": 0.0
+    },
+    "3": {
+     "count": 31,
+     "mean_chunk": 0.0
+    },
+    "4": {
+     "count": 31,
+     "mean_chunk": 0.0
+    },
+    "6": {
+     "count": 31,
+     "mean_chunk": 0.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-32-grid",
+   "family": "ghz-chain",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 88,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 88,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 88,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 88,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 88,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-32-heavyhex",
+   "family": "ghz-chain",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 131,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 131,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 131,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 131,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 131,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-64-line",
+   "family": "ghz-chain",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 63,
+     "mean_chunk": 0.0
+    },
+    "2": {
+     "count": 63,
+     "mean_chunk": 0.0
+    },
+    "3": {
+     "count": 63,
+     "mean_chunk": 0.0
+    },
+    "4": {
+     "count": 63,
+     "mean_chunk": 0.0
+    },
+    "6": {
+     "count": 63,
+     "mean_chunk": 0.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-64-grid",
+   "family": "ghz-chain",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 196,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 196,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 196,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 196,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 196,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-chain-64-heavyhex",
+   "family": "ghz-chain",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 306,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 306,
+     "mean_chunk": 2.0
+    },
+    "3": {
+     "count": 306,
+     "mean_chunk": 2.0
+    },
+    "4": {
+     "count": 306,
+     "mean_chunk": 2.0
+    },
+    "6": {
+     "count": 306,
+     "mean_chunk": 2.0
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-8-line",
+   "family": "ghz-fanout",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 13,
+     "mean_chunk": 1.8
+    },
+    "2": {
+     "count": 13,
+     "mean_chunk": 2.5
+    },
+    "3": {
+     "count": 13,
+     "mean_chunk": 3.0
+    },
+    "4": {
+     "count": 13,
+     "mean_chunk": 3.3
+    },
+    "6": {
+     "count": 13,
+     "mean_chunk": 3.5
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-8-grid",
+   "family": "ghz-fanout",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 20,
+     "mean_chunk": 1.8
+    },
+    "2": {
+     "count": 15,
+     "mean_chunk": 2.5
+    },
+    "3": {
+     "count": 15,
+     "mean_chunk": 3.2
+    },
+    "4": {
+     "count": 18,
+     "mean_chunk": 4.2
+    },
+    "6": {
+     "count": 18,
+     "mean_chunk": 4.4
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-16-line",
+   "family": "ghz-fanout",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 29,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 29,
+     "mean_chunk": 2.8
+    },
+    "3": {
+     "count": 29,
+     "mean_chunk": 3.6
+    },
+    "4": {
+     "count": 29,
+     "mean_chunk": 4.3
+    },
+    "6": {
+     "count": 29,
+     "mean_chunk": 5.5
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-16-grid",
+   "family": "ghz-fanout",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 48,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 35,
+     "mean_chunk": 2.8
+    },
+    "3": {
+     "count": 35,
+     "mean_chunk": 3.6
+    },
+    "4": {
+     "count": 44,
+     "mean_chunk": 4.6
+    },
+    "6": {
+     "count": 38,
+     "mean_chunk": 5.7
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-16-heavyhex",
+   "family": "ghz-fanout",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 51,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 53,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 53,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 61,
+     "mean_chunk": 4.7
+    },
+    "6": {
+     "count": 75,
+     "mean_chunk": 6.0
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-32-line",
+   "family": "ghz-fanout",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 61,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 61,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 61,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 61,
+     "mean_chunk": 4.7
+    },
+    "6": {
+     "count": 61,
+     "mean_chunk": 6.3
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-32-grid",
+   "family": "ghz-fanout",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 140,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 109,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 115,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 139,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 154,
+     "mean_chunk": 6.6
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-32-heavyhex",
+   "family": "ghz-fanout",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 132,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 142,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 138,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 144,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 162,
+     "mean_chunk": 6.6
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-64-line",
+   "family": "ghz-fanout",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 125,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 125,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 125,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 125,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 125,
+     "mean_chunk": 6.7
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-64-grid",
+   "family": "ghz-fanout",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 308,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 237,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 251,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 307,
+     "mean_chunk": 4.9
+    },
+    "6": {
+     "count": 342,
+     "mean_chunk": 6.8
+    }
+   }
+  },
+  {
+   "id": "ghz-fanout-64-heavyhex",
+   "family": "ghz-fanout",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 313,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 357,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 329,
+     "mean_chunk": 4.0
+    },
+    "4": {
+     "count": 353,
+     "mean_chunk": 4.9
+    },
+    "6": {
+     "count": 417,
+     "mean_chunk": 6.9
+    }
+   }
+  },
+  {
+   "id": "bv-8-line",
+   "family": "bv",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 40,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 40,
+     "mean_chunk": 2.7
+    },
+    "3": {
+     "count": 40,
+     "mean_chunk": 3.5
+    },
+    "4": {
+     "count": 46,
+     "mean_chunk": 4.3
+    },
+    "6": {
+     "count": 58,
+     "mean_chunk": 5.3
+    }
+   }
+  },
+  {
+   "id": "bv-8-grid",
+   "family": "bv",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 28,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 28,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 28,
+     "mean_chunk": 3.6
+    },
+    "4": {
+     "count": 28,
+     "mean_chunk": 4.0
+    },
+    "6": {
+     "count": 34,
+     "mean_chunk": 5.2
+    }
+   }
+  },
+  {
+   "id": "bv-16-line",
+   "family": "bv",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 96,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 96,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 96,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 102,
+     "mean_chunk": 4.7
+    },
+    "6": {
+     "count": 114,
+     "mean_chunk": 6.4
+    }
+   }
+  },
+  {
+   "id": "bv-16-grid",
+   "family": "bv",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 60,
+     "mean_chunk": 1.9
+    },
+    "2": {
+     "count": 60,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 60,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 60,
+     "mean_chunk": 4.6
+    },
+    "6": {
+     "count": 69,
+     "mean_chunk": 6.3
+    }
+   }
+  },
+  {
+   "id": "bv-16-heavyhex",
+   "family": "bv",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 87,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 87,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 87,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 99,
+     "mean_chunk": 4.7
+    },
+    "6": {
+     "count": 108,
+     "mean_chunk": 6.2
+    }
+   }
+  },
+  {
+   "id": "bv-32-line",
+   "family": "bv",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 208,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 208,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 208,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 214,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 226,
+     "mean_chunk": 6.7
+    }
+   }
+  },
+  {
+   "id": "bv-32-grid",
+   "family": "bv",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 172,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 172,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 172,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 199,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 253,
+     "mean_chunk": 6.6
+    }
+   }
+  },
+  {
+   "id": "bv-32-heavyhex",
+   "family": "bv",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 199,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 208,
+     "mean_chunk": 2.9
+    },
+    "3": {
+     "count": 199,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 211,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 256,
+     "mean_chunk": 6.7
+    }
+   }
+  },
+  {
+   "id": "bv-64-line",
+   "family": "bv",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 432,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 432,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 432,
+     "mean_chunk": 4.0
+    },
+    "4": {
+     "count": 438,
+     "mean_chunk": 4.9
+    },
+    "6": {
+     "count": 450,
+     "mean_chunk": 6.8
+    }
+   }
+  },
+  {
+   "id": "bv-64-grid",
+   "family": "bv",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 348,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 348,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 348,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 405,
+     "mean_chunk": 4.9
+    },
+    "6": {
+     "count": 513,
+     "mean_chunk": 6.8
+    }
+   }
+  },
+  {
+   "id": "bv-64-heavyhex",
+   "family": "bv",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 438,
+     "mean_chunk": 2.0
+    },
+    "2": {
+     "count": 450,
+     "mean_chunk": 3.0
+    },
+    "3": {
+     "count": 441,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 492,
+     "mean_chunk": 4.9
+    },
+    "6": {
+     "count": 531,
+     "mean_chunk": 6.8
+    }
+   }
+  },
+  {
+   "id": "all-pairs-8-line",
+   "family": "all-pairs",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 106,
+     "mean_chunk": 5.2
+    },
+    "2": {
+     "count": 115,
+     "mean_chunk": 6.8
+    },
+    "3": {
+     "count": 106,
+     "mean_chunk": 8.4
+    },
+    "4": {
+     "count": 106,
+     "mean_chunk": 9.6
+    },
+    "6": {
+     "count": 118,
+     "mean_chunk": 10.0
+    }
+   }
+  },
+  {
+   "id": "all-pairs-8-grid",
+   "family": "all-pairs",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 106,
+     "mean_chunk": 4.5
+    },
+    "2": {
+     "count": 91,
+     "mean_chunk": 6.8
+    },
+    "3": {
+     "count": 88,
+     "mean_chunk": 8.3
+    },
+    "4": {
+     "count": 91,
+     "mean_chunk": 10.0
+    },
+    "6": {
+     "count": 88,
+     "mean_chunk": 11.2
+    }
+   }
+  },
+  {
+   "id": "all-pairs-16-line",
+   "family": "all-pairs",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 474,
+     "mean_chunk": 8.2
+    },
+    "2": {
+     "count": 588,
+     "mean_chunk": 10.9
+    },
+    "3": {
+     "count": 582,
+     "mean_chunk": 14.5
+    },
+    "4": {
+     "count": 537,
+     "mean_chunk": 17.6
+    },
+    "6": {
+     "count": 579,
+     "mean_chunk": 22.8
+    }
+   }
+  },
+  {
+   "id": "all-pairs-16-grid",
+   "family": "all-pairs",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 471,
+     "mean_chunk": 6.9
+    },
+    "2": {
+     "count": 417,
+     "mean_chunk": 13.0
+    },
+    "3": {
+     "count": 405,
+     "mean_chunk": 16.5
+    },
+    "4": {
+     "count": 465,
+     "mean_chunk": 19.3
+    },
+    "6": {
+     "count": 438,
+     "mean_chunk": 26.9
+    }
+   }
+  },
+  {
+   "id": "all-pairs-16-heavyhex",
+   "family": "all-pairs",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 678,
+     "mean_chunk": 7.6
+    },
+    "2": {
+     "count": 648,
+     "mean_chunk": 12.3
+    },
+    "3": {
+     "count": 672,
+     "mean_chunk": 15.0
+    },
+    "4": {
+     "count": 741,
+     "mean_chunk": 18.7
+    },
+    "6": {
+     "count": 723,
+     "mean_chunk": 23.7
+    }
+   }
+  },
+  {
+   "id": "all-pairs-32-line",
+   "family": "all-pairs",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 1978,
+     "mean_chunk": 9.8
+    },
+    "2": {
+     "count": 3013,
+     "mean_chunk": 13.0
+    },
+    "3": {
+     "count": 3076,
+     "mean_chunk": 16.9
+    },
+    "4": {
+     "count": 3079,
+     "mean_chunk": 23.0
+    },
+    "6": {
+     "count": 3007,
+     "mean_chunk": 31.9
+    }
+   }
+  },
+  {
+   "id": "all-pairs-32-grid",
+   "family": "all-pairs",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 2665,
+     "mean_chunk": 10.5
+    },
+    "2": {
+     "count": 2095,
+     "mean_chunk": 18.7
+    },
+    "3": {
+     "count": 2365,
+     "mean_chunk": 21.5
+    },
+    "4": {
+     "count": 2383,
+     "mean_chunk": 31.2
+    },
+    "6": {
+     "count": 2536,
+     "mean_chunk": 39.6
+    }
+   }
+  },
+  {
+   "id": "all-pairs-32-heavyhex",
+   "family": "all-pairs",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 3031,
+     "mean_chunk": 11.0
+    },
+    "2": {
+     "count": 2980,
+     "mean_chunk": 17.1
+    },
+    "3": {
+     "count": 3199,
+     "mean_chunk": 23.2
+    },
+    "4": {
+     "count": 3268,
+     "mean_chunk": 27.8
+    },
+    "6": {
+     "count": 3604,
+     "mean_chunk": 48.2
+    }
+   }
+  },
+  {
+   "id": "all-pairs-64-line",
+   "family": "all-pairs",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 8058,
+     "mean_chunk": 10.4
+    },
+    "2": {
+     "count": 13173,
+     "mean_chunk": 14.0
+    },
+    "3": {
+     "count": 13236,
+     "mean_chunk": 18.9
+    },
+    "4": {
+     "count": 13449,
+     "mean_chunk": 24.3
+    },
+    "6": {
+     "count": 13710,
+     "mean_chunk": 35.8
+    }
+   }
+  },
+  {
+   "id": "all-pairs-64-grid",
+   "family": "all-pairs",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 10191,
+     "mean_chunk": 15.2
+    },
+    "2": {
+     "count": 9849,
+     "mean_chunk": 24.9
+    },
+    "3": {
+     "count": 9222,
+     "mean_chunk": 31.9
+    },
+    "4": {
+     "count": 9522,
+     "mean_chunk": 51.8
+    },
+    "6": {
+     "count": 10740,
+     "mean_chunk": 52.7
+    }
+   }
+  },
+  {
+   "id": "all-pairs-64-heavyhex",
+   "family": "all-pairs",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 13242,
+     "mean_chunk": 16.2
+    },
+    "2": {
+     "count": 14103,
+     "mean_chunk": 25.4
+    },
+    "3": {
+     "count": 14415,
+     "mean_chunk": 36.1
+    },
+    "4": {
+     "count": 15297,
+     "mean_chunk": 45.5
+    },
+    "6": {
+     "count": 15810,
+     "mean_chunk": 60.2
+    }
+   }
+  },
+  {
+   "id": "qaoa-8-line",
+   "family": "qaoa",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 51,
+     "mean_chunk": 3.9
+    },
+    "2": {
+     "count": 51,
+     "mean_chunk": 3.9
+    },
+    "3": {
+     "count": 51,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 51,
+     "mean_chunk": 3.9
+    },
+    "6": {
+     "count": 51,
+     "mean_chunk": 3.9
+    }
+   }
+  },
+  {
+   "id": "qaoa-8-grid",
+   "family": "qaoa",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 39,
+     "mean_chunk": 3.0
+    },
+    "2": {
+     "count": 42,
+     "mean_chunk": 3.2
+    },
+    "3": {
+     "count": 42,
+     "mean_chunk": 3.2
+    },
+    "4": {
+     "count": 42,
+     "mean_chunk": 3.2
+    },
+    "6": {
+     "count": 42,
+     "mean_chunk": 3.2
+    }
+   }
+  },
+  {
+   "id": "qaoa-16-line",
+   "family": "qaoa",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 213,
+     "mean_chunk": 6.1
+    },
+    "2": {
+     "count": 213,
+     "mean_chunk": 6.1
+    },
+    "3": {
+     "count": 213,
+     "mean_chunk": 6.1
+    },
+    "4": {
+     "count": 213,
+     "mean_chunk": 6.1
+    },
+    "6": {
+     "count": 213,
+     "mean_chunk": 6.1
+    }
+   }
+  },
+  {
+   "id": "qaoa-16-grid",
+   "family": "qaoa",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 99,
+     "mean_chunk": 4.0
+    },
+    "2": {
+     "count": 111,
+     "mean_chunk": 3.8
+    },
+    "3": {
+     "count": 111,
+     "mean_chunk": 3.8
+    },
+    "4": {
+     "count": 111,
+     "mean_chunk": 3.8
+    },
+    "6": {
+     "count": 111,
+     "mean_chunk": 3.8
+    }
+   }
+  },
+  {
+   "id": "qaoa-16-heavyhex",
+   "family": "qaoa",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 135,
+     "mean_chunk": 3.8
+    },
+    "2": {
+     "count": 135,
+     "mean_chunk": 4.8
+    },
+    "3": {
+     "count": 135,
+     "mean_chunk": 4.8
+    },
+    "4": {
+     "count": 135,
+     "mean_chunk": 4.8
+    },
+    "6": {
+     "count": 135,
+     "mean_chunk": 4.8
+    }
+   }
+  },
+  {
+   "id": "qaoa-32-line",
+   "family": "qaoa",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 717,
+     "mean_chunk": 11.8
+    },
+    "2": {
+     "count": 717,
+     "mean_chunk": 11.8
+    },
+    "3": {
+     "count": 717,
+     "mean_chunk": 11.8
+    },
+    "4": {
+     "count": 717,
+     "mean_chunk": 11.8
+    },
+    "6": {
+     "count": 717,
+     "mean_chunk": 11.8
+    }
+   }
+  },
+  {
+   "id": "qaoa-32-grid",
+   "family": "qaoa",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 267,
+     "mean_chunk": 3.9
+    },
+    "2": {
+     "count": 273,
+     "mean_chunk": 3.9
+    },
+    "3": {
+     "count": 273,
+     "mean_chunk": 3.9
+    },
+    "4": {
+     "count": 273,
+     "mean_chunk": 3.9
+    },
+    "6": {
+     "count": 273,
+     "mean_chunk": 3.9
+    }
+   }
+  },
+  {
+   "id": "qaoa-32-heavyhex",
+   "family": "qaoa",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 438,
+     "mean_chunk": 4.7
+    },
+    "2": {
+     "count": 456,
+     "mean_chunk": 4.6
+    },
+    "3": {
+     "count": 456,
+     "mean_chunk": 4.6
+    },
+    "4": {
+     "count": 456,
+     "mean_chunk": 4.6
+    },
+    "6": {
+     "count": 456,
+     "mean_chunk": 4.6
+    }
+   }
+  },
+  {
+   "id": "qaoa-64-line",
+   "family": "qaoa",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 2673,
+     "mean_chunk": 23.0
+    },
+    "2": {
+     "count": 2673,
+     "mean_chunk": 23.0
+    },
+    "3": {
+     "count": 2673,
+     "mean_chunk": 23.0
+    },
+    "4": {
+     "count": 2673,
+     "mean_chunk": 23.0
+    },
+    "6": {
+     "count": 2673,
+     "mean_chunk": 23.0
+    }
+   }
+  },
+  {
+   "id": "qaoa-64-grid",
+   "family": "qaoa",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 828,
+     "mean_chunk": 6.1
+    },
+    "2": {
+     "count": 828,
+     "mean_chunk": 7.1
+    },
+    "3": {
+     "count": 828,
+     "mean_chunk": 7.1
+    },
+    "4": {
+     "count": 828,
+     "mean_chunk": 7.1
+    },
+    "6": {
+     "count": 828,
+     "mean_chunk": 7.1
+    }
+   }
+  },
+  {
+   "id": "qaoa-64-heavyhex",
+   "family": "qaoa",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 1401,
+     "mean_chunk": 4.4
+    },
+    "2": {
+     "count": 1134,
+     "mean_chunk": 5.9
+    },
+    "3": {
+     "count": 1134,
+     "mean_chunk": 5.9
+    },
+    "4": {
+     "count": 1134,
+     "mean_chunk": 5.9
+    },
+    "6": {
+     "count": 1134,
+     "mean_chunk": 5.9
+    }
+   }
+  },
+  {
+   "id": "random-8-line",
+   "family": "random",
+   "qubits": 8,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 154,
+     "mean_chunk": 4.8
+    },
+    "2": {
+     "count": 145,
+     "mean_chunk": 7.4
+    },
+    "3": {
+     "count": 150,
+     "mean_chunk": 9.3
+    },
+    "4": {
+     "count": 152,
+     "mean_chunk": 11.0
+    },
+    "6": {
+     "count": 152,
+     "mean_chunk": 12.0
+    }
+   }
+  },
+  {
+   "id": "random-8-grid",
+   "family": "random",
+   "qubits": 8,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 76,
+     "mean_chunk": 4.6
+    },
+    "2": {
+     "count": 66,
+     "mean_chunk": 7.0
+    },
+    "3": {
+     "count": 72,
+     "mean_chunk": 8.1
+    },
+    "4": {
+     "count": 72,
+     "mean_chunk": 9.2
+    },
+    "6": {
+     "count": 72,
+     "mean_chunk": 10.2
+    }
+   }
+  },
+  {
+   "id": "random-16-line",
+   "family": "random",
+   "qubits": 16,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 606,
+     "mean_chunk": 6.9
+    },
+    "2": {
+     "count": 627,
+     "mean_chunk": 11.8
+    },
+    "3": {
+     "count": 630,
+     "mean_chunk": 14.6
+    },
+    "4": {
+     "count": 541,
+     "mean_chunk": 15.9
+    },
+    "6": {
+     "count": 624,
+     "mean_chunk": 20.0
+    }
+   }
+  },
+  {
+   "id": "random-16-grid",
+   "family": "random",
+   "qubits": 16,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 189,
+     "mean_chunk": 8.0
+    },
+    "2": {
+     "count": 201,
+     "mean_chunk": 11.2
+    },
+    "3": {
+     "count": 187,
+     "mean_chunk": 16.0
+    },
+    "4": {
+     "count": 222,
+     "mean_chunk": 14.8
+    },
+    "6": {
+     "count": 208,
+     "mean_chunk": 18.3
+    }
+   }
+  },
+  {
+   "id": "random-16-heavyhex",
+   "family": "random",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 297,
+     "mean_chunk": 8.9
+    },
+    "2": {
+     "count": 313,
+     "mean_chunk": 12.5
+    },
+    "3": {
+     "count": 338,
+     "mean_chunk": 13.0
+    },
+    "4": {
+     "count": 367,
+     "mean_chunk": 16.6
+    },
+    "6": {
+     "count": 343,
+     "mean_chunk": 19.9
+    }
+   }
+  },
+  {
+   "id": "random-32-line",
+   "family": "random",
+   "qubits": 32,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 2406,
+     "mean_chunk": 9.7
+    },
+    "2": {
+     "count": 1985,
+     "mean_chunk": 16.9
+    },
+    "3": {
+     "count": 2174,
+     "mean_chunk": 21.1
+    },
+    "4": {
+     "count": 2024,
+     "mean_chunk": 21.3
+    },
+    "6": {
+     "count": 2010,
+     "mean_chunk": 27.4
+    }
+   }
+  },
+  {
+   "id": "random-32-grid",
+   "family": "random",
+   "qubits": 32,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 593,
+     "mean_chunk": 9.9
+    },
+    "2": {
+     "count": 620,
+     "mean_chunk": 13.9
+    },
+    "3": {
+     "count": 566,
+     "mean_chunk": 18.2
+    },
+    "4": {
+     "count": 600,
+     "mean_chunk": 20.0
+    },
+    "6": {
+     "count": 621,
+     "mean_chunk": 21.4
+    }
+   }
+  },
+  {
+   "id": "random-32-heavyhex",
+   "family": "random",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 924,
+     "mean_chunk": 10.0
+    },
+    "2": {
+     "count": 915,
+     "mean_chunk": 14.7
+    },
+    "3": {
+     "count": 942,
+     "mean_chunk": 16.2
+    },
+    "4": {
+     "count": 857,
+     "mean_chunk": 21.2
+    },
+    "6": {
+     "count": 968,
+     "mean_chunk": 22.5
+    }
+   }
+  },
+  {
+   "id": "random-64-line",
+   "family": "random",
+   "qubits": 64,
+   "chip": "line",
+   "by_k": {
+    "1": {
+     "count": 9265,
+     "mean_chunk": 18.2
+    },
+    "2": {
+     "count": 9102,
+     "mean_chunk": 28.3
+    },
+    "3": {
+     "count": 9037,
+     "mean_chunk": 39.0
+    },
+    "4": {
+     "count": 8988,
+     "mean_chunk": 53.7
+    },
+    "6": {
+     "count": 9465,
+     "mean_chunk": 60.1
+    }
+   }
+  },
+  {
+   "id": "random-64-grid",
+   "family": "random",
+   "qubits": 64,
+   "chip": "grid",
+   "by_k": {
+    "1": {
+     "count": 1858,
+     "mean_chunk": 20.1
+    },
+    "2": {
+     "count": 1818,
+     "mean_chunk": 37.7
+    },
+    "3": {
+     "count": 1855,
+     "mean_chunk": 47.0
+    },
+    "4": {
+     "count": 1771,
+     "mean_chunk": 57.0
+    },
+    "6": {
+     "count": 1868,
+     "mean_chunk": 70.2
+    }
+   }
+  },
+  {
+   "id": "random-64-heavyhex",
+   "family": "random",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "by_k": {
+    "1": {
+     "count": 3100,
+     "mean_chunk": 18.3
+    },
+    "2": {
+     "count": 3031,
+     "mean_chunk": 38.9
+    },
+    "3": {
+     "count": 3225,
+     "mean_chunk": 44.3
+    },
+    "4": {
+     "count": 3022,
+     "mean_chunk": 54.1
+    },
+    "6": {
+     "count": 3323,
+     "mean_chunk": 56.8
+    }
+   }
+  }
+ ]
+}
