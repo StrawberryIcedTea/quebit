@@ -160,3 +160,26 @@ def test_adaptive_model_is_never_worse_than_naive_or_the_fixed_chunk():
         count = {key: two_qubit_count(models.get(key).compile(circuit, chip).circuit) for key in ("naive", "chunk", "adaptive")}
         assert count["adaptive"] <= min(count["naive"], count["chunk"])
         assert legal(models.get("adaptive").compile(circuit, chip).circuit, chip)
+
+
+def test_chunk_router_can_be_stepped_and_copied():
+    from quebit.bench import random_circuit
+    from quebit.chunk_router import ChunkRouter, route_chunked
+    from quebit.compiler import Chip
+
+    chip = Chip.grid(2, 4)
+    circuit = random_circuit(8, 80, seed=4)
+    whole = route_chunked(circuit, chip, chunk_size=10)
+
+    router = ChunkRouter(circuit, chip)
+    for _ in range(5):
+        router.step(10)
+    twin = router.copy()
+    while twin.step(3):  # the copy goes its own way with another chunk size...
+        pass
+    while router.step(10):  # ...without disturbing the original
+        pass
+    assert router.result().circuit == whole.circuit
+    assert router.swaps == sum(whole.inserted)
+    assert twin.result().circuit != whole.circuit
+
