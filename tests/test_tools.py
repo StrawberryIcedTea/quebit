@@ -183,3 +183,44 @@ def test_chunk_router_can_be_stepped_and_copied():
     assert router.swaps == sum(whole.inserted)
     assert twin.result().circuit != whole.circuit
 
+
+# --- per-qubit router -------------------------------------------------------
+
+
+def test_two_qubit_layers_follow_shared_qubits_not_written_order():
+    from quebit.qubit_router import two_qubit_layers
+
+    circuit = parse("cx 0, 1\ncx 2, 3\nh 4\ncx 1, 2\ncx 0, 3\ncx 4, 5")
+    assert two_qubit_layers(circuit) == {0: 0, 1: 0, 3: 1, 4: 1, 5: 0}
+
+
+@pytest.mark.parametrize("settings", [{}, {"layers": 3}, {"gates_per_qubit": None, "layers": 2}])
+def test_per_qubit_router_output_fits_the_chip_and_keeps_every_gate(settings):
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+    from quebit.qubit_router import route_per_qubit
+    from quebit.verify import legal
+
+    for chip in (Chip.line(7), Chip.grid(2, 4), Chip.star(6), Chip.heavy_hex(2, 7)):
+        circuit = random_circuit(chip.num_qubits, 80, seed=5)
+        routed = route_per_qubit(circuit, chip, **settings)
+        assert legal(routed.circuit, chip)
+        kept = [gate for gate, added in zip(routed.circuit, routed.inserted) if not added]
+        assert sorted(gate.name for gate in kept) == sorted(gate.name for gate in circuit)
+        assert len(routed.serves) == len(routed.circuit)
+
+
+def test_per_qubit_model_is_correct_on_small_circuits():
+    """Simulates, so it is skipped until sim.apply_gate is written."""
+    from quebit import models
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+    from quebit.verify import equivalent
+
+    for seed in range(5):
+        for chip in (Chip.line(6), Chip.grid(2, 3), Chip.star(5)):
+            circuit = random_circuit(chip.num_qubits, 40, seed)
+            result = equivalent(circuit, models.get("perqubit").compile(circuit, chip), chip)
+            if result is None:
+                pytest.skip("sim.apply_gate is not written yet")
+            assert result is True
