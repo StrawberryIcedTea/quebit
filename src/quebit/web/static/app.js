@@ -801,22 +801,22 @@ function contenders() {
     .filter((m) => m.run)
     .map((m) => {
       const cases = Object.fromEntries(m.run.cases.map((c) => [c.id, c]));
-      return { key: m.key, name: m.name, color: m.color, run: m.run, totals: m.run.totals, count: (id) => (cases[id] ? cases[id].two_qubit_out : null), cases };
+      return { key: m.key, name: m.name, color: m.color, run: m.run, totals: m.run.totals, count: (id, field = "two_qubit_out") => (cases[id] ? cases[id][field] : null), cases };
     });
   const tools = TOOLS.map((series) => ({ ...series, tool: tool(series.key) }))
     .filter((t) => t.tool)
-    .map((t) => ({ key: t.key, name: t.name, color: t.color, tool: t.tool, totals: t.tool.totals, count: (id) => (t.tool.cases[id] ? t.tool.cases[id].two_qubit_out : null) }));
+    .map((t) => ({ key: t.key, name: t.name, color: t.color, tool: t.tool, totals: t.tool.totals, count: (id, field = "two_qubit_out") => (t.tool.cases[id] ? t.tool.cases[id][field] : null) }));
   return { ours, tools, all: [...ours, ...tools] };
 }
 
-function familyTotals(all, ids) {
+function familyTotals(all, ids, field = "two_qubit_out") {
   const families = [...new Set(ids.map(familyOf))];
   const short = { "ghz-chain": "GHZ chain", "ghz-fanout": "GHZ fan-out", bv: "Bernstein-Vazirani", "all-pairs": "All pairs", qaoa: "QAOA", random: "Random" };
   return families.map((family) => {
     const mine = ids.filter((id) => familyOf(id) === family);
     const values = {};
     all.forEach((c) => {
-      const counts = mine.map(c.count);
+      const counts = mine.map((id) => c.count(id, field));
       values[c.key] = counts.some((v) => v == null) ? null : counts.reduce((a, b) => a + b, 0);
     });
     return { label: short[family] || family, values };
@@ -858,6 +858,12 @@ function industryPage() {
     <div class="card"><div class="card-header"><div class="card-title">Two-qubit gates after compiling, by circuit family</div>${legend(all)}</div>
       <div class="chart" id="family-chart"></div>
       <div class="card-footer">Each bar sums every case of a family (8 to 64 qubits, all chip shapes), so the 64-qubit cases dominate. Lower is better.</div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Two-qubit depth after compiling, by circuit family</div>${legend(all)}</div>
+      <div class="chart" id="depth-chart"></div>
+      <div class="card-footer">Depth is the number of layers of two-qubit gates, which sets how long the circuit takes to run on the chip. Each bar sums every case of a family. Lower is better.</div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Compile time for the whole suite</div><div class="card-note">Seconds, on this machine</div></div>
+      <div class="chart" id="time-chart"></div>
+      <div class="card-footer">The axis is logarithmic: each gridline is ten times the one before, because the times span several orders of magnitude. Lower is better. Qiskit’s time is for one seed; its gate counts are the best of 5 seeds, which costs five times as long.</div></div>
     <div class="card"><div class="card-header"><div class="card-title">Every case</div><div class="card-note">Baselines measured ${when(base.measured_at)}. The lowest gate count in each row is bold</div></div>
       <div class="table-wrap"><table><thead><tr><th>Circuit</th><th class="num">Qubits</th><th>Chip</th><th class="num">Before</th>
         ${all.map((c) => `<th class="num">${esc(c.name)}</th>`).join("")}${tools.map((c) => `<th class="num">${esc(c.name)} depth</th>`).join("")}</tr></thead>
@@ -871,9 +877,9 @@ function industryPage() {
       </ul></div></div>`;
 }
 
-function drawFamilies(el) {
+function drawFamilies(el, field = "two_qubit_out", what = "two-qubit gates") {
   const { all } = contenders();
-  const data = familyTotals(all, Object.keys(state.bench.baselines.tools[0].cases));
+  const data = familyTotals(all, Object.keys(state.bench.baselines.tools[0].cases), field);
   const series = all.filter((s) => data.some((d) => d.values[s.key] != null));
   const W = el.clientWidth - 32, H = 260, L = 46, R = 8, T = 10, B = 30;
   const top = niceMax(Math.max(...data.flatMap((d) => series.map((s) => d.values[s.key] || 0))));
@@ -898,12 +904,42 @@ function drawFamilies(el) {
     });
     svg += `<rect class="hit" x="${L + group * i}" y="${T}" width="${group}" height="${H - T - B}" ${tip(html)}/>`;
   });
-  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grouped bar chart of two-qubit gates by circuit family for each QueBit model, Qiskit and TKET">${svg}</svg>`;
+  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grouped bar chart of ${what} by circuit family for each QueBit model, Qiskit and TKET">${svg}</svg>`;
+}
+
+// One dot per compiler on a logarithmic axis. Dots, not bars: a bar's length
+// only means something when the axis starts at zero, and a log axis cannot.
+function drawTimes(el) {
+  const { all } = contenders();
+  const rows = all.map((c) => ({ ...c, seconds: c.totals.time_ms / 1000 })).filter((r) => r.seconds > 0);
+  const seconds = (v) => (v >= 100 ? fmt(Math.round(v)) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + " s";
+  const longest = Math.max(...rows.map((r) => r.name.length));
+  const W = el.clientWidth - 32, ROW = 30, T = 8, B = 28, L = Math.min(W / 2.5, 16 + longest * 6.6), R = 72;
+  const H = T + rows.length * ROW + B;
+  const lo = Math.floor(Math.log10(Math.min(...rows.map((r) => r.seconds)))), hi = Math.ceil(Math.log10(Math.max(...rows.map((r) => r.seconds))));
+  const x = (v) => L + ((W - L - R) * (Math.log10(v) - lo)) / Math.max(1, hi - lo);
+  let svg = "";
+  for (let e = lo; e <= hi; e++) {
+    const v = 10 ** e;
+    svg += `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H - B}"/><text class="axis-text" x="${x(v)}" y="${H - 8}" text-anchor="middle">${v >= 1 ? fmt(v) : v} s</text>`;
+  }
+  rows.forEach((r, i) => {
+    const cy = T + i * ROW + ROW / 2;
+    const html = `<b>${esc(r.name)}</b><div class="line"><span>Whole suite</span><i>${seconds(r.seconds)}</i></div><div class="line"><span>Two-qubit gates</span><i>${fmt(r.totals.two_qubit_out)}</i></div>`;
+    svg += `<text class="axis-text" x="${L - 12}" y="${cy + 4}" text-anchor="end" style="fill:var(--foreground)">${esc(r.name)}</text>
+      <line x1="${L}" x2="${x(r.seconds)}" y1="${cy}" y2="${cy}" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="${x(r.seconds)}" cy="${cy}" r="6" fill="${r.color}" stroke="var(--card)" stroke-width="2"/>
+      <text class="end-label" x="${x(r.seconds) + 12}" y="${cy + 4}">${seconds(r.seconds)}</text>
+      <rect class="hit" x="0" y="${cy - ROW / 2}" width="${W}" height="${ROW}" ${tip(html)}/>`;
+  });
+  el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plot of total compile time in seconds for each QueBit model, TKET and Qiskit, on a logarithmic axis">${svg}</svg>`;
 }
 
 function drawCharts() {
   if ($("#trend-chart")) drawTrend($("#trend-chart"));
   if ($("#family-chart")) drawFamilies($("#family-chart"));
+  if ($("#depth-chart")) drawFamilies($("#depth-chart"), "depth_out", "two-qubit depth");
+  if ($("#time-chart")) drawTimes($("#time-chart"));
 }
 
 // --- events ------------------------------------------------------------------------
