@@ -30,11 +30,12 @@ from pathlib import Path
 from quebit.chunk_router import route_chunked
 from quebit.circuit import Circuit, depth, two_qubit_count
 from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, route
+from quebit.placement import improve_by_exchange, pair_weights, round_trips
 from quebit.qubit_router import route_per_qubit
 
 DEFAULT_MODEL = "naive"
 # The files whose contents decide what a model outputs. Add new router files here.
-COMPILER_FILES = ["circuit.py", "compiler.py", "chunk_router.py", "qubit_router.py", "models.py"]
+COMPILER_FILES = ["circuit.py", "compiler.py", "chunk_router.py", "qubit_router.py", "placement.py", "models.py"]
 
 
 @dataclass(frozen=True)
@@ -189,6 +190,46 @@ def perqubit(circuit: Circuit, chip: Chip) -> Compiled:
             routed.circuit,
             "SWAPs (highlighted) were chosen by scoring each one against the next gate of the two qubits it moves. "
             "Gates on separate qubits may have changed order.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs expanded",
+            expanded,
+            "Each SWAP is written out as the three CX gates it costs on real hardware.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+@model(
+    "roundtrip",
+    "Round-trip placement",
+    "Chooses where the qubits start before routing: improves the default layout by exchanging qubits, "
+    "then routes the circuit forwards and backwards twice and starts from where that ends. "
+    "Routing is the per-qubit router. Five routing passes in all.",
+)
+def roundtrip(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+
+    def router(gates: Circuit, on: Chip, placement: list[int]):
+        return route_per_qubit(gates, on, placement, **PER_QUBIT)
+
+    start = improve_by_exchange(pair_weights(tidy), chip, list(range(chip.num_qubits)))
+    start = round_trips(router, tidy, chip, start, trips=2)
+    routed = router(tidy, chip, start)
+    expanded = expand_swaps(routed.circuit)
+    final = cancel(expanded)
+    moved = sum(1 for q, p in enumerate(start) if q != p)
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            f"A starting placement was chosen first ({moved} of {chip.num_qubits} qubits start somewhere other than "
+            "their own number), then SWAPs (highlighted) were added by the per-qubit router.",
             physical=True,
         ),
         Stage(
