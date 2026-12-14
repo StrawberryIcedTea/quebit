@@ -1,6 +1,9 @@
-"""The QueBit web interface: a small local server, standard library only.
+"""The QueBit API: a small local server, standard library only.
 
-    uv run quebit-web            then open http://localhost:8642
+    uv run quebit-web            serves the API on http://localhost:8642
+
+The interface is a separate Next.js app in src/frontend (npm run dev, then
+open http://localhost:3000). It calls this server for everything under /api.
 
 The server holds no compiler state. Compiling and benchmarking each run in a
 fresh Python process, so edits to the compiler show up on the next click.
@@ -8,14 +11,12 @@ fresh Python process, so edits to the compiler show up on the next click.
 
 import argparse
 import json
-import mimetypes
 import subprocess
 import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-STATIC = Path(__file__).parent / "static"
 DATA_DIR = Path("benchmarks")
 
 
@@ -51,8 +52,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(run_module("quebit.models", ["--json"]))
         elif path.startswith("/api/"):
             self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
+        elif path == "/":
+            self.send_json({"service": "QueBit API", "interface": "http://localhost:3000 (cd src/frontend && npm run dev)"})
         else:
-            self.send_static("index.html" if path == "/" else path.lstrip("/"))
+            self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:
         try:
@@ -82,32 +85,20 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def send_static(self, name: str) -> None:
-        path = (STATIC / name).resolve()
-        if STATIC.resolve() not in path.parents or not path.is_file():
-            self.send_error(HTTPStatus.NOT_FOUND)
-            return
-        data = path.read_bytes()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", mimetypes.guess_type(path.name)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(data)
-
     def log_message(self, format: str, *args) -> None:
         pass  # keep the terminal quiet
 
 
 def main() -> None:
     global DATA_DIR
-    parser = argparse.ArgumentParser(description="Serve the QueBit web interface.")
+    parser = argparse.ArgumentParser(description="Serve the QueBit API for the web interface.")
     parser.add_argument("--port", type=int, default=8642)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR, help="where runs.json and baselines.json live")
     args = parser.parse_args()
     DATA_DIR = args.data_dir
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"QueBit is running at http://localhost:{args.port}  (Ctrl+C to stop)")
+    print(f"QueBit API is running at http://localhost:{args.port}  (Ctrl+C to stop)")
+    print("Start the interface with: cd src/frontend && npm run dev   then open http://localhost:3000")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -10,13 +10,22 @@ Stats are for the main model, Round-trip placement, totalled over the 66-case be
 
 ## Quick Start
 
+**API** (the compiler, in Python):
 ```bash
 uv sync
 uv run quebit-web
 ```
 
-The interface will be available at:
-- http://localhost:8642
+**Interface** (separate terminal):
+```bash
+cd src/frontend
+npm install
+npm run dev
+```
+
+Services will be available at:
+- Interface: http://localhost:3000
+- API: http://localhost:8642
 
 ## Core Features
 
@@ -64,7 +73,12 @@ Runs are saved to `benchmarks/runs.json` and shown on the Iterations page.
 │   ├── baselines.py      # Qiskit and TKET measurements
 │   ├── sim.py            # State-vector simulator
 │   ├── verify.py         # Checks a compiled circuit is still correct
-│   └── web/              # Local web interface
+│   └── web/              # The API the interface calls
+├── src/frontend/         # Next.js interface
+│   └── src/
+│       ├── app/          # The four pages (App Router)
+│       ├── components/   # Charts, compiler views, shadcn/ui
+│       └── lib/          # API client and types
 ├── experiments/          # One-off experiments and their data
 ├── benchmarks/           # Recorded runs and baselines
 └── tests/
