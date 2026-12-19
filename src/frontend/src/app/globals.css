@@ -206,3 +206,191 @@
     color: color-mix(in oklab, var(--badge-ink), oklch(1 0 0) 32%);
   }
 }
+
+/* Documentation pages: the typography of a rendered markdown file. Everything
+   is scoped to `.doc`, which wraps the output of components/docs/markdown.tsx. */
+@layer components {
+  .doc {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+  .doc > :first-child {
+    margin-top: 0;
+  }
+  .doc p,
+  .doc ul,
+  .doc ol,
+  .doc pre,
+  .doc blockquote,
+  .doc .doc-table {
+    margin-block: 1.1em;
+  }
+  .doc h2,
+  .doc h3 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    /* Clear the fixed header when a heading is jumped to. */
+    scroll-margin-top: 1.5rem;
+    text-wrap: balance;
+  }
+  .doc h2 {
+    margin-top: 2.5em;
+    margin-bottom: 0.6em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.375rem;
+  }
+  .doc h3 {
+    margin-top: 1.9em;
+    margin-bottom: 0.5em;
+    font-size: 1.0625rem;
+  }
+  .doc .doc-anchor {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+  .doc .doc-anchor:hover::after {
+    content: " #";
+    color: var(--muted-foreground);
+    font-weight: 400;
+  }
+  .doc a:not(.doc-anchor) {
+    color: var(--series-1);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--series-1) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .doc a:not(.doc-anchor):hover {
+    text-decoration-color: currentColor;
+  }
+  .doc .doc-external {
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.1em;
+    vertical-align: -0.05em;
+    opacity: 0.7;
+  }
+  .doc strong {
+    font-weight: 600;
+  }
+  .doc ul,
+  .doc ol {
+    padding-left: 1.4em;
+  }
+  .doc ul {
+    list-style: disc;
+  }
+  .doc ol {
+    list-style: decimal;
+  }
+  .doc li {
+    margin-block: 0.35em;
+    padding-left: 0.2em;
+  }
+  .doc li::marker {
+    color: var(--muted-foreground);
+  }
+  .doc li > p {
+    margin-block: 0.5em;
+  }
+  .doc blockquote {
+    padding: 0.1em 1em;
+    border-left: 3px solid var(--border);
+    color: var(--muted-foreground);
+  }
+  .doc hr {
+    margin-block: 2.5em;
+    border-color: var(--border);
+  }
+
+  /* Code. Inline code is a small tinted chip; a block scrolls sideways on its own. */
+  .doc code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+  .doc :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 0.375rem;
+    background: var(--muted);
+  }
+  .doc pre {
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: color-mix(in oklab, var(--muted) 55%, transparent);
+    line-height: 1.6;
+  }
+  .doc pre code {
+    font-size: 0.8125rem;
+  }
+  .doc .hljs-comment,
+  .doc .hljs-quote {
+    color: var(--muted-foreground);
+    font-style: italic;
+  }
+  .doc .hljs-keyword,
+  .doc .hljs-selector-tag,
+  .doc .hljs-built_in {
+    color: var(--series-5);
+  }
+  .doc .hljs-string,
+  .doc .hljs-attr {
+    color: var(--series-3);
+  }
+  .doc .hljs-number,
+  .doc .hljs-literal {
+    color: var(--series-2);
+  }
+  .doc .hljs-title,
+  .doc .hljs-section {
+    color: var(--series-1);
+  }
+
+  /* Tables. The wrapper scrolls so a wide table never widens the page. */
+  .doc .doc-table {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+  }
+  .doc table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc th,
+  .doc td {
+    padding: 0.5rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  /* Columns of figures (right-aligned in the markdown) never wrap. */
+  .doc th[style*="right"],
+  .doc td[style*="right"] {
+    white-space: nowrap;
+  }
+  .doc th {
+    background: color-mix(in oklab, var(--muted) 70%, transparent);
+    font-weight: 600;
+  }
+  .doc tbody tr {
+    border-top: 1px solid var(--border);
+  }
+  .doc tbody tr:hover {
+    background: color-mix(in oklab, var(--muted) 40%, transparent);
+  }
+}
+
+/* A link in a table's first column (a model's name) stays on one line. */
+@layer components {
+  .doc td:first-child a {
+    white-space: nowrap;
+  }
+}
