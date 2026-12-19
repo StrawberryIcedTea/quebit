@@ -34,6 +34,7 @@ Services will be available at:
 - **Routing view**: Step through every SWAP on a drawing of the chip
 - **Iterations**: Record a benchmark run each time a model changes
 - **Industry baselines**: Qiskit and TKET measured on the same cases
+- **Docs**: Every model and experiment written up, readable in the interface
 - **Chips**: Line, ring, grid, star, fully connected and heavy-hex layouts
 
 ## Models
@@ -49,6 +50,8 @@ Totals over the 66-case suite (6 circuit families, 8 to 64 qubits, line, grid an
 | **Round-trip placement** | **59,324** | **17,379** | **12.2 s** |
 | TKET 2.18.5 | 68,723 | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | 35,632 | 9,645 | 5.9 s |
+
+How each model works, and the experiments behind them, are in [docs/](docs/index.md).
 
 ## Benchmarks
 
@@ -76,9 +79,10 @@ Runs are saved to `benchmarks/runs.json` and shown on the Iterations page.
 │   └── web/              # The API the interface calls
 ├── src/frontend/         # Next.js interface
 │   └── src/
-│       ├── app/          # The four pages (App Router)
-│       ├── components/   # Charts, compiler views, shadcn/ui
-│       └── lib/          # API client and types
+│       ├── app/          # The pages (App Router)
+│       ├── components/   # Charts, compiler views, docs viewer, shadcn/ui
+│       └── lib/          # API client, types and the docs loader
+├── docs/                 # Models and experiments, in markdown
 ├── experiments/          # One-off experiments and their data
 ├── benchmarks/           # Recorded runs and baselines
 └── tests/

@@ -1,9 +1,9 @@
-import { ChartColumn, ChartLine, Route, Workflow } from "lucide-react";
+import { BookOpen, ChartColumn, ChartLine, Route, Workflow } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: React.ReactNode };
 export type NavGroup = { label: string; items: NavItem[] };
 
-/** The four pages, grouped the way the sidebar and the breadcrumbs show them. */
+/** The pages, grouped the way the sidebar and the breadcrumbs show them. */
 export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Compiler",
@@ -18,6 +18,10 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/benchmarks", label: "Iterations", icon: <ChartLine /> },
       { href: "/industry", label: "Industry baselines", icon: <ChartColumn /> },
     ],
+  },
+  {
+    label: "Learn",
+    items: [{ href: "/docs", label: "Docs", icon: <BookOpen /> }],
   },
 ];
 
