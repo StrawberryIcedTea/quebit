@@ -18,6 +18,11 @@ the qubit pairs:
 
     change for the gates blocked now  +  later_weight x change for the later gates
 
+A SWAP that can be merged also gets `merge_bonus` taken off its score. A SWAP
+directly after a CX or CZ on the same two qubits costs one extra two-qubit
+gate instead of three once `compiler.merge_swaps` has run, so it is worth
+choosing even when it is slightly worse for the distances.
+
 The lowest score wins. Everything else (run what can run, one SWAP at a time,
 fall back to the naive walk if stuck) is the same as the chunk router.
 """
@@ -49,6 +54,7 @@ def route_per_qubit(
     gates_per_qubit: int | None = 2,
     layers: int | None = None,
     later_weight: float = 0.5,
+    merge_bonus: float = 0.0,
 ) -> Routed:
     start = list(placement) if placement is not None else list(range(chip.num_qubits))
     where = list(start)  # where[program_qubit] = physical qubit, right now
@@ -78,11 +84,17 @@ def route_per_qubit(
         for q in circuit[i].qubits:
             gates_on[q].append(i)
     finished = {q: 0 for q in gates_on}
+    # Per physical qubit, the last two-qubit gate or SWAP on it: (its place in `out`, is it a SWAP).
+    # A SWAP on a and b can merge when both saw the same gate last and that gate is not a SWAP.
+    last_two: dict[int, tuple[int, bool]] = {}
 
     def run(i: int) -> None:
         out.append(Gate(circuit[i].name, tuple(where[q] for q in circuit[i].qubits)))
         inserted.append(False)
         serves.append(str(circuit[i]))
+        if len(circuit[i].qubits) == 2:
+            for q in circuit[i].qubits:
+                last_two[where[q]] = (len(out) - 1, False)
         done[i] = True
         ready.discard(i)
         for nxt in unlocks[i]:
@@ -94,6 +106,7 @@ def route_per_qubit(
         out.append(Gate("swap", (a, b)))
         inserted.append(True)
         serves.append(why)
+        last_two[a] = last_two[b] = (len(out) - 1, True)
         _swap_occupants(where, a, b)
 
     def runnable(i: int) -> bool:
@@ -156,7 +169,8 @@ def route_per_qubit(
         def score(edge: tuple[int, int]) -> float:
             a, b = edge
             later = set(upcoming(occupant[a])) | set(upcoming(occupant[b]))
-            return change(a, b, blocked) + later_weight * change(a, b, later)
+            mergeable = a in last_two and last_two[a] == last_two.get(b) and not last_two[a][1]
+            return change(a, b, blocked) + later_weight * change(a, b, later) - (merge_bonus if mergeable else 0.0)
 
         candidates = sorted(
             {

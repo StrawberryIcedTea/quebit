@@ -49,7 +49,7 @@ One gate became seven: two SWAPs at three CX each, plus the gate itself.
 
 ## Routing
 
-**Routing** is choosing which SWAPs to add, and when, so that every two-qubit gate ends up on two connected qubits. All five models are different answers to that one question.
+**Routing** is choosing which SWAPs to add, and when, so that every two-qubit gate ends up on two connected qubits. Every model is a different answer to that one question.
 
 A good router adds few SWAPs. The best SWAPs help more than one gate: they bring a pair together now and leave the other qubits in a useful position for the gates that follow.
 
@@ -81,11 +81,11 @@ The real goal is **fidelity**: the chance that the chip gives the right answer. 
 
 ## The pipeline
 
-Every model runs the same four passes and differs only in the routing step.
+Every model runs the same four passes and differs mainly in the routing step.
 
 1. **Cancel.** Remove pairs of gates that undo each other.
 2. **Place and route.** Choose a placement and add SWAPs. This is the part each model does differently.
-3. **Expand SWAPs.** Write each SWAP as three CX gates.
+3. **Expand SWAPs.** Write each SWAP as three CX gates. The newest model [merges](models/swapmerge.md) a SWAP with the gate beside it here instead, which is cheaper.
 4. **Cancel again.** The expanded SWAPs sometimes sit next to a gate they cancel with.
 
 The passes are in [compiler.py](../src/quebit/compiler.py) and the models are registered in [models.py](../src/quebit/models.py).

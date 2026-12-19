@@ -7,7 +7,7 @@ order: 5
 
 **Key:** `roundtrip` · **Result:** 59,324 two-qubit gates, depth 17,379, 12.2 s
 
-The current best model. Every earlier model starts with program qubit `i` on physical qubit `i`, which ignores the circuit completely. This one works out a better starting placement first, then routes with the [per-qubit router](perqubit.md).
+Every earlier model starts with program qubit `i` on physical qubit `i`, which ignores the circuit completely. This one works out a better starting placement first, then routes with the [per-qubit router](perqubit.md).
 
 ## How it works
 
@@ -90,6 +90,10 @@ The many other placement ideas that were tried, including random starts and aver
 The benchmark circuits are built so that qubit `i` mostly interacts with qubit `i+1`. That happens to suit the default placement, so the default is a better start than it would be on an arbitrary circuit.
 
 To check, the same circuits were run with their qubit numbers scrambled. The default placement got much worse (115,705 gates), but this model held up at 68,584, level with TKET on those circuits. See [the shuffled suite](../experiments/placement.md#the-shuffled-suite).
+
+## What came next
+
+The [SWAP merging model](swapmerge.md) keeps this placement search and makes the SWAPs themselves cheaper.
 
 ## Code
 
