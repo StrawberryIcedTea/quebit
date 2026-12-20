@@ -517,3 +517,91 @@ def test_worker_traces_the_best_of_tries_model():
     out = compile_request({"text": "cz 0, 3\ncz 0, 1\ncz 0, 2\ncz 1, 3", "chip": {"shape": "line", "n": 4}, "model": "tries"})
     assert out["summary"]["legal"]
     assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
+
+
+def test_mixed_starts_model_is_exactly_right_and_never_worse_than_best_of_tries():
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import all_pairs, bernstein_vazirani, random_circuit
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+
+    for chip in (Chip.line(5), Chip.grid(2, 3)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(2)] + [all_pairs(n), bernstein_vazirani(n)]:
+            compiled = models.get("mixed").compile(circuit, chip)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+            # It contains every try the best-of-8 model makes.
+            assert two_qubit_count(compiled.circuit) <= two_qubit_count(models.get("tries").compile(circuit, chip).circuit)
+
+
+def test_mixed_starts_gives_small_chips_more_rounds():
+    from quebit.bench import CHIPS
+    from quebit.models import mixed_rounds
+
+    assert [mixed_rounds(CHIPS[key]()) for key in [(8, "grid"), (16, "heavyhex"), (32, "line"), (64, "heavyhex")]] == [8, 4, 2, 1]
+
+
+def test_depth_weight_makes_a_random_circuit_shallower():
+    from quebit.bench import CHIPS, random_circuit
+    from quebit.circuit import depth
+    from quebit.compiler import cancel, merge_swaps
+    from quebit.qubit_router import route_per_qubit
+
+    chip = CHIPS[32, "grid"]()
+    plain = aware = 0
+    for seed in range(4):
+        circuit = random_circuit(32, seed=seed)
+        for weight in (0.0, 0.01):
+            routed = route_per_qubit(circuit, chip, gates_per_qubit=1, later_weight=0.25, commute=True, focus=1, depth_weight=weight, depth_cap=30)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in routed.circuit)
+            layers = depth(cancel(merge_swaps(routed.circuit)), two_qubit_only=True)
+            plain, aware = (plain + layers, aware) if weight == 0 else (plain, aware + layers)
+    assert aware < plain
+
+
+def test_depth_aware_model_is_exactly_right_on_small_circuits():
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import all_pairs, random_circuit
+    from quebit.compiler import Chip
+
+    for chip in (Chip.line(5), Chip.grid(2, 3)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(2)] + [all_pairs(n)]:
+            compiled = models.get("shallow").compile(circuit, chip)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+
+
+def test_bridging_never_changes_what_a_circuit_does():
+    import random
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from quebit.compiler import Chip, cancel, merge_swaps
+    from quebit.qubit_router import route_per_qubit
+
+    rng = random.Random(5)
+    bridged = 0
+    for _ in range(120):
+        chip = rng.choice([Chip.line(5), Chip.grid(2, 3), Chip.ring(6)])
+        n = chip.num_qubits
+        circuit = []
+        for _ in range(rng.randint(5, 30)):
+            if rng.random() < 0.3:
+                circuit.append(Gate(rng.choice("hxyzst"), (rng.randrange(n),)))
+            else:
+                circuit.append(Gate(rng.choice(["cx", "cz"]), tuple(rng.sample(range(n), 2))))
+        placement = list(range(n))
+        rng.shuffle(placement)
+        routed = route_per_qubit(circuit, chip, placement, gates_per_qubit=1, later_weight=0.25, merge_bonus=0.5, commute=True, focus=1, bridge=-1.0)
+        assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in routed.circuit)
+        bridged += any("bridged" in why for why in routed.serves)
+        compiled = SimpleNamespace(circuit=cancel(merge_swaps(routed.circuit)), routed=routed, placement=routed.placement)
+        assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+    assert bridged > 30  # bridges were really used

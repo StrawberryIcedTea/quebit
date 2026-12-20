@@ -401,6 +401,143 @@ def tries(circuit: Circuit, chip: Chip) -> Compiled:
     return Compiled(final, routed.placement, stages, routed)
 
 
+def mixed_rounds(chip: Chip) -> int:
+    """How many rounds of random tries the mixed starts model makes: more on small chips, where a try is cheap."""
+    return 1 if chip.num_qubits > 40 else 2 if chip.num_qubits > 20 else 4 if chip.num_qubits > 10 else 8
+
+
+def mixed_plans(tidy: Circuit, chip: Chip) -> list[tuple[list[int], list[random.Random | None]]]:
+    """The tries of the mixed starts model: each a starting placement, and how the final
+    passes from it break ties (None = the fixed way, otherwise a seeded random choice)."""
+    default = list(range(chip.num_qubits))
+    exchanged = improve_by_exchange(pair_weights(tidy), chip, default)
+    rounds = mixed_rounds(chip)
+
+    def search(start: list[int], rng: random.Random | None = None, **settings) -> list[int]:
+        """Two round trips from `start`. `settings` are extra router settings for the search."""
+
+        def router(gates: Circuit, on: Chip, placement: list[int]):
+            return route_per_qubit(gates, on, placement, **PER_QUBIT, **settings, rng=rng)
+
+        return round_trips(router, tidy, chip, start, trips=2)
+
+    def seeds(name: str, count: int) -> list[random.Random]:
+        return [random.Random(f"{name}/{i}") for i in range(count)]
+
+    plans: list[tuple[list[int], list[random.Random | None]]] = []
+    # The eight tries of the best-of-8 model, seeded exactly as it seeds them.
+    plans.append((search(exchanged), [None] + [random.Random(a) for a in range(1, TRIES["finals"])]))
+    plans.append((search(exchanged, random.Random(1)), [random.Random(1000 + a) for a in range(TRIES["finals"])]))
+    # The default layout as it is: no search, one pass.
+    plans.append((default, [None]))
+    # A search from the default layout back to front.
+    plans.append((search(default[::-1]), [None, *seeds("mirrored", 1)]))
+    # More searches with random ties: one that reorders commuting gates per round, and from the second round an ordinary one too.
+    for r in range(1, rounds + 1):
+        plans.append((search(exchanged, random.Random(f"commuting search/{r}"), **COMMUTE), seeds(f"commuting/{r}", 2)))
+        if r > 1:
+            plans.append((search(exchanged, random.Random(r)), [random.Random(1000 * r + a) for a in range(TRIES["finals"])]))
+    return plans
+
+
+@model(
+    "mixed",
+    "Mixed starts",
+    "Best of many tries, like the model before it, but the tries start from different kinds of placement: "
+    "the usual search, the plain default layout, a search from the mirrored layout, and a search that reorders "
+    "commuting gates. Small circuits get more tries, because each one is cheap. Contains every try of the "
+    "best-of-8 model, so it is never worse than it.",
+)
+def mixed(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    plans = mixed_plans(tidy, chip)
+
+    best, total = None, 0
+    for start, finals in plans:
+        for ties in finals:
+            total += 1
+            routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS, **COMMUTE, rng=ties)
+            merged = merge_swaps(routed.circuit)
+            final = cancel(merged)
+            # Fewest two-qubit gates wins; on a tie the shallower circuit, then the earlier try.
+            score = (two_qubit_count(final), depth(final, two_qubit_only=True))
+            if best is None or score < best[0]:
+                best = (score, routed, merged, final)
+    (gates, _), routed, merged, final = best
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            f"The best of {total} tries from {len(plans)} starting placements, which ended with {gates} two-qubit gates. "
+            "SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            "A SWAP beside a gate on the same two qubits is written together with it as two CX instead of four. "
+            "The other SWAPs are written out as three CX each.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# The depth-aware model's final passes take turns between these router settings, and it keeps
+# the try with the lowest  gates + DEPTH_TRADE x depth.  experiments/depth_tries.py compared
+# the mixes and weights; this one matched Qiskit's depth for about 1.5% more gates than "mixed".
+DEPTH_WAYS = [{}, {"depth_weight": 0.01, "depth_cap": 12}, {"depth_weight": 0.01, "depth_cap": 30}]
+DEPTH_TRADE = 0.5
+
+
+@model(
+    "shallow",
+    "Depth-aware tries",
+    "The mixed starts model with depth taken into account. Two of every three tries use a router that prefers "
+    "SWAPs on qubits that have been idle, so SWAPs run side by side, and the try that is kept is the one with "
+    "the lowest gates plus half its depth. Same number of tries as mixed starts: a little more gates, clearly less depth.",
+)
+def shallow(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    plans = mixed_plans(tidy, chip)
+    best, total = None, 0
+    for start, finals in plans:
+        for ties in finals:
+            way = DEPTH_WAYS[total % len(DEPTH_WAYS)]
+            total += 1
+            routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS, **COMMUTE, rng=ties, **way)
+            merged = merge_swaps(routed.circuit)
+            final = cancel(merged)
+            gates, layers = two_qubit_count(final), depth(final, two_qubit_only=True)
+            score = (gates + DEPTH_TRADE * layers, gates)
+            if best is None or score < best[0]:
+                best = (score, routed, merged, final, gates, layers)
+    _, routed, merged, final, gates, layers = best
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            f"The best of {total} tries from {len(plans)} starting placements, judged on gates and depth together. "
+            f"It ended with {gates} two-qubit gates in {layers} layers. SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            "A SWAP beside a gate on the same two qubits is written together with it as two CX instead of four. "
+            "The other SWAPs are written out as three CX each.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
 # --- listing ----------------------------------------------------------------
 
 
