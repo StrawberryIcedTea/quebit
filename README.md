@@ -2,11 +2,11 @@
 
 A quantum circuit compiler built from the ground up. It takes a circuit and a chip layout, and inserts the SWAPs needed so every two-qubit gate runs on connected qubits, using as few extra gates as possible.
 
-![two-qubit gates](https://img.shields.io/badge/two--qubit_gates-59%2C324-a8c7fa?style=flat&labelColor=374151)
-![two-qubit depth](https://img.shields.io/badge/two--qubit_depth-17%2C379-c9b8fb?style=flat&labelColor=374151)
-![compile time](https://img.shields.io/badge/compile_time-12.2_s-a3e4d1?style=flat&labelColor=374151)
+![two-qubit gates](https://img.shields.io/badge/two--qubit_gates-46%2C558-a8c7fa?style=flat&labelColor=374151)
+![two-qubit depth](https://img.shields.io/badge/two--qubit_depth-14%2C653-c9b8fb?style=flat&labelColor=374151)
+![compile time](https://img.shields.io/badge/compile_time-11.8_s-a3e4d1?style=flat&labelColor=374151)
 
-Stats are for the main model, Round-trip placement, totalled over the 66-case benchmark suite. Lower is better.
+Stats are for the main model, SWAP merging, totalled over the 66-case benchmark suite. Lower is better.
 
 ## Quick Start
 
@@ -47,7 +47,8 @@ Totals over the 66-case suite (6 circuit families, 8 to 64 qubits, line, grid an
 | Chunk router | 106,360 | 28,902 | 6.0 s |
 | Adaptive chunk | 83,698 | 29,308 | 40.9 s |
 | Per-qubit router | 70,550 | 20,492 | 3.1 s |
-| **Round-trip placement** | **59,324** | **17,379** | **12.2 s** |
+| Round-trip placement | 59,324 | 17,379 | 12.2 s |
+| **SWAP merging** | **46,558** | **14,653** | **11.8 s** |
 | TKET 2.18.5 | 68,723 | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | 35,632 | 9,645 | 5.9 s |
 

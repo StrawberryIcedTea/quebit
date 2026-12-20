@@ -243,6 +243,103 @@ def expand_swaps(circuit: Circuit) -> Circuit:
     return out
 
 
+# --- pass 3, improved: merge each SWAP with the gate next to it --------------
+
+# A SWAP next to a CX or CZ on the same two qubits does not need three CX of
+# its own. The pair can be written together with two CX in total:
+#
+#     cx a,b  then  swap a,b   =   cx b,a ; cx a,b
+#     swap a,b  then  cx a,b   =   cx a,b ; cx b,a
+#     cz a,b  and  swap a,b    =   h a ; cx a,b ; cx b,a ; h b     (either order)
+#
+# So gate + SWAP costs 2 two-qubit gates instead of 4.
+
+
+def _gate_then_swap(gate: Gate) -> list[Gate]:
+    a, b = gate.qubits
+    if gate.name == "cx":
+        return [Gate("cx", (b, a)), Gate("cx", (a, b))]
+    return [Gate("h", (a,)), Gate("cx", (a, b)), Gate("cx", (b, a)), Gate("h", (b,))]
+
+
+def _swap_then_gate(gate: Gate) -> list[Gate]:
+    a, b = gate.qubits
+    if gate.name == "cx":
+        return [Gate("cx", (a, b)), Gate("cx", (b, a))]
+    return _gate_then_swap(gate)  # CZ and SWAP give the same result in either order
+
+
+def merge_swaps(circuit: Circuit) -> Circuit:
+    """Like `expand_swaps`, but a SWAP beside a CX or CZ on the same pair is merged with it.
+
+    "Beside" means no other two-qubit gate touches either qubit in between.
+    Single-qubit gates in between do not get in the way: a single-qubit gate
+    before a SWAP is the same as that gate on the other qubit after the SWAP,
+    so they are moved to the far side of the SWAP. A gate merges with at most
+    one SWAP, and a SWAP with at most one gate. SWAPs with nothing to merge
+    with are written as three CX, as before.
+    """
+    blocks: list[list[Gate] | None] = []  # the output, as blocks of gates; None = moved elsewhere
+    kind: list[str] = []  # per block: "single", "gate" (a CX or CZ), "swap", or "merged"
+    on_wire: dict[int, list[int]] = {}  # per qubit: the blocks that touch it, oldest first
+
+    def add(block: list[Gate], what: str, qubits: tuple[int, ...]) -> None:
+        blocks.append(block)
+        kind.append(what)
+        for q in qubits:
+            on_wire.setdefault(q, []).append(len(blocks) - 1)
+
+    def partner(a: int, b: int, wanted: str) -> int | None:
+        """The block both qubits last met, single-qubit gates aside, if it is a `wanted` on this pair."""
+        found = []
+        for q in (a, b):
+            behind = [i for i in on_wire.get(q, []) if kind[i] != "single"]
+            found.append(behind[-1] if behind else None)
+        i = found[0]
+        if i is None or i != found[1] or kind[i] != wanted or set(blocks[i][0].qubits) != {a, b}:
+            return None
+        return i
+
+    def take_singles_after(i: int, a: int, b: int) -> list[Gate]:
+        """Remove the single-qubit gates on a and b that come after block i; return them on the other qubit."""
+        other = {a: b, b: a}
+        moved = []
+        for q in (a, b):
+            while on_wire[q][-1] != i:
+                j = on_wire[q].pop()
+                moved.append(Gate(blocks[j][0].name, (other[q],)))
+                blocks[j] = None
+        return moved[::-1]  # gates on one qubit keep their order; the two qubits do not affect each other
+
+    for gate in circuit:
+        if len(gate.qubits) != 2:
+            add([gate], "single", gate.qubits)
+            continue
+        a, b = gate.qubits
+        if gate.name == "swap":
+            i = partner(a, b, "gate")
+            if i is not None:  # gate, [singles], SWAP  ->  merged pair, [singles on the other qubit]
+                singles = take_singles_after(i, a, b)
+                blocks[i], kind[i] = _gate_then_swap(blocks[i][0]) + singles, "merged"
+            else:
+                add([gate], "swap", gate.qubits)
+        elif gate.name in ("cx", "cz"):
+            i = partner(a, b, "swap")
+            if i is not None:  # SWAP, [singles], gate  ->  [singles on the other qubit], merged pair
+                singles = take_singles_after(i, a, b)
+                blocks[i], kind[i] = singles + _swap_then_gate(gate), "merged"
+            else:
+                add([gate], "gate", gate.qubits)
+        else:
+            add([gate], "other", gate.qubits)
+
+    out: list[Gate] = []
+    for block, what in zip(blocks, kind):
+        if block is not None:
+            out += expand_swaps(block) if what == "swap" else block
+    return out
+
+
 # --- the whole pipeline -----------------------------------------------------
 
 

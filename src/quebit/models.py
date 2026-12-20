@@ -29,7 +29,7 @@ from pathlib import Path
 
 from quebit.chunk_router import route_chunked
 from quebit.circuit import Circuit, depth, two_qubit_count
-from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, route
+from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, merge_swaps, route
 from quebit.placement import improve_by_exchange, pair_weights, round_trips
 from quebit.qubit_router import route_per_qubit
 
@@ -236,6 +236,55 @@ def roundtrip(circuit: Circuit, chip: Chip) -> Compiled:
             "SWAPs expanded",
             expanded,
             "Each SWAP is written out as the three CX gates it costs on real hardware.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# How much a SWAP that can merge is preferred, in the same units as the router's score
+# (qubit distance). experiments/swap_merge.py swept 0 to 3; values from 0.5 to 1.25 were
+# close, and using it while searching for a placement made things worse.
+MERGE_BONUS = 0.5
+
+
+@model(
+    "swapmerge",
+    "SWAP merging",
+    "The round-trip model, plus merging: a SWAP directly after a CX or CZ on the same two qubits is "
+    "written together with it as two CX instead of four. The final routing pass prefers SWAPs that can merge.",
+)
+def swapmerge(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+
+    def router(gates: Circuit, on: Chip, placement: list[int]):
+        return route_per_qubit(gates, on, placement, **PER_QUBIT)
+
+    # The placement search is the round-trip model's, without the bonus.
+    start = improve_by_exchange(pair_weights(tidy), chip, list(range(chip.num_qubits)))
+    start = round_trips(router, tidy, chip, start, trips=2)
+    routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS)
+    merged = merge_swaps(routed.circuit)
+    final = cancel(merged)
+    swaps = sum(routed.inserted)
+    # A SWAP on its own costs three two-qubit gates; a merged one costs one more than the gate alone.
+    paired = (two_qubit_count(routed.circuit) + 2 * swaps - two_qubit_count(merged)) // 2
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            "A starting placement was chosen first, then SWAPs (highlighted) were added by the per-qubit router, "
+            "which prefers a SWAP that directly follows a gate on the same two qubits.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            f"{paired} of {swaps} SWAPs were merged with the gate next to them: the pair is written as two CX "
+            "instead of four. The other SWAPs are written out as three CX each.",
             physical=True,
         ),
         Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),

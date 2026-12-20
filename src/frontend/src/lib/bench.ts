@@ -9,9 +9,17 @@ export type ModelInfo = Model & Series & { missing: boolean };
 // Colours are fixed per series and never reused: our models take them in
 // registration order, and Qiskit and TKET keep their own two. This order
 // (models, then TKET, then Qiskit) was checked so that neighbouring colours
-// stay distinct, including for colour-blind readers. A fifth model and beyond
-// are drawn grey.
-const MODEL_COLORS = ["var(--series-1)", "var(--series-4)", "var(--series-5)", "var(--series-6)"];
+// stay distinct, including for colour-blind readers. The hues run out after
+// four models: the fifth is drawn grey and the sixth in the text colour, which
+// differ in lightness. Any after that are grey.
+const MODEL_COLORS = [
+  "var(--series-1)",
+  "var(--series-4)",
+  "var(--series-5)",
+  "var(--series-6)",
+  "var(--muted-foreground)",
+  "var(--foreground)",
+];
 export const TOOL_SERIES: Series[] = [
   { key: "tket", name: "TKET", color: "var(--series-3)" },
   { key: "qiskit", name: "Qiskit", color: "var(--series-2)" },

@@ -278,3 +278,116 @@ def test_worker_shows_the_starting_placement_of_the_round_trip_model():
     assert out["summary"]["legal"]
     assert sorted(out["trace"]["start"]) == [0, 1, 2, 3]
     assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
+
+
+def _unitary(circuit, n):
+    """The matrix of a small circuit, built without the simulator."""
+    import numpy as np
+
+    from quebit.circuit import MATRICES
+
+    total = np.eye(2**n, dtype=complex)
+    for gate in circuit:
+        matrix = MATRICES[gate.name]
+        full = np.zeros((2**n, 2**n), dtype=complex)
+        for column in range(2**n):
+            small = sum(((column >> q) & 1) << i for i, q in enumerate(gate.qubits))
+            for r in range(len(matrix)):
+                row = column
+                for i, q in enumerate(gate.qubits):
+                    row = (row & ~(1 << q)) | (((r >> i) & 1) << q)
+                full[row, column] += matrix[r, small]
+        total = full @ total
+    return total
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["cx 0, 1\nswap 0, 1", "cx 1, 0\nswap 0, 1", "swap 0, 1\ncx 0, 1", "cz 0, 1\nswap 1, 0", "swap 0, 1\ncz 0, 1"],
+)
+def test_a_gate_and_the_swap_beside_it_merge_into_two_gates(text):
+    import numpy as np
+
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import merge_swaps
+
+    circuit = parse(text)
+    merged = merge_swaps(circuit)
+    assert two_qubit_count(merged) == 2
+    assert np.allclose(_unitary(merged, 2), _unitary(circuit, 2))
+
+
+def test_single_qubit_gates_between_a_gate_and_its_swap_do_not_stop_the_merge():
+    import numpy as np
+
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import merge_swaps
+
+    circuit = parse("cx 0, 1\nt 0\nh 1\ns 0\nswap 0, 1")
+    merged = merge_swaps(circuit)
+    assert two_qubit_count(merged) == 2
+    assert np.allclose(_unitary(merged, 2), _unitary(circuit, 2))
+    # A two-qubit gate in between does stop it: the SWAP is then written as three CX.
+    assert two_qubit_count(merge_swaps(parse("cx 0, 1\ncx 1, 2\nswap 0, 1"))) == 5
+
+
+def test_merging_never_changes_what_a_circuit_does():
+    import random
+
+    import numpy as np
+
+    from quebit.compiler import cancel, expand_swaps, merge_swaps
+    from quebit.circuit import two_qubit_count
+
+    rng = random.Random(7)
+    for _ in range(300):
+        n = rng.choice([2, 3, 4])
+        circuit = []
+        for _ in range(rng.randint(1, 14)):
+            if rng.random() < 0.4:
+                circuit.append(Gate(rng.choice("hxyzst"), (rng.randrange(n),)))
+            else:
+                circuit.append(Gate(rng.choice(["cx", "cz", "swap", "swap"]), tuple(rng.sample(range(n), 2))))
+        merged = cancel(merge_swaps(circuit))
+        assert all(gate.name != "swap" for gate in merged)
+        assert two_qubit_count(merged) <= two_qubit_count(expand_swaps(circuit))
+        assert np.allclose(_unitary(merged, n), _unitary(circuit, n))
+
+
+def test_swap_merging_model_fits_the_chip_and_is_exactly_right_on_small_circuits():
+    """Checked against the full matrix, so it does not need the simulator."""
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import random_circuit
+    from quebit.compiler import Chip
+
+    for seed in range(4):
+        for chip in (Chip.line(5), Chip.grid(2, 3), Chip.star(5)):
+            n = chip.num_qubits
+            circuit = random_circuit(n, 40, seed)
+            compiled = models.get("swapmerge").compile(circuit, chip)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            # Undo the placement with SWAPs (free here: no chip in a matrix) and compare.
+            start, end = compiled.routed.start, compiled.placement
+
+            def sort_wires(now: list[int]) -> list[Gate]:
+                """SWAPs that bring program qubit q from wire now[q] to wire q."""
+                now, swaps = list(now), []
+                for q in range(n):
+                    if now[q] != q:
+                        other = now.index(q)
+                        swaps.append(Gate("swap", (now[q], q)))
+                        now[other], now[q] = now[q], q
+                return swaps
+
+            # program wires -> starting wires, the compiled circuit, ending wires -> program wires
+            framed = [Gate(g.name, g.qubits) for g in reversed(sort_wires(start))] + compiled.circuit + sort_wires(end)
+            assert np.allclose(_unitary(framed, n), _unitary(circuit, n))
+
+
+def test_worker_shows_the_merged_stage_of_the_swap_merging_model():
+    out = compile_request({"text": "cz 0, 1\ncz 0, 2\ncz 0, 3\ncz 1, 2", "chip": {"shape": "line", "n": 4}, "model": "swapmerge"})
+    assert out["summary"]["legal"]
+    assert [stage["name"] for stage in out["stages"]][3] == "SWAPs merged"
+    assert out["routed_stage"] == 2
