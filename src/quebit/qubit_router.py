@@ -23,6 +23,16 @@ directly after a CX or CZ on the same two qubits costs one extra two-qubit
 gate instead of three once `compiler.merge_swaps` has run, so it is worth
 choosing even when it is slightly worse for the distances.
 
+With `commute=True` the router may also run gates in a different order when
+they share a qubit, as long as they commute: applying them in either order
+gives the same result. See `commuting_kind`. More gates are then ready at any
+moment, so the router has more gates to choose from and to steer by.
+
+One qubit can then have dozens of gates ready at once, and it can only do one
+at a time. `focus` keeps the router on the nearest: the ready gates are taken
+closest first, and a gate counts as blocked now only if neither of its qubits
+already has `focus` gates. The other ready gates are treated like later gates.
+
 The lowest score wins. Everything else (run what can run, one SWAP at a time,
 fall back to the naive walk if stuck) is the same as the chunk router.
 """
@@ -47,6 +57,25 @@ def two_qubit_layers(circuit: Circuit) -> dict[int, int]:
     return layer
 
 
+def commuting_kind(gate: Gate, qubit: int) -> str | None:
+    """How a gate acts on one of its qubits, for deciding which gates commute.
+
+      "z"   the gate only looks at whether the qubit is 0 or 1, or adjusts its phase:
+            z, s, t, both qubits of a cz, and the control of a cx
+      "x"   the gate flips the qubit, or flips it depending on another: x, and the target of a cx
+      None  anything else (h, y, swap)
+
+    Two gates commute if, on every qubit they share, they have the same kind and it is not None.
+    """
+    if gate.name in ("z", "s", "t", "cz"):
+        return "z"
+    if gate.name == "x":
+        return "x"
+    if gate.name == "cx":
+        return "z" if qubit == gate.qubits[0] else "x"
+    return None
+
+
 def route_per_qubit(
     circuit: Circuit,
     chip: Chip,
@@ -55,6 +84,8 @@ def route_per_qubit(
     layers: int | None = None,
     later_weight: float = 0.5,
     merge_bonus: float = 0.0,
+    commute: bool = False,
+    focus: int | None = None,
 ) -> Routed:
     start = list(placement) if placement is not None else list(range(chip.num_qubits))
     where = list(start)  # where[program_qubit] = physical qubit, right now
@@ -63,18 +94,29 @@ def route_per_qubit(
     inserted: list[bool] = []
     serves: list[str] = []
 
-    # Which gates must wait for which: a gate waits for the previous gate on each of its qubits.
-    waiting = [0] * len(circuit)
-    unlocks: list[list[int]] = [[] for _ in circuit]
-    last_on: dict[int, int] = {}
+    # Which gates must wait for which. On each qubit the gates are split into groups, in order:
+    # a gate must wait for every earlier group on each of its qubits, but not for the gates in
+    # its own group. Without `commute` every gate is a group of its own, which is plain circuit
+    # order. With it, neighbouring gates of the same commuting kind share a group.
+    groups: dict[int, list[list[int]]] = {}  # per qubit: its groups, each a list of gate indexes
+    group_of: list[dict[int, int]] = [{} for _ in circuit]  # per gate, per qubit: which group it is in
+    last_kind: dict[int, str | None] = {}
     for i, gate in enumerate(circuit):
-        before = {last_on[q] for q in gate.qubits if q in last_on}
-        waiting[i] = len(before)
-        for b in before:
-            unlocks[b].append(i)
         for q in gate.qubits:
-            last_on[q] = i
-    ready = {i for i in range(len(circuit)) if waiting[i] == 0}
+            kind = commuting_kind(gate, q) if commute else None
+            mine = groups.setdefault(q, [])
+            if not mine or kind is None or kind != last_kind[q]:
+                mine.append([])
+            mine[-1].append(i)
+            group_of[i][q] = len(mine) - 1
+            last_kind[q] = kind
+    current = {q: 0 for q in groups}  # per qubit: the group whose gates may run now
+    left = {q: len(groups[q][0]) for q in groups}  # per qubit: gates of that group still to run
+
+    def is_ready(i: int) -> bool:
+        return all(group_of[i][q] == current[q] for q in circuit[i].qubits)
+
+    ready = {i for i in range(len(circuit)) if is_ready(i)}
     done = [False] * len(circuit)
 
     layer = two_qubit_layers(circuit)
@@ -97,10 +139,12 @@ def route_per_qubit(
                 last_two[where[q]] = (len(out) - 1, False)
         done[i] = True
         ready.discard(i)
-        for nxt in unlocks[i]:
-            waiting[nxt] -= 1
-            if waiting[nxt] == 0:
-                ready.add(nxt)
+        for q in circuit[i].qubits:
+            left[q] -= 1
+            if left[q] == 0 and current[q] + 1 < len(groups[q]):  # this qubit moves on to its next group
+                current[q] += 1
+                left[q] = len(groups[q][current[q]])
+                ready.update(j for j in groups[q][current[q]] if is_ready(j))
 
     def swap(a: int, b: int, why: str) -> None:
         out.append(Gate("swap", (a, b)))
@@ -140,6 +184,25 @@ def route_per_qubit(
             continue
 
         occupant = {phys: program for program, phys in enumerate(where)}
+        blocked_on: dict[int, list[int]] = {}  # per program qubit: the blocked gates it is part of
+        for i in blocked:
+            for q in circuit[i].qubits:
+                blocked_on.setdefault(q, []).append(i)
+        if focus is not None:  # nearest gates first; a gate is kept only if both its qubits have room for it
+
+            def apart(i: int) -> int:
+                return distance[where[circuit[i].qubits[0]]][where[circuit[i].qubits[1]]]
+
+            front, kept = set(), dict.fromkeys(blocked_on, 0)
+            for i in sorted(blocked, key=lambda i: (apart(i), i)):
+                if all(kept[q] < focus for q in circuit[i].qubits):
+                    front.add(i)
+                    for q in circuit[i].qubits:
+                        kept[q] += 1
+            blocked = sorted(front)
+            blocked_on = {q: [i for i in mine if i in front] for q, mine in blocked_on.items()}
+        else:
+            front = ready
         latest_layer = None if layers is None else min(layer[i] for i in blocked) + layers
 
         def upcoming(program_qubit: int) -> list[int]:
@@ -149,11 +212,13 @@ def route_per_qubit(
                 finished[program_qubit] += 1
             picked = []
             for i in mine[finished[program_qubit] :]:
+                if done[i]:  # with `commute`, a qubit's gates do not finish in order
+                    continue
                 if gates_per_qubit is not None and len(picked) == gates_per_qubit:
                     break
                 if latest_layer is not None and layer[i] > latest_layer:
                     break
-                if i not in ready:  # blocked gates are counted separately, at full weight
+                if i not in front:  # blocked gates are counted separately, at full weight
                     picked.append(i)
             return picked
 
@@ -170,7 +235,9 @@ def route_per_qubit(
             a, b = edge
             later = set(upcoming(occupant[a])) | set(upcoming(occupant[b]))
             mergeable = a in last_two and last_two[a] == last_two.get(b) and not last_two[a][1]
-            return change(a, b, blocked) + later_weight * change(a, b, later) - (merge_bonus if mergeable else 0.0)
+            # A SWAP only changes the distance of gates on the two qubits it moves.
+            moved_now = set(blocked_on.get(occupant[a], ())) | set(blocked_on.get(occupant[b], ()))
+            return change(a, b, moved_now) + later_weight * change(a, b, later) - (merge_bonus if mergeable else 0.0)
 
         candidates = sorted(
             {

@@ -391,3 +391,91 @@ def test_worker_shows_the_merged_stage_of_the_swap_merging_model():
     assert out["summary"]["legal"]
     assert [stage["name"] for stage in out["stages"]][3] == "SWAPs merged"
     assert out["routed_stage"] == 2
+
+
+def _on_program_wires(compiled, n):
+    """The compiled circuit with SWAPs added before and after (free here: a matrix has no chip)
+    so that program qubit q sits on wire q at both ends, ready to compare with the original."""
+
+    def sort_wires(now: list[int]) -> list[Gate]:
+        now, swaps = list(now), []
+        for q in range(n):
+            if now[q] != q:
+                other = now.index(q)
+                swaps.append(Gate("swap", (now[q], q)))
+                now[other], now[q] = now[q], q
+        return swaps
+
+    return sort_wires(compiled.routed.start)[::-1] + compiled.circuit + sort_wires(compiled.placement)
+
+
+def test_gates_the_router_calls_commuting_really_commute():
+    import itertools
+
+    import numpy as np
+
+    from quebit.qubit_router import commuting_kind
+
+    singles = [Gate(name, (q,)) for name in "hxyzst" for q in range(3)]
+    doubles = [Gate(name, pair) for name in ("cx", "cz", "swap") for pair in itertools.permutations(range(3), 2)]
+    claimed = 0
+    for first, second in itertools.product(singles + doubles, repeat=2):
+        shared = set(first.qubits) & set(second.qubits)
+        kinds = [(commuting_kind(first, q), commuting_kind(second, q)) for q in shared]
+        if shared and all(a is not None and a == b for a, b in kinds):
+            claimed += 1
+            assert np.allclose(_unitary([first, second], 3), _unitary([second, first], 3)), (first, second)
+    assert claimed > 100
+
+
+def test_running_commuting_gates_out_of_order_never_changes_what_a_circuit_does():
+    import random
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from quebit.compiler import Chip
+    from quebit.qubit_router import route_per_qubit
+
+    rng = random.Random(11)
+    reordered = 0
+    for trial in range(150):
+        chip = rng.choice([Chip.line(5), Chip.grid(2, 3), Chip.star(5), Chip.ring(6)])
+        n = chip.num_qubits
+        circuit = []
+        for _ in range(rng.randint(5, 30)):
+            if rng.random() < 0.3:
+                circuit.append(Gate(rng.choice("hxyzst"), (rng.randrange(n),)))
+            else:
+                circuit.append(Gate(rng.choice(["cx", "cz"]), tuple(rng.sample(range(n), 2))))
+        placement = list(range(n))
+        rng.shuffle(placement)
+        routed = route_per_qubit(circuit, chip, placement, gates_per_qubit=1, later_weight=0.25, commute=True, focus=rng.choice([None, 1, 2]))
+        assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in routed.circuit)
+        kept = [serves for serves, added in zip(routed.serves, routed.inserted) if not added]
+        assert sorted(kept) == sorted(str(g) for g in circuit)
+        reordered += kept != [str(g) for g in circuit]
+        compiled = SimpleNamespace(circuit=routed.circuit, routed=routed, placement=routed.placement)
+        assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+    assert reordered > 50  # the freedom is really being used
+
+
+def test_commuting_model_fits_the_chip_and_is_exactly_right_on_small_circuits():
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import all_pairs, bernstein_vazirani, ghz_fanout, random_circuit
+    from quebit.compiler import Chip
+
+    for chip in (Chip.line(5), Chip.grid(2, 3), Chip.star(5)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(3)] + [all_pairs(n), bernstein_vazirani(n), ghz_fanout(n)]:
+            compiled = models.get("commute").compile(circuit, chip)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+
+
+def test_worker_traces_the_commuting_model():
+    out = compile_request({"text": "cz 0, 3\ncz 0, 1\ncz 0, 2\ncz 1, 3", "chip": {"shape": "line", "n": 4}, "model": "commute"})
+    assert out["summary"]["legal"]
+    assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
