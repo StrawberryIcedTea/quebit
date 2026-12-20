@@ -2,11 +2,11 @@
 
 A quantum circuit compiler built from the ground up. It takes a circuit and a chip layout, and inserts the SWAPs needed so every two-qubit gate runs on connected qubits, using as few extra gates as possible.
 
-![two-qubit gates](https://img.shields.io/badge/two--qubit_gates-35%2C282-a8c7fa?style=flat&labelColor=374151)
-![two-qubit depth](https://img.shields.io/badge/two--qubit_depth-10%2C688-c9b8fb?style=flat&labelColor=374151)
-![compile time](https://img.shields.io/badge/compile_time-44.5_s-a3e4d1?style=flat&labelColor=374151)
+![two-qubit gates](https://img.shields.io/badge/two--qubit_gates-34%2C033-a8c7fa?style=flat&labelColor=374151)
+![two-qubit depth](https://img.shields.io/badge/two--qubit_depth-10%2C828-c9b8fb?style=flat&labelColor=374151)
+![compile time](https://img.shields.io/badge/compile_time-118.7_s-a3e4d1?style=flat&labelColor=374151)
 
-Stats are for the main model, Best of 8 tries, totalled over the 66-case benchmark suite. Lower is better.
+Stats are for the main model, Mixed starts, totalled over the 66-case benchmark suite. Lower is better.
 
 ## Quick Start
 
@@ -50,7 +50,8 @@ Totals over the 66-case suite (6 circuit families, 8 to 64 qubits, line, grid an
 | Round-trip placement | 59,324 | 17,379 | 12.2 s |
 | SWAP merging | 46,558 | 14,653 | 11.8 s |
 | Commuting gates | 38,000 | 12,025 | 11.8 s |
-| **Best of 8 tries** | **35,282** | **10,688** | **44.5 s** |
+| Best of 8 tries | 35,282 | 10,688 | 44.5 s |
+| **Mixed starts** | **34,033** | **10,828** | **118.7 s** |
 | TKET 2.18.5 | 68,723 | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | 35,632 | 9,645 | 5.9 s |
 

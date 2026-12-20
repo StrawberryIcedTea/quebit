@@ -517,3 +517,28 @@ def test_worker_traces_the_best_of_tries_model():
     out = compile_request({"text": "cz 0, 3\ncz 0, 1\ncz 0, 2\ncz 1, 3", "chip": {"shape": "line", "n": 4}, "model": "tries"})
     assert out["summary"]["legal"]
     assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
+
+
+def test_mixed_starts_model_is_exactly_right_and_never_worse_than_best_of_tries():
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import all_pairs, bernstein_vazirani, random_circuit
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+
+    for chip in (Chip.line(5), Chip.grid(2, 3)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(2)] + [all_pairs(n), bernstein_vazirani(n)]:
+            compiled = models.get("mixed").compile(circuit, chip)
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+            # It contains every try the best-of-8 model makes.
+            assert two_qubit_count(compiled.circuit) <= two_qubit_count(models.get("tries").compile(circuit, chip).circuit)
+
+
+def test_mixed_starts_gives_small_chips_more_rounds():
+    from quebit.bench import CHIPS
+    from quebit.models import mixed_rounds
+
+    assert [mixed_rounds(CHIPS[key]()) for key in [(8, "grid"), (16, "heavyhex"), (32, "line"), (64, "heavyhex")]] == [8, 4, 2, 1]

@@ -7,7 +7,7 @@ order: 8
 
 **Key:** `tries` · **Result:** 35,282 two-qubit gates, depth 10,688, 44.5 s
 
-The current best model, and the first to finish ahead of Qiskit on the benchmark total (35,632). It adds no new routing idea. It runs the [commuting gates model](commute.md) several times with small random differences and keeps the best.
+The first model to finish ahead of Qiskit on the benchmark total (35,632). It adds no new routing idea. It runs the [commuting gates model](commute.md) several times with small random differences and keeps the best.
 
 ## The idea
 
@@ -141,6 +141,10 @@ Nothing here rewrites gates in a new way, so the checks are the same as for the 
 
 - All 130 benchmark and held-out circuits of up to 16 qubits were simulated, and each output gave the same result as its input.
 - The tests check that the same seed gives the same routing, that different seeds give different ones, and that the model's output matches the exact matrix on small circuits.
+
+## What came next
+
+The [mixed starts model](mixed.md) keeps these eight tries and adds more from other kinds of starting placement.
 
 ## Code
 
