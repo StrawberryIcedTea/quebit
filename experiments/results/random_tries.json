@@ -1,0 +1,4624 @@
+{
+ "cases": [
+  {
+   "id": "random-8-grid-s1",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 1,
+   "quebit": [
+    56,
+    56,
+    71,
+    62,
+    56
+   ],
+   "tket": [
+    39,
+    39,
+    41,
+    39,
+    39
+   ],
+   "tket_rerun": 39
+  },
+  {
+   "id": "random-8-grid-s2",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 2,
+   "quebit": [
+    44,
+    63,
+    56,
+    47,
+    50
+   ],
+   "tket": [
+    36,
+    36,
+    36,
+    32,
+    36
+   ],
+   "tket_rerun": 36
+  },
+  {
+   "id": "random-8-grid-s3",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 3,
+   "quebit": [
+    87,
+    82,
+    74,
+    78,
+    75
+   ],
+   "tket": [
+    64,
+    64,
+    64,
+    64,
+    64
+   ],
+   "tket_rerun": 64
+  },
+  {
+   "id": "random-8-grid-s4",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 4,
+   "quebit": [
+    54,
+    64,
+    49,
+    46,
+    46
+   ],
+   "tket": [
+    43,
+    40,
+    40,
+    49,
+    40
+   ],
+   "tket_rerun": 43
+  },
+  {
+   "id": "random-8-grid-s5",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 5,
+   "quebit": [
+    60,
+    57,
+    50,
+    49,
+    72
+   ],
+   "tket": [
+    47,
+    50,
+    47,
+    47,
+    51
+   ],
+   "tket_rerun": 47
+  },
+  {
+   "id": "random-8-grid-s6",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 6,
+   "quebit": [
+    60,
+    66,
+    49,
+    66,
+    63
+   ],
+   "tket": [
+    39,
+    39,
+    39,
+    39,
+    39
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s7",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 7,
+   "quebit": [
+    52,
+    52,
+    63,
+    57,
+    63
+   ],
+   "tket": [
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s8",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 8,
+   "quebit": [
+    55,
+    49,
+    55,
+    52,
+    61
+   ],
+   "tket": [
+    49,
+    45,
+    38,
+    49,
+    41
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s9",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 9,
+   "quebit": [
+    42,
+    39,
+    51,
+    40,
+    42
+   ],
+   "tket": [
+    31,
+    31,
+    31,
+    31,
+    31
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s10",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 10,
+   "quebit": [
+    48,
+    45,
+    60,
+    45,
+    60
+   ],
+   "tket": [
+    29,
+    29,
+    29,
+    29,
+    29
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s11",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 11,
+   "quebit": [
+    56,
+    53,
+    53,
+    65,
+    65
+   ],
+   "tket": [
+    41,
+    41,
+    41,
+    41,
+    41
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s12",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 12,
+   "quebit": [
+    68,
+    72,
+    74,
+    84,
+    72
+   ],
+   "tket": [
+    68,
+    69,
+    69,
+    71,
+    61
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s13",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 13,
+   "quebit": [
+    52,
+    68,
+    53,
+    68,
+    55
+   ],
+   "tket": [
+    45,
+    59,
+    45,
+    45,
+    45
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s14",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 14,
+   "quebit": [
+    41,
+    44,
+    41,
+    56,
+    50
+   ],
+   "tket": [
+    44,
+    36,
+    40,
+    30,
+    30
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s15",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 15,
+   "quebit": [
+    54,
+    51,
+    60,
+    51,
+    54
+   ],
+   "tket": [
+    27,
+    27,
+    27,
+    27,
+    27
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s16",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 16,
+   "quebit": [
+    62,
+    60,
+    59,
+    53,
+    50
+   ],
+   "tket": [
+    57,
+    51,
+    51,
+    52,
+    51
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s17",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 17,
+   "quebit": [
+    52,
+    62,
+    52,
+    56,
+    73
+   ],
+   "tket": [
+    43,
+    43,
+    43,
+    43,
+    43
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s18",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 18,
+   "quebit": [
+    36,
+    30,
+    36,
+    30,
+    30
+   ],
+   "tket": [
+    27,
+    27,
+    27,
+    27,
+    27
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s19",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 19,
+   "quebit": [
+    56,
+    53,
+    59,
+    56,
+    56
+   ],
+   "tket": [
+    33,
+    33,
+    35,
+    35,
+    33
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-grid-s20",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 20,
+   "quebit": [
+    65,
+    65,
+    71,
+    80,
+    74
+   ],
+   "tket": [
+    54,
+    54,
+    53,
+    54,
+    54
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s1",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 1,
+   "quebit": [
+    114,
+    114,
+    95,
+    95,
+    104
+   ],
+   "tket": [
+    57,
+    57,
+    57,
+    57,
+    57
+   ],
+   "tket_rerun": 57
+  },
+  {
+   "id": "random-8-line-s2",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 2,
+   "quebit": [
+    92,
+    92,
+    92,
+    79,
+    110
+   ],
+   "tket": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "tket_rerun": 52
+  },
+  {
+   "id": "random-8-line-s3",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 3,
+   "quebit": [
+    136,
+    109,
+    155,
+    109,
+    127
+   ],
+   "tket": [
+    111,
+    111,
+    111,
+    111,
+    111
+   ],
+   "tket_rerun": 111
+  },
+  {
+   "id": "random-8-line-s4",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 4,
+   "quebit": [
+    94,
+    85,
+    85,
+    85,
+    98
+   ],
+   "tket": [
+    80,
+    80,
+    80,
+    80,
+    80
+   ],
+   "tket_rerun": 80
+  },
+  {
+   "id": "random-8-line-s5",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 5,
+   "quebit": [
+    93,
+    93,
+    93,
+    105,
+    93
+   ],
+   "tket": [
+    86,
+    86,
+    86,
+    86,
+    86
+   ],
+   "tket_rerun": 86
+  },
+  {
+   "id": "random-8-line-s6",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 6,
+   "quebit": [
+    102,
+    102,
+    93,
+    93,
+    102
+   ],
+   "tket": [
+    97,
+    97,
+    97,
+    97,
+    97
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s7",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 7,
+   "quebit": [
+    108,
+    100,
+    117,
+    102,
+    117
+   ],
+   "tket": [
+    65,
+    65,
+    67,
+    67,
+    65
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s8",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 8,
+   "quebit": [
+    70,
+    76,
+    70,
+    77,
+    76
+   ],
+   "tket": [
+    79,
+    82,
+    82,
+    82,
+    82
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s9",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 9,
+   "quebit": [
+    69,
+    75,
+    69,
+    75,
+    69
+   ],
+   "tket": [
+    61,
+    61,
+    61,
+    61,
+    61
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s10",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 10,
+   "quebit": [
+    84,
+    69,
+    84,
+    69,
+    84
+   ],
+   "tket": [
+    56,
+    56,
+    56,
+    56,
+    56
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s11",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 11,
+   "quebit": [
+    98,
+    98,
+    98,
+    78,
+    78
+   ],
+   "tket": [
+    61,
+    61,
+    61,
+    61,
+    61
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s12",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 12,
+   "quebit": [
+    116,
+    116,
+    116,
+    117,
+    117
+   ],
+   "tket": [
+    113,
+    113,
+    113,
+    113,
+    113
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s13",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 13,
+   "quebit": [
+    92,
+    92,
+    92,
+    92,
+    112
+   ],
+   "tket": [
+    93,
+    93,
+    93,
+    93,
+    93
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s14",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 14,
+   "quebit": [
+    89,
+    89,
+    89,
+    71,
+    89
+   ],
+   "tket": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s15",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 15,
+   "quebit": [
+    78,
+    87,
+    78,
+    81,
+    87
+   ],
+   "tket": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s16",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 16,
+   "quebit": [
+    95,
+    95,
+    95,
+    105,
+    95
+   ],
+   "tket": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s17",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 17,
+   "quebit": [
+    86,
+    87,
+    128,
+    87,
+    86
+   ],
+   "tket": [
+    61,
+    61,
+    61,
+    61,
+    61
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s18",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 18,
+   "quebit": [
+    66,
+    57,
+    60,
+    63,
+    60
+   ],
+   "tket": [
+    67,
+    67,
+    67,
+    69,
+    67
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s19",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 19,
+   "quebit": [
+    110,
+    110,
+    95,
+    110,
+    110
+   ],
+   "tket": [
+    54,
+    56,
+    56,
+    54,
+    56
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-8-line-s20",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 20,
+   "quebit": [
+    116,
+    110,
+    110,
+    110,
+    116
+   ],
+   "tket": [
+    110,
+    110,
+    110,
+    110,
+    110
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s1",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 1,
+   "quebit": [
+    183,
+    162,
+    162,
+    170,
+    143
+   ],
+   "tket": [
+    147,
+    183,
+    158,
+    155,
+    140
+   ],
+   "tket_rerun": 147
+  },
+  {
+   "id": "random-16-grid-s2",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 2,
+   "quebit": [
+    128,
+    137,
+    131,
+    172,
+    168
+   ],
+   "tket": [
+    108,
+    109,
+    129,
+    114,
+    123
+   ],
+   "tket_rerun": 108
+  },
+  {
+   "id": "random-16-grid-s3",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 3,
+   "quebit": [
+    201,
+    171,
+    183,
+    192,
+    193
+   ],
+   "tket": [
+    157,
+    169,
+    178,
+    174,
+    183
+   ],
+   "tket_rerun": 157
+  },
+  {
+   "id": "random-16-grid-s4",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 4,
+   "quebit": [
+    159,
+    155,
+    128,
+    144,
+    174
+   ],
+   "tket": [
+    140,
+    129,
+    119,
+    124,
+    128
+   ],
+   "tket_rerun": 140
+  },
+  {
+   "id": "random-16-grid-s5",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 5,
+   "quebit": [
+    161,
+    149,
+    182,
+    174,
+    129
+   ],
+   "tket": [
+    164,
+    136,
+    144,
+    149,
+    116
+   ],
+   "tket_rerun": 164
+  },
+  {
+   "id": "random-16-grid-s6",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 6,
+   "quebit": [
+    149,
+    197,
+    176,
+    140,
+    177
+   ],
+   "tket": [
+    147,
+    143,
+    155,
+    182,
+    148
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s7",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 7,
+   "quebit": [
+    205,
+    225,
+    185,
+    197,
+    202
+   ],
+   "tket": [
+    205,
+    155,
+    181,
+    180,
+    181
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s8",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 8,
+   "quebit": [
+    139,
+    145,
+    158,
+    136,
+    136
+   ],
+   "tket": [
+    138,
+    124,
+    151,
+    136,
+    130
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s9",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 9,
+   "quebit": [
+    157,
+    173,
+    164,
+    168,
+    167
+   ],
+   "tket": [
+    175,
+    174,
+    157,
+    168,
+    155
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s10",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 10,
+   "quebit": [
+    178,
+    145,
+    154,
+    161,
+    163
+   ],
+   "tket": [
+    175,
+    150,
+    135,
+    180,
+    132
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s11",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 11,
+   "quebit": [
+    142,
+    156,
+    158,
+    146,
+    125
+   ],
+   "tket": [
+    145,
+    152,
+    151,
+    138,
+    152
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s12",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 12,
+   "quebit": [
+    194,
+    167,
+    175,
+    203,
+    179
+   ],
+   "tket": [
+    153,
+    153,
+    174,
+    174,
+    113
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s13",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 13,
+   "quebit": [
+    140,
+    156,
+    161,
+    146,
+    122
+   ],
+   "tket": [
+    124,
+    136,
+    139,
+    137,
+    122
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s14",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 14,
+   "quebit": [
+    109,
+    124,
+    103,
+    145,
+    106
+   ],
+   "tket": [
+    78,
+    66,
+    102,
+    72,
+    99
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s15",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 15,
+   "quebit": [
+    186,
+    186,
+    177,
+    195,
+    169
+   ],
+   "tket": [
+    142,
+    136,
+    144,
+    119,
+    146
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s16",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 16,
+   "quebit": [
+    114,
+    117,
+    123,
+    111,
+    150
+   ],
+   "tket": [
+    108,
+    113,
+    108,
+    108,
+    108
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s17",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 17,
+   "quebit": [
+    165,
+    168,
+    165,
+    159,
+    148
+   ],
+   "tket": [
+    135,
+    128,
+    154,
+    149,
+    147
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s18",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 18,
+   "quebit": [
+    128,
+    138,
+    122,
+    131,
+    119
+   ],
+   "tket": [
+    118,
+    108,
+    121,
+    112,
+    104
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s19",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 19,
+   "quebit": [
+    193,
+    169,
+    190,
+    178,
+    209
+   ],
+   "tket": [
+    137,
+    144,
+    142,
+    139,
+    153
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-grid-s20",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 20,
+   "quebit": [
+    142,
+    136,
+    163,
+    156,
+    156
+   ],
+   "tket": [
+    109,
+    169,
+    135,
+    146,
+    145
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s1",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 1,
+   "quebit": [
+    281,
+    258,
+    260,
+    240,
+    269
+   ],
+   "tket": [
+    308,
+    308,
+    308,
+    308,
+    308
+   ],
+   "tket_rerun": 308
+  },
+  {
+   "id": "random-16-heavyhex-s2",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 2,
+   "quebit": [
+    257,
+    235,
+    197,
+    223,
+    202
+   ],
+   "tket": [
+    190,
+    192,
+    192,
+    190,
+    223
+   ],
+   "tket_rerun": 190
+  },
+  {
+   "id": "random-16-heavyhex-s3",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 3,
+   "quebit": [
+    321,
+    312,
+    277,
+    312,
+    315
+   ],
+   "tket": [
+    334,
+    334,
+    334,
+    334,
+    334
+   ],
+   "tket_rerun": 334
+  },
+  {
+   "id": "random-16-heavyhex-s4",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 4,
+   "quebit": [
+    200,
+    257,
+    260,
+    272,
+    251
+   ],
+   "tket": [
+    213,
+    207,
+    207,
+    207,
+    207
+   ],
+   "tket_rerun": 213
+  },
+  {
+   "id": "random-16-heavyhex-s5",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 5,
+   "quebit": [
+    275,
+    294,
+    300,
+    243,
+    353
+   ],
+   "tket": [
+    327,
+    327,
+    327,
+    327,
+    327
+   ],
+   "tket_rerun": 327
+  },
+  {
+   "id": "random-16-heavyhex-s6",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 6,
+   "quebit": [
+    273,
+    272,
+    263,
+    284,
+    326
+   ],
+   "tket": [
+    352,
+    289,
+    311,
+    225,
+    285
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s7",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 7,
+   "quebit": [
+    306,
+    342,
+    380,
+    323,
+    350
+   ],
+   "tket": [
+    316,
+    318,
+    302,
+    373,
+    325
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s8",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 8,
+   "quebit": [
+    238,
+    259,
+    229,
+    215,
+    224
+   ],
+   "tket": [
+    224,
+    224,
+    224,
+    229,
+    229
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s9",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 9,
+   "quebit": [
+    320,
+    268,
+    344,
+    312,
+    324
+   ],
+   "tket": [
+    295,
+    295,
+    295,
+    295,
+    295
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s10",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 10,
+   "quebit": [
+    280,
+    229,
+    326,
+    277,
+    283
+   ],
+   "tket": [
+    242,
+    242,
+    241,
+    269,
+    241
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s11",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 11,
+   "quebit": [
+    245,
+    272,
+    243,
+    245,
+    227
+   ],
+   "tket": [
+    275,
+    275,
+    275,
+    275,
+    275
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s12",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 12,
+   "quebit": [
+    231,
+    267,
+    299,
+    336,
+    333
+   ],
+   "tket": [
+    265,
+    265,
+    313,
+    313,
+    313
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s13",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 13,
+   "quebit": [
+    242,
+    231,
+    206,
+    233,
+    197
+   ],
+   "tket": [
+    221,
+    221,
+    221,
+    221,
+    259
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s14",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 14,
+   "quebit": [
+    175,
+    196,
+    157,
+    175,
+    202
+   ],
+   "tket": [
+    138,
+    146,
+    126,
+    180,
+    170
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s15",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 15,
+   "quebit": [
+    306,
+    252,
+    277,
+    255,
+    219
+   ],
+   "tket": [
+    203,
+    223,
+    228,
+    223,
+    223
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s16",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 16,
+   "quebit": [
+    177,
+    204,
+    216,
+    195,
+    181
+   ],
+   "tket": [
+    199,
+    183,
+    195,
+    176,
+    179
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s17",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 17,
+   "quebit": [
+    214,
+    270,
+    249,
+    220,
+    253
+   ],
+   "tket": [
+    212,
+    212,
+    214,
+    212,
+    214
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s18",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 18,
+   "quebit": [
+    270,
+    219,
+    239,
+    230,
+    225
+   ],
+   "tket": [
+    183,
+    183,
+    183,
+    183,
+    200
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s19",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 19,
+   "quebit": [
+    274,
+    287,
+    265,
+    291,
+    272
+   ],
+   "tket": [
+    263,
+    260,
+    260,
+    263,
+    260
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-heavyhex-s20",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 20,
+   "quebit": [
+    264,
+    219,
+    270,
+    252,
+    234
+   ],
+   "tket": [
+    226,
+    226,
+    224,
+    232,
+    224
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s1",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 1,
+   "quebit": [
+    378,
+    429,
+    344,
+    402,
+    344
+   ],
+   "tket": [
+    430,
+    379,
+    379,
+    430,
+    379
+   ],
+   "tket_rerun": 379
+  },
+  {
+   "id": "random-16-line-s2",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 2,
+   "quebit": [
+    250,
+    343,
+    343,
+    251,
+    251
+   ],
+   "tket": [
+    256,
+    259,
+    255,
+    311,
+    239
+   ],
+   "tket_rerun": 256
+  },
+  {
+   "id": "random-16-line-s3",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 3,
+   "quebit": [
+    377,
+    440,
+    461,
+    472,
+    467
+   ],
+   "tket": [
+    443,
+    473,
+    468,
+    468,
+    468
+   ],
+   "tket_rerun": 443
+  },
+  {
+   "id": "random-16-line-s4",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 4,
+   "quebit": [
+    366,
+    366,
+    326,
+    338,
+    315
+   ],
+   "tket": [
+    342,
+    337,
+    342,
+    342,
+    337
+   ],
+   "tket_rerun": 342
+  },
+  {
+   "id": "random-16-line-s5",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 5,
+   "quebit": [
+    416,
+    398,
+    390,
+    390,
+    383
+   ],
+   "tket": [
+    432,
+    480,
+    443,
+    381,
+    497
+   ],
+   "tket_rerun": 432
+  },
+  {
+   "id": "random-16-line-s6",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 6,
+   "quebit": [
+    381,
+    375,
+    364,
+    364,
+    385
+   ],
+   "tket": [
+    448,
+    409,
+    563,
+    464,
+    448
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s7",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 7,
+   "quebit": [
+    438,
+    448,
+    499,
+    438,
+    428
+   ],
+   "tket": [
+    497,
+    497,
+    497,
+    497,
+    497
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s8",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 8,
+   "quebit": [
+    262,
+    259,
+    323,
+    290,
+    355
+   ],
+   "tket": [
+    414,
+    410,
+    329,
+    361,
+    389
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s9",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 9,
+   "quebit": [
+    400,
+    474,
+    475,
+    390,
+    387
+   ],
+   "tket": [
+    420,
+    488,
+    501,
+    467,
+    398
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s10",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 10,
+   "quebit": [
+    391,
+    455,
+    379,
+    374,
+    370
+   ],
+   "tket": [
+    425,
+    392,
+    392,
+    481,
+    481
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s11",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 11,
+   "quebit": [
+    317,
+    365,
+    401,
+    323,
+    323
+   ],
+   "tket": [
+    414,
+    414,
+    420,
+    420,
+    420
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s12",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 12,
+   "quebit": [
+    402,
+    419,
+    440,
+    419,
+    419
+   ],
+   "tket": [
+    466,
+    460,
+    566,
+    469,
+    460
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s13",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 13,
+   "quebit": [
+    305,
+    271,
+    263,
+    271,
+    249
+   ],
+   "tket": [
+    293,
+    297,
+    297,
+    297,
+    297
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s14",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 14,
+   "quebit": [
+    289,
+    232,
+    232,
+    253,
+    221
+   ],
+   "tket": [
+    272,
+    272,
+    203,
+    272,
+    272
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s15",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 15,
+   "quebit": [
+    324,
+    324,
+    340,
+    352,
+    450
+   ],
+   "tket": [
+    303,
+    305,
+    303,
+    303,
+    303
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s16",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 16,
+   "quebit": [
+    289,
+    286,
+    283,
+    288,
+    255
+   ],
+   "tket": [
+    248,
+    263,
+    260,
+    260,
+    310
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s17",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 17,
+   "quebit": [
+    325,
+    330,
+    332,
+    325,
+    330
+   ],
+   "tket": [
+    362,
+    317,
+    373,
+    336,
+    336
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s18",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 18,
+   "quebit": [
+    321,
+    321,
+    320,
+    365,
+    365
+   ],
+   "tket": [
+    344,
+    316,
+    286,
+    316,
+    289
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s19",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 19,
+   "quebit": [
+    487,
+    457,
+    421,
+    381,
+    514
+   ],
+   "tket": [
+    498,
+    432,
+    397,
+    410,
+    468
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-16-line-s20",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 20,
+   "quebit": [
+    327,
+    366,
+    342,
+    369,
+    339
+   ],
+   "tket": [
+    459,
+    417,
+    459,
+    417,
+    459
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s1",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 1,
+   "quebit": [
+    500,
+    507,
+    444,
+    517,
+    479
+   ],
+   "tket": [
+    533,
+    549,
+    475,
+    548,
+    512
+   ],
+   "tket_rerun": 533
+  },
+  {
+   "id": "random-32-grid-s2",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 2,
+   "quebit": [
+    490,
+    503,
+    471,
+    485,
+    532
+   ],
+   "tket": [
+    564,
+    504,
+    504,
+    480,
+    474
+   ],
+   "tket_rerun": 536
+  },
+  {
+   "id": "random-32-grid-s3",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 3,
+   "quebit": [
+    551,
+    502,
+    475,
+    567,
+    490
+   ],
+   "tket": [
+    573,
+    578,
+    530,
+    564,
+    467
+   ],
+   "tket_rerun": 573
+  },
+  {
+   "id": "random-32-grid-s4",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 4,
+   "quebit": [
+    504,
+    527,
+    582,
+    547,
+    520
+   ],
+   "tket": [
+    625,
+    622,
+    537,
+    633,
+    641
+   ],
+   "tket_rerun": 556
+  },
+  {
+   "id": "random-32-grid-s5",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 5,
+   "quebit": [
+    472,
+    508,
+    497,
+    458,
+    598
+   ],
+   "tket": [
+    490,
+    528,
+    493,
+    555,
+    537
+   ],
+   "tket_rerun": 490
+  },
+  {
+   "id": "random-32-grid-s6",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 6,
+   "quebit": [
+    500,
+    484,
+    472,
+    471,
+    452
+   ],
+   "tket": [
+    578,
+    575,
+    583,
+    524,
+    503
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s7",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 7,
+   "quebit": [
+    428,
+    398,
+    431,
+    427,
+    460
+   ],
+   "tket": [
+    506,
+    447,
+    537,
+    421,
+    465
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s8",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 8,
+   "quebit": [
+    498,
+    542,
+    519,
+    545,
+    506
+   ],
+   "tket": [
+    555,
+    607,
+    579,
+    587,
+    588
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s9",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 9,
+   "quebit": [
+    455,
+    404,
+    450,
+    455,
+    519
+   ],
+   "tket": [
+    404,
+    398,
+    379,
+    441,
+    469
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s10",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 10,
+   "quebit": [
+    550,
+    464,
+    548,
+    505,
+    567
+   ],
+   "tket": [
+    535,
+    512,
+    521,
+    564,
+    476
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s11",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 11,
+   "quebit": [
+    491,
+    422,
+    465,
+    513,
+    485
+   ],
+   "tket": [
+    476,
+    525,
+    495,
+    492,
+    483
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s12",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 12,
+   "quebit": [
+    616,
+    601,
+    621,
+    617,
+    636
+   ],
+   "tket": [
+    752,
+    603,
+    688,
+    683,
+    636
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s13",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 13,
+   "quebit": [
+    479,
+    483,
+    458,
+    567,
+    477
+   ],
+   "tket": [
+    558,
+    510,
+    544,
+    595,
+    595
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s14",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 14,
+   "quebit": [
+    442,
+    418,
+    424,
+    354,
+    433
+   ],
+   "tket": [
+    468,
+    485,
+    433,
+    413,
+    438
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s15",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 15,
+   "quebit": [
+    459,
+    475,
+    471,
+    531,
+    516
+   ],
+   "tket": [
+    456,
+    409,
+    471,
+    535,
+    500
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s16",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 16,
+   "quebit": [
+    509,
+    478,
+    420,
+    491,
+    569
+   ],
+   "tket": [
+    496,
+    534,
+    500,
+    522,
+    549
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s17",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 17,
+   "quebit": [
+    495,
+    514,
+    513,
+    507,
+    458
+   ],
+   "tket": [
+    518,
+    576,
+    573,
+    634,
+    594
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s18",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 18,
+   "quebit": [
+    486,
+    513,
+    500,
+    474,
+    474
+   ],
+   "tket": [
+    469,
+    477,
+    516,
+    449,
+    527
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s19",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 19,
+   "quebit": [
+    508,
+    475,
+    448,
+    472,
+    503
+   ],
+   "tket": [
+    576,
+    549,
+    575,
+    502,
+    541
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-grid-s20",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 20,
+   "quebit": [
+    543,
+    449,
+    451,
+    410,
+    437
+   ],
+   "tket": [
+    531,
+    424,
+    531,
+    479,
+    484
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s1",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 1,
+   "quebit": [
+    761,
+    865,
+    727,
+    755,
+    725
+   ],
+   "tket": [
+    912,
+    853,
+    925,
+    900,
+    804
+   ],
+   "tket_rerun": 876
+  },
+  {
+   "id": "random-32-heavyhex-s2",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 2,
+   "quebit": [
+    688,
+    918,
+    781,
+    688,
+    778
+   ],
+   "tket": [
+    775,
+    842,
+    826,
+    840,
+    880
+   ],
+   "tket_rerun": 775
+  },
+  {
+   "id": "random-32-heavyhex-s3",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 3,
+   "quebit": [
+    759,
+    771,
+    727,
+    780,
+    761
+   ],
+   "tket": [
+    817,
+    881,
+    875,
+    893,
+    911
+   ],
+   "tket_rerun": 817
+  },
+  {
+   "id": "random-32-heavyhex-s4",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 4,
+   "quebit": [
+    902,
+    772,
+    853,
+    829,
+    886
+   ],
+   "tket": [
+    839,
+    831,
+    963,
+    899,
+    911
+   ],
+   "tket_rerun": 839
+  },
+  {
+   "id": "random-32-heavyhex-s5",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 5,
+   "quebit": [
+    700,
+    773,
+    697,
+    767,
+    768
+   ],
+   "tket": [
+    820,
+    876,
+    854,
+    820,
+    864
+   ],
+   "tket_rerun": 820
+  },
+  {
+   "id": "random-32-heavyhex-s6",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 6,
+   "quebit": [
+    903,
+    900,
+    757,
+    772,
+    722
+   ],
+   "tket": [
+    996,
+    869,
+    828,
+    954,
+    890
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s7",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 7,
+   "quebit": [
+    630,
+    567,
+    610,
+    664,
+    676
+   ],
+   "tket": [
+    727,
+    777,
+    715,
+    756,
+    745
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s8",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 8,
+   "quebit": [
+    812,
+    908,
+    840,
+    923,
+    889
+   ],
+   "tket": [
+    984,
+    1025,
+    950,
+    1014,
+    950
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s9",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 9,
+   "quebit": [
+    591,
+    636,
+    666,
+    753,
+    649
+   ],
+   "tket": [
+    772,
+    739,
+    674,
+    865,
+    713
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s10",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 10,
+   "quebit": [
+    777,
+    775,
+    859,
+    856,
+    754
+   ],
+   "tket": [
+    929,
+    885,
+    807,
+    818,
+    775
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s11",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 11,
+   "quebit": [
+    756,
+    855,
+    704,
+    747,
+    801
+   ],
+   "tket": [
+    865,
+    752,
+    842,
+    789,
+    795
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s12",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 12,
+   "quebit": [
+    964,
+    924,
+    1021,
+    968,
+    900
+   ],
+   "tket": [
+    1019,
+    961,
+    934,
+    1037,
+    1079
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s13",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 13,
+   "quebit": [
+    725,
+    765,
+    735,
+    828,
+    708
+   ],
+   "tket": [
+    815,
+    649,
+    816,
+    857,
+    802
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s14",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 14,
+   "quebit": [
+    597,
+    694,
+    633,
+    605,
+    602
+   ],
+   "tket": [
+    705,
+    764,
+    769,
+    743,
+    636
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s15",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 15,
+   "quebit": [
+    715,
+    713,
+    735,
+    727,
+    834
+   ],
+   "tket": [
+    765,
+    825,
+    876,
+    809,
+    875
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s16",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 16,
+   "quebit": [
+    875,
+    773,
+    698,
+    744,
+    720
+   ],
+   "tket": [
+    752,
+    913,
+    737,
+    958,
+    958
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s17",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 17,
+   "quebit": [
+    817,
+    748,
+    725,
+    852,
+    729
+   ],
+   "tket": [
+    870,
+    878,
+    938,
+    778,
+    876
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s18",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 18,
+   "quebit": [
+    726,
+    737,
+    848,
+    760,
+    776
+   ],
+   "tket": [
+    847,
+    979,
+    715,
+    792,
+    925
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s19",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 19,
+   "quebit": [
+    784,
+    790,
+    741,
+    791,
+    769
+   ],
+   "tket": [
+    792,
+    958,
+    860,
+    916,
+    959
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-heavyhex-s20",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 20,
+   "quebit": [
+    606,
+    726,
+    717,
+    595,
+    701
+   ],
+   "tket": [
+    763,
+    715,
+    787,
+    788,
+    828
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s1",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 1,
+   "quebit": [
+    1465,
+    1502,
+    1548,
+    1532,
+    1528
+   ],
+   "tket": [
+    2117,
+    2122,
+    1926,
+    1765,
+    1810
+   ],
+   "tket_rerun": 2117
+  },
+  {
+   "id": "random-32-line-s2",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 2,
+   "quebit": [
+    1258,
+    1232,
+    1437,
+    1287,
+    1358
+   ],
+   "tket": [
+    2192,
+    2322,
+    1794,
+    1905,
+    2124
+   ],
+   "tket_rerun": 2192
+  },
+  {
+   "id": "random-32-line-s3",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 3,
+   "quebit": [
+    1425,
+    1402,
+    1500,
+    1501,
+    1566
+   ],
+   "tket": [
+    1863,
+    1996,
+    2015,
+    2215,
+    2022
+   ],
+   "tket_rerun": 1863
+  },
+  {
+   "id": "random-32-line-s4",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 4,
+   "quebit": [
+    1870,
+    1592,
+    1631,
+    1746,
+    1712
+   ],
+   "tket": [
+    2297,
+    2585,
+    2079,
+    2532,
+    2590
+   ],
+   "tket_rerun": 2297
+  },
+  {
+   "id": "random-32-line-s5",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 5,
+   "quebit": [
+    1302,
+    1585,
+    1564,
+    1750,
+    1322
+   ],
+   "tket": [
+    2009,
+    1733,
+    1706,
+    1851,
+    1857
+   ],
+   "tket_rerun": 2009
+  },
+  {
+   "id": "random-32-line-s6",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 6,
+   "quebit": [
+    1414,
+    1639,
+    1599,
+    1712,
+    1574
+   ],
+   "tket": [
+    2047,
+    2012,
+    1924,
+    1889,
+    2250
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s7",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 7,
+   "quebit": [
+    1280,
+    1178,
+    1206,
+    1246,
+    1070
+   ],
+   "tket": [
+    1555,
+    1599,
+    1620,
+    1740,
+    1639
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s8",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 8,
+   "quebit": [
+    1627,
+    1474,
+    2021,
+    1874,
+    1551
+   ],
+   "tket": [
+    2368,
+    1832,
+    2021,
+    2129,
+    2416
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s9",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 9,
+   "quebit": [
+    1449,
+    1552,
+    1143,
+    1417,
+    1148
+   ],
+   "tket": [
+    1677,
+    1529,
+    1680,
+    1959,
+    1532
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s10",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 10,
+   "quebit": [
+    1607,
+    1553,
+    1538,
+    1480,
+    1639
+   ],
+   "tket": [
+    1940,
+    2347,
+    1935,
+    1691,
+    1694
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s11",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 11,
+   "quebit": [
+    1350,
+    1481,
+    1366,
+    1452,
+    1408
+   ],
+   "tket": [
+    1996,
+    1925,
+    2237,
+    1810,
+    2011
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s12",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 12,
+   "quebit": [
+    2081,
+    1879,
+    2248,
+    2018,
+    1677
+   ],
+   "tket": [
+    2424,
+    2720,
+    2373,
+    2501,
+    2261
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s13",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 13,
+   "quebit": [
+    1737,
+    1377,
+    1410,
+    1487,
+    1608
+   ],
+   "tket": [
+    1694,
+    1873,
+    1805,
+    1696,
+    1752
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s14",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 14,
+   "quebit": [
+    1205,
+    1202,
+    1580,
+    1211,
+    1167
+   ],
+   "tket": [
+    1626,
+    1590,
+    1922,
+    1816,
+    1818
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s15",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 15,
+   "quebit": [
+    1457,
+    1346,
+    1195,
+    1322,
+    1417
+   ],
+   "tket": [
+    1830,
+    1855,
+    2234,
+    1895,
+    1974
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s16",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 16,
+   "quebit": [
+    1299,
+    1326,
+    1406,
+    1491,
+    1383
+   ],
+   "tket": [
+    1804,
+    1621,
+    1874,
+    1772,
+    1874
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s17",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 17,
+   "quebit": [
+    1866,
+    1751,
+    1519,
+    1672,
+    1498
+   ],
+   "tket": [
+    2021,
+    2378,
+    2266,
+    2190,
+    2289
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s18",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 18,
+   "quebit": [
+    1484,
+    1632,
+    1623,
+    1582,
+    1891
+   ],
+   "tket": [
+    1869,
+    2076,
+    1936,
+    2004,
+    2115
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s19",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 19,
+   "quebit": [
+    1303,
+    1557,
+    1642,
+    1400,
+    1506
+   ],
+   "tket": [
+    1805,
+    1973,
+    2203,
+    2104,
+    1975
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-32-line-s20",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 20,
+   "quebit": [
+    1317,
+    1257,
+    1268,
+    1343,
+    1377
+   ],
+   "tket": [
+    1877,
+    1986,
+    1924,
+    1879,
+    1905
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s1",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 1,
+   "quebit": [
+    1453,
+    1592,
+    1542,
+    1417,
+    1664
+   ],
+   "tket": [
+    1737,
+    1598,
+    1638,
+    1666,
+    1672
+   ],
+   "tket_rerun": 1737
+  },
+  {
+   "id": "random-64-grid-s2",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 2,
+   "quebit": [
+    1505,
+    1539,
+    1522,
+    1480,
+    1357
+   ],
+   "tket": [
+    1550,
+    1537,
+    1527,
+    1639,
+    1558
+   ],
+   "tket_rerun": 1550
+  },
+  {
+   "id": "random-64-grid-s3",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 3,
+   "quebit": [
+    1210,
+    1119,
+    1101,
+    1169,
+    1101
+   ],
+   "tket": [
+    1342,
+    1254,
+    1297,
+    1406,
+    1386
+   ],
+   "tket_rerun": 1342
+  },
+  {
+   "id": "random-64-grid-s4",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 4,
+   "quebit": [
+    1432,
+    1433,
+    1479,
+    1412,
+    1263
+   ],
+   "tket": [
+    1540,
+    1455,
+    1441,
+    1520,
+    1412
+   ],
+   "tket_rerun": 1540
+  },
+  {
+   "id": "random-64-grid-s5",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 5,
+   "quebit": [
+    1388,
+    1333,
+    1369,
+    1377,
+    1353
+   ],
+   "tket": [
+    1574,
+    1505,
+    1586,
+    1675,
+    1573
+   ],
+   "tket_rerun": 1574
+  },
+  {
+   "id": "random-64-grid-s6",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 6,
+   "quebit": [
+    1433,
+    1550,
+    1447,
+    1298,
+    1499
+   ],
+   "tket": [
+    1698,
+    1634,
+    1668,
+    1787,
+    1696
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s7",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 7,
+   "quebit": [
+    1312,
+    1317,
+    1304,
+    1306,
+    1357
+   ],
+   "tket": [
+    1428,
+    1392,
+    1436,
+    1439,
+    1601
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s8",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 8,
+   "quebit": [
+    1333,
+    1422,
+    1487,
+    1397,
+    1423
+   ],
+   "tket": [
+    1668,
+    1512,
+    1434,
+    1511,
+    1625
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s9",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 9,
+   "quebit": [
+    1316,
+    1330,
+    1372,
+    1300,
+    1330
+   ],
+   "tket": [
+    1363,
+    1399,
+    1505,
+    1391,
+    1391
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s10",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 10,
+   "quebit": [
+    1410,
+    1437,
+    1417,
+    1489,
+    1493
+   ],
+   "tket": [
+    1451,
+    1406,
+    1435,
+    1430,
+    1599
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s11",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 11,
+   "quebit": [
+    1555,
+    1439,
+    1350,
+    1449,
+    1397
+   ],
+   "tket": [
+    1629,
+    1552,
+    1584,
+    1610,
+    1595
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s12",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 12,
+   "quebit": [
+    1604,
+    1548,
+    1590,
+    1379,
+    1504
+   ],
+   "tket": [
+    1681,
+    1511,
+    1540,
+    1691,
+    1669
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s13",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 13,
+   "quebit": [
+    1486,
+    1380,
+    1451,
+    1472,
+    1421
+   ],
+   "tket": [
+    1603,
+    1539,
+    1499,
+    1515,
+    1564
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s14",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 14,
+   "quebit": [
+    1328,
+    1287,
+    1258,
+    1269,
+    1258
+   ],
+   "tket": [
+    1342,
+    1402,
+    1402,
+    1584,
+    1497
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s15",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 15,
+   "quebit": [
+    1310,
+    1282,
+    1303,
+    1288,
+    1345
+   ],
+   "tket": [
+    1435,
+    1455,
+    1476,
+    1466,
+    1497
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s16",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 16,
+   "quebit": [
+    1297,
+    1310,
+    1252,
+    1230,
+    1410
+   ],
+   "tket": [
+    1408,
+    1573,
+    1448,
+    1468,
+    1465
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s17",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 17,
+   "quebit": [
+    1454,
+    1299,
+    1448,
+    1483,
+    1401
+   ],
+   "tket": [
+    1697,
+    1693,
+    1552,
+    1643,
+    1671
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s18",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 18,
+   "quebit": [
+    1373,
+    1400,
+    1497,
+    1441,
+    1445
+   ],
+   "tket": [
+    1564,
+    1602,
+    1535,
+    1529,
+    1420
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s19",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 19,
+   "quebit": [
+    1166,
+    1193,
+    1237,
+    1285,
+    1175
+   ],
+   "tket": [
+    1372,
+    1268,
+    1389,
+    1309,
+    1403
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-grid-s20",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 20,
+   "quebit": [
+    1278,
+    1392,
+    1234,
+    1300,
+    1255
+   ],
+   "tket": [
+    1421,
+    1554,
+    1461,
+    1500,
+    1609
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s1",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 1,
+   "quebit": [
+    2406,
+    2470,
+    2606,
+    2635,
+    2526
+   ],
+   "tket": [
+    2903,
+    2783,
+    2814,
+    2809,
+    2888
+   ],
+   "tket_rerun": 2903
+  },
+  {
+   "id": "random-64-heavyhex-s2",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 2,
+   "quebit": [
+    2486,
+    2347,
+    2504,
+    2433,
+    2302
+   ],
+   "tket": [
+    2532,
+    2648,
+    2509,
+    2726,
+    2758
+   ],
+   "tket_rerun": 2532
+  },
+  {
+   "id": "random-64-heavyhex-s3",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 3,
+   "quebit": [
+    1847,
+    1758,
+    1907,
+    1832,
+    2074
+   ],
+   "tket": [
+    2377,
+    2291,
+    2274,
+    2349,
+    2430
+   ],
+   "tket_rerun": 2377
+  },
+  {
+   "id": "random-64-heavyhex-s4",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 4,
+   "quebit": [
+    2335,
+    2451,
+    2174,
+    2236,
+    2424
+   ],
+   "tket": [
+    2552,
+    2481,
+    2407,
+    2595,
+    2371
+   ],
+   "tket_rerun": 2552
+  },
+  {
+   "id": "random-64-heavyhex-s5",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 5,
+   "quebit": [
+    2376,
+    2314,
+    2530,
+    2155,
+    2231
+   ],
+   "tket": [
+    2643,
+    2445,
+    2796,
+    2781,
+    2478
+   ],
+   "tket_rerun": 2643
+  },
+  {
+   "id": "random-64-heavyhex-s6",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 6,
+   "quebit": [
+    2222,
+    2437,
+    2659,
+    2395,
+    2392
+   ],
+   "tket": [
+    2954,
+    3076,
+    2963,
+    2938,
+    2790
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s7",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 7,
+   "quebit": [
+    2163,
+    2323,
+    2236,
+    2207,
+    2124
+   ],
+   "tket": [
+    2862,
+    2903,
+    2590,
+    2727,
+    2791
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s8",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 8,
+   "quebit": [
+    2201,
+    2655,
+    2410,
+    2268,
+    2483
+   ],
+   "tket": [
+    2769,
+    2837,
+    2987,
+    3082,
+    3069
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s9",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 9,
+   "quebit": [
+    2245,
+    2039,
+    2194,
+    2173,
+    2030
+   ],
+   "tket": [
+    2709,
+    2720,
+    2499,
+    2387,
+    2621
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s10",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 10,
+   "quebit": [
+    2488,
+    2445,
+    2416,
+    2302,
+    2466
+   ],
+   "tket": [
+    2841,
+    2573,
+    2647,
+    2726,
+    2598
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s11",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 11,
+   "quebit": [
+    2632,
+    2309,
+    2484,
+    2233,
+    2533
+   ],
+   "tket": [
+    2851,
+    3041,
+    2728,
+    2649,
+    2686
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s12",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 12,
+   "quebit": [
+    2480,
+    2603,
+    2483,
+    2629,
+    2847
+   ],
+   "tket": [
+    2796,
+    2627,
+    2653,
+    2909,
+    2652
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s13",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 13,
+   "quebit": [
+    2616,
+    2557,
+    2318,
+    2453,
+    2533
+   ],
+   "tket": [
+    2693,
+    2551,
+    2702,
+    2771,
+    2615
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s14",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 14,
+   "quebit": [
+    2288,
+    2019,
+    2117,
+    2123,
+    2142
+   ],
+   "tket": [
+    2390,
+    2356,
+    2388,
+    2519,
+    2482
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s15",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 15,
+   "quebit": [
+    2347,
+    2189,
+    2367,
+    2430,
+    2318
+   ],
+   "tket": [
+    2731,
+    2651,
+    2558,
+    2717,
+    2675
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s16",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 16,
+   "quebit": [
+    2122,
+    2069,
+    2025,
+    2150,
+    2122
+   ],
+   "tket": [
+    2673,
+    2424,
+    2526,
+    2455,
+    2488
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s17",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 17,
+   "quebit": [
+    2395,
+    2255,
+    2525,
+    2318,
+    2382
+   ],
+   "tket": [
+    2815,
+    2953,
+    3021,
+    2598,
+    2774
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s18",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 18,
+   "quebit": [
+    2383,
+    2355,
+    2605,
+    2635,
+    2460
+   ],
+   "tket": [
+    2595,
+    2808,
+    2696,
+    2721,
+    2730
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s19",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 19,
+   "quebit": [
+    2059,
+    2009,
+    2058,
+    1917,
+    2028
+   ],
+   "tket": [
+    2594,
+    2738,
+    2749,
+    2244,
+    2285
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-heavyhex-s20",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 20,
+   "quebit": [
+    2211,
+    2151,
+    2046,
+    1942,
+    2365
+   ],
+   "tket": [
+    2518,
+    2670,
+    2564,
+    2636,
+    2624
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s1",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 1,
+   "quebit": [
+    7133,
+    7991,
+    8317,
+    7440,
+    6597
+   ],
+   "tket": [
+    8947,
+    8981,
+    8647,
+    8930,
+    8844
+   ],
+   "tket_rerun": 8947
+  },
+  {
+   "id": "random-64-line-s2",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 2,
+   "quebit": [
+    5958,
+    6586,
+    6891,
+    7485,
+    7373
+   ],
+   "tket": [
+    8548,
+    9765,
+    7754,
+    8677,
+    9309
+   ],
+   "tket_rerun": 8548
+  },
+  {
+   "id": "random-64-line-s3",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 3,
+   "quebit": [
+    4920,
+    5488,
+    5067,
+    4776,
+    5038
+   ],
+   "tket": [
+    8047,
+    7390,
+    8136,
+    7806,
+    7386
+   ],
+   "tket_rerun": 8047
+  },
+  {
+   "id": "random-64-line-s4",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 4,
+   "quebit": [
+    6351,
+    6933,
+    6603,
+    6516,
+    7195
+   ],
+   "tket": [
+    8171,
+    8039,
+    8782,
+    7443,
+    8273
+   ],
+   "tket_rerun": 8171
+  },
+  {
+   "id": "random-64-line-s5",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 5,
+   "quebit": [
+    6805,
+    6204,
+    6331,
+    6079,
+    6305
+   ],
+   "tket": [
+    8758,
+    8190,
+    8350,
+    8567,
+    8688
+   ],
+   "tket_rerun": 8758
+  },
+  {
+   "id": "random-64-line-s6",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 6,
+   "quebit": [
+    5970,
+    6514,
+    7148,
+    6330,
+    6765
+   ],
+   "tket": [
+    8059,
+    8908,
+    8854,
+    8138,
+    9013
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s7",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 7,
+   "quebit": [
+    6403,
+    6491,
+    7186,
+    6686,
+    6605
+   ],
+   "tket": [
+    8461,
+    8030,
+    8762,
+    8292,
+    8400
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s8",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 8,
+   "quebit": [
+    6768,
+    5956,
+    7124,
+    6571,
+    6258
+   ],
+   "tket": [
+    8705,
+    8353,
+    8317,
+    8419,
+    7973
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s9",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 9,
+   "quebit": [
+    6434,
+    6545,
+    6077,
+    6564,
+    7356
+   ],
+   "tket": [
+    8418,
+    8015,
+    8091,
+    8347,
+    8419
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s10",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 10,
+   "quebit": [
+    6117,
+    7110,
+    6898,
+    7085,
+    6397
+   ],
+   "tket": [
+    9337,
+    8135,
+    8520,
+    8544,
+    8735
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s11",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 11,
+   "quebit": [
+    5971,
+    6749,
+    6681,
+    6772,
+    7231
+   ],
+   "tket": [
+    8900,
+    8879,
+    9740,
+    8459,
+    7983
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s12",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 12,
+   "quebit": [
+    7320,
+    7346,
+    6813,
+    7149,
+    7916
+   ],
+   "tket": [
+    9022,
+    8864,
+    8761,
+    9635,
+    9800
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s13",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 13,
+   "quebit": [
+    7050,
+    6508,
+    6756,
+    6833,
+    7373
+   ],
+   "tket": [
+    9732,
+    9046,
+    8754,
+    9288,
+    8700
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s14",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 14,
+   "quebit": [
+    6114,
+    6197,
+    5865,
+    5271,
+    6234
+   ],
+   "tket": [
+    8329,
+    8149,
+    7585,
+    7692,
+    8187
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s15",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 15,
+   "quebit": [
+    7473,
+    6623,
+    6744,
+    6164,
+    6392
+   ],
+   "tket": [
+    8340,
+    7828,
+    9403,
+    8079,
+    8601
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s16",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 16,
+   "quebit": [
+    5070,
+    6189,
+    5901,
+    5314,
+    5407
+   ],
+   "tket": [
+    8095,
+    8068,
+    8086,
+    7367,
+    7555
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s17",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 17,
+   "quebit": [
+    6928,
+    7202,
+    7320,
+    6302,
+    5983
+   ],
+   "tket": [
+    8974,
+    9384,
+    9502,
+    9244,
+    8911
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s18",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 18,
+   "quebit": [
+    6858,
+    6877,
+    6707,
+    6894,
+    6801
+   ],
+   "tket": [
+    8866,
+    8537,
+    9302,
+    8713,
+    8933
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s19",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 19,
+   "quebit": [
+    6498,
+    5363,
+    5453,
+    6191,
+    5916
+   ],
+   "tket": [
+    7329,
+    7789,
+    7047,
+    6913,
+    7667
+   ],
+   "tket_rerun": null
+  },
+  {
+   "id": "random-64-line-s20",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 20,
+   "quebit": [
+    6751,
+    7533,
+    5608,
+    6541,
+    6148
+   ],
+   "tket": [
+    9387,
+    9092,
+    8274,
+    8537,
+    8762
+   ],
+   "tket_rerun": null
+  }
+ ]
+}

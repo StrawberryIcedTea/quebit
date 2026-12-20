@@ -7,7 +7,7 @@ order: 6
 
 **Key:** `swapmerge` · **Result:** 46,558 two-qubit gates, depth 14,653, 11.8 s
 
-The current best model. Every earlier model treats a SWAP as a fixed cost of three CX. This one uses the fact that a SWAP sitting right next to a gate on the same two qubits is much cheaper than that.
+Every earlier model treats a SWAP as a fixed cost of three CX. This one uses the fact that a SWAP sitting right next to a gate on the same two qubits is much cheaper than that.
 
 It is the [round-trip model](roundtrip.md) with two changes: a new pass that merges SWAPs, and a router that knows the pass exists.
 
@@ -139,6 +139,10 @@ Rewriting gates is riskier than adding SWAPs, so this model is checked more heav
 - The merge pass was compared against the exact matrix of the original on 3,000 random small circuits, with no differences.
 - The model's output was simulated for every benchmark and held-out circuit of up to 16 qubits, 130 in all, and each one gave the same result as its input.
 - The project's tests now include the matrix check, so it runs without the unfinished simulator.
+
+## What came next
+
+The [commuting gates model](commute.md) keeps both changes and lets the router run gates in a better order.
 
 ## Code
 

@@ -1,0 +1,5325 @@
+{
+ "settings": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "model": "roundtrip",
+  "tools": [
+   {
+    "key": "tket",
+    "name": "TKET",
+    "vendor": "Quantinuum",
+    "version": "2.18.5",
+    "settings": "FullPeepholeOptimise, CXMappingPass with GraphPlacement, SynthesiseTket, RemoveRedundancies"
+   },
+   {
+    "key": "qiskit",
+    "name": "Qiskit",
+    "vendor": "IBM",
+    "version": "2.6.3",
+    "settings": "transpile, optimization_level=3, basis u + cx, best of 5 seeds"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "random-8-grid-s1",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 1,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 56,
+    "depth_out": 35,
+    "time_ms": 9.15
+   },
+   "tket": {
+    "two_qubit_out": 39,
+    "depth_out": 27,
+    "time_ms": 594.43
+   },
+   "qiskit": {
+    "two_qubit_out": 37,
+    "two_qubit_mean": 37.8,
+    "depth_out": 29,
+    "time_ms": 21.24
+   }
+  },
+  {
+   "id": "random-8-grid-s2",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 2,
+   "two_qubit_in": 23,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 44,
+    "depth_out": 36,
+    "time_ms": 2.92
+   },
+   "tket": {
+    "two_qubit_out": 36,
+    "depth_out": 29,
+    "time_ms": 536.58
+   },
+   "qiskit": {
+    "two_qubit_out": 30,
+    "two_qubit_mean": 30,
+    "depth_out": 21,
+    "time_ms": 13.14
+   }
+  },
+  {
+   "id": "random-8-grid-s3",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 3,
+   "two_qubit_in": 30,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 87,
+    "depth_out": 64,
+    "time_ms": 6.05
+   },
+   "tket": {
+    "two_qubit_out": 64,
+    "depth_out": 45,
+    "time_ms": 1051.4
+   },
+   "qiskit": {
+    "two_qubit_out": 51,
+    "two_qubit_mean": 60.4,
+    "depth_out": 33,
+    "time_ms": 16.24
+   }
+  },
+  {
+   "id": "random-8-grid-s4",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 4,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 54,
+    "depth_out": 47,
+    "time_ms": 4.23
+   },
+   "tket": {
+    "two_qubit_out": 43,
+    "depth_out": 35,
+    "time_ms": 925.37
+   },
+   "qiskit": {
+    "two_qubit_out": 35,
+    "two_qubit_mean": 37.8,
+    "depth_out": 26,
+    "time_ms": 14.65
+   }
+  },
+  {
+   "id": "random-8-grid-s5",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 5,
+   "two_qubit_in": 24,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 60,
+    "depth_out": 46,
+    "time_ms": 4.62
+   },
+   "tket": {
+    "two_qubit_out": 47,
+    "depth_out": 31,
+    "time_ms": 954.56
+   },
+   "qiskit": {
+    "two_qubit_out": 35,
+    "two_qubit_mean": 36.6,
+    "depth_out": 25,
+    "time_ms": 27.13
+   }
+  },
+  {
+   "id": "random-8-grid-s6",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 6,
+   "two_qubit_in": 27,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 60,
+    "depth_out": 37,
+    "time_ms": 3.83
+   },
+   "tket": {
+    "two_qubit_out": 39,
+    "depth_out": 30,
+    "time_ms": 636.89
+   },
+   "qiskit": {
+    "two_qubit_out": 41,
+    "two_qubit_mean": 42.6,
+    "depth_out": 27,
+    "time_ms": 24.56
+   }
+  },
+  {
+   "id": "random-8-grid-s7",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 7,
+   "two_qubit_in": 24,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 52,
+    "depth_out": 26,
+    "time_ms": 6.37
+   },
+   "tket": {
+    "two_qubit_out": 42,
+    "depth_out": 30,
+    "time_ms": 842.61
+   },
+   "qiskit": {
+    "two_qubit_out": 38,
+    "two_qubit_mean": 38,
+    "depth_out": 18,
+    "time_ms": 15.71
+   }
+  },
+  {
+   "id": "random-8-grid-s8",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 8,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 55,
+    "depth_out": 41,
+    "time_ms": 6.28
+   },
+   "tket": {
+    "two_qubit_out": 49,
+    "depth_out": 32,
+    "time_ms": 924.99
+   },
+   "qiskit": {
+    "two_qubit_out": 37,
+    "two_qubit_mean": 39.8,
+    "depth_out": 22,
+    "time_ms": 15.73
+   }
+  },
+  {
+   "id": "random-8-grid-s9",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 9,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 42,
+    "depth_out": 23,
+    "time_ms": 6.56
+   },
+   "tket": {
+    "two_qubit_out": 31,
+    "depth_out": 21,
+    "time_ms": 491.24
+   },
+   "qiskit": {
+    "two_qubit_out": 27,
+    "two_qubit_mean": 31.8,
+    "depth_out": 19,
+    "time_ms": 19.91
+   }
+  },
+  {
+   "id": "random-8-grid-s10",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 10,
+   "two_qubit_in": 21,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 48,
+    "depth_out": 38,
+    "time_ms": 2.87
+   },
+   "tket": {
+    "two_qubit_out": 29,
+    "depth_out": 21,
+    "time_ms": 457.89
+   },
+   "qiskit": {
+    "two_qubit_out": 26,
+    "two_qubit_mean": 26.4,
+    "depth_out": 20,
+    "time_ms": 12.23
+   }
+  },
+  {
+   "id": "random-8-grid-s11",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 11,
+   "two_qubit_in": 28,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 56,
+    "depth_out": 34,
+    "time_ms": 6.8
+   },
+   "tket": {
+    "two_qubit_out": 41,
+    "depth_out": 22,
+    "time_ms": 581.26
+   },
+   "qiskit": {
+    "two_qubit_out": 42,
+    "two_qubit_mean": 43,
+    "depth_out": 25,
+    "time_ms": 16.72
+   }
+  },
+  {
+   "id": "random-8-grid-s12",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 12,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 68,
+    "depth_out": 43,
+    "time_ms": 4.52
+   },
+   "tket": {
+    "two_qubit_out": 68,
+    "depth_out": 51,
+    "time_ms": 985.66
+   },
+   "qiskit": {
+    "two_qubit_out": 47,
+    "two_qubit_mean": 48.8,
+    "depth_out": 32,
+    "time_ms": 18.2
+   }
+  },
+  {
+   "id": "random-8-grid-s13",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 13,
+   "two_qubit_in": 25,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 52,
+    "depth_out": 33,
+    "time_ms": 4.0
+   },
+   "tket": {
+    "two_qubit_out": 45,
+    "depth_out": 31,
+    "time_ms": 816.99
+   },
+   "qiskit": {
+    "two_qubit_out": 46,
+    "two_qubit_mean": 48.2,
+    "depth_out": 31,
+    "time_ms": 17.37
+   }
+  },
+  {
+   "id": "random-8-grid-s14",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 14,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 41,
+    "depth_out": 23,
+    "time_ms": 4.1
+   },
+   "tket": {
+    "two_qubit_out": 44,
+    "depth_out": 35,
+    "time_ms": 865.79
+   },
+   "qiskit": {
+    "two_qubit_out": 35,
+    "two_qubit_mean": 35.8,
+    "depth_out": 23,
+    "time_ms": 19.37
+   }
+  },
+  {
+   "id": "random-8-grid-s15",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 15,
+   "two_qubit_in": 21,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 54,
+    "depth_out": 41,
+    "time_ms": 3.15
+   },
+   "tket": {
+    "two_qubit_out": 27,
+    "depth_out": 18,
+    "time_ms": 474.79
+   },
+   "qiskit": {
+    "two_qubit_out": 27,
+    "two_qubit_mean": 28.6,
+    "depth_out": 23,
+    "time_ms": 13.14
+   }
+  },
+  {
+   "id": "random-8-grid-s16",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 16,
+   "two_qubit_in": 23,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 62,
+    "depth_out": 41,
+    "time_ms": 6.1
+   },
+   "tket": {
+    "two_qubit_out": 57,
+    "depth_out": 36,
+    "time_ms": 956.51
+   },
+   "qiskit": {
+    "two_qubit_out": 44,
+    "two_qubit_mean": 46.4,
+    "depth_out": 26,
+    "time_ms": 13.29
+   }
+  },
+  {
+   "id": "random-8-grid-s17",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 17,
+   "two_qubit_in": 25,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 52,
+    "depth_out": 33,
+    "time_ms": 4.81
+   },
+   "tket": {
+    "two_qubit_out": 43,
+    "depth_out": 31,
+    "time_ms": 506.17
+   },
+   "qiskit": {
+    "two_qubit_out": 40,
+    "two_qubit_mean": 42.8,
+    "depth_out": 21,
+    "time_ms": 14.3
+   }
+  },
+  {
+   "id": "random-8-grid-s18",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 18,
+   "two_qubit_in": 20,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 36,
+    "depth_out": 20,
+    "time_ms": 4.18
+   },
+   "tket": {
+    "two_qubit_out": 27,
+    "depth_out": 17,
+    "time_ms": 435.07
+   },
+   "qiskit": {
+    "two_qubit_out": 26,
+    "two_qubit_mean": 26.8,
+    "depth_out": 14,
+    "time_ms": 17.9
+   }
+  },
+  {
+   "id": "random-8-grid-s19",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 19,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 56,
+    "depth_out": 39,
+    "time_ms": 4.81
+   },
+   "tket": {
+    "two_qubit_out": 33,
+    "depth_out": 18,
+    "time_ms": 527.48
+   },
+   "qiskit": {
+    "two_qubit_out": 45,
+    "two_qubit_mean": 45.6,
+    "depth_out": 30,
+    "time_ms": 10.12
+   }
+  },
+  {
+   "id": "random-8-grid-s20",
+   "qubits": 8,
+   "chip": "grid",
+   "seed": 20,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 65,
+    "depth_out": 45,
+    "time_ms": 6.63
+   },
+   "tket": {
+    "two_qubit_out": 54,
+    "depth_out": 37,
+    "time_ms": 811.01
+   },
+   "qiskit": {
+    "two_qubit_out": 43,
+    "two_qubit_mean": 46.4,
+    "depth_out": 23,
+    "time_ms": 11.6
+   }
+  },
+  {
+   "id": "random-8-line-s1",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 1,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 114,
+    "depth_out": 71,
+    "time_ms": 21.12
+   },
+   "tket": {
+    "two_qubit_out": 57,
+    "depth_out": 37,
+    "time_ms": 2148.9
+   },
+   "qiskit": {
+    "two_qubit_out": 55,
+    "two_qubit_mean": 55.8,
+    "depth_out": 37,
+    "time_ms": 62.1
+   }
+  },
+  {
+   "id": "random-8-line-s2",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 2,
+   "two_qubit_in": 23,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 92,
+    "depth_out": 67,
+    "time_ms": 12.51
+   },
+   "tket": {
+    "two_qubit_out": 52,
+    "depth_out": 31,
+    "time_ms": 1439.79
+   },
+   "qiskit": {
+    "two_qubit_out": 41,
+    "two_qubit_mean": 41,
+    "depth_out": 33,
+    "time_ms": 52.3
+   }
+  },
+  {
+   "id": "random-8-line-s3",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 3,
+   "two_qubit_in": 30,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 136,
+    "depth_out": 96,
+    "time_ms": 18.76
+   },
+   "tket": {
+    "two_qubit_out": 111,
+    "depth_out": 77,
+    "time_ms": 1843.28
+   },
+   "qiskit": {
+    "two_qubit_out": 89,
+    "two_qubit_mean": 89.8,
+    "depth_out": 57,
+    "time_ms": 38.62
+   }
+  },
+  {
+   "id": "random-8-line-s4",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 4,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 94,
+    "depth_out": 53,
+    "time_ms": 10.23
+   },
+   "tket": {
+    "two_qubit_out": 80,
+    "depth_out": 50,
+    "time_ms": 765.48
+   },
+   "qiskit": {
+    "two_qubit_out": 63,
+    "two_qubit_mean": 63.8,
+    "depth_out": 42,
+    "time_ms": 26.59
+   }
+  },
+  {
+   "id": "random-8-line-s5",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 5,
+   "two_qubit_in": 24,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 93,
+    "depth_out": 60,
+    "time_ms": 8.81
+   },
+   "tket": {
+    "two_qubit_out": 86,
+    "depth_out": 44,
+    "time_ms": 640.13
+   },
+   "qiskit": {
+    "two_qubit_out": 52,
+    "two_qubit_mean": 53.6,
+    "depth_out": 27,
+    "time_ms": 20.19
+   }
+  },
+  {
+   "id": "random-8-line-s6",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 6,
+   "two_qubit_in": 27,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 102,
+    "depth_out": 70,
+    "time_ms": 8.31
+   },
+   "tket": {
+    "two_qubit_out": 97,
+    "depth_out": 60,
+    "time_ms": 611.84
+   },
+   "qiskit": {
+    "two_qubit_out": 77,
+    "two_qubit_mean": 78.2,
+    "depth_out": 49,
+    "time_ms": 19.52
+   }
+  },
+  {
+   "id": "random-8-line-s7",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 7,
+   "two_qubit_in": 24,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 108,
+    "depth_out": 68,
+    "time_ms": 7.35
+   },
+   "tket": {
+    "two_qubit_out": 65,
+    "depth_out": 36,
+    "time_ms": 444.44
+   },
+   "qiskit": {
+    "two_qubit_out": 67,
+    "two_qubit_mean": 67,
+    "depth_out": 30,
+    "time_ms": 15.35
+   }
+  },
+  {
+   "id": "random-8-line-s8",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 8,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 70,
+    "depth_out": 35,
+    "time_ms": 5.32
+   },
+   "tket": {
+    "two_qubit_out": 79,
+    "depth_out": 52,
+    "time_ms": 588.56
+   },
+   "qiskit": {
+    "two_qubit_out": 60,
+    "two_qubit_mean": 60.8,
+    "depth_out": 30,
+    "time_ms": 15.6
+   }
+  },
+  {
+   "id": "random-8-line-s9",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 9,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 69,
+    "depth_out": 46,
+    "time_ms": 7.23
+   },
+   "tket": {
+    "two_qubit_out": 61,
+    "depth_out": 38,
+    "time_ms": 479.2
+   },
+   "qiskit": {
+    "two_qubit_out": 59,
+    "two_qubit_mean": 59.4,
+    "depth_out": 29,
+    "time_ms": 20.38
+   }
+  },
+  {
+   "id": "random-8-line-s10",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 10,
+   "two_qubit_in": 21,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 84,
+    "depth_out": 58,
+    "time_ms": 5.36
+   },
+   "tket": {
+    "two_qubit_out": 56,
+    "depth_out": 31,
+    "time_ms": 427.85
+   },
+   "qiskit": {
+    "two_qubit_out": 46,
+    "two_qubit_mean": 50.4,
+    "depth_out": 22,
+    "time_ms": 13.44
+   }
+  },
+  {
+   "id": "random-8-line-s11",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 11,
+   "two_qubit_in": 28,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 98,
+    "depth_out": 54,
+    "time_ms": 5.17
+   },
+   "tket": {
+    "two_qubit_out": 61,
+    "depth_out": 35,
+    "time_ms": 585.61
+   },
+   "qiskit": {
+    "two_qubit_out": 66,
+    "two_qubit_mean": 72,
+    "depth_out": 35,
+    "time_ms": 21.98
+   }
+  },
+  {
+   "id": "random-8-line-s12",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 12,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 116,
+    "depth_out": 63,
+    "time_ms": 10.83
+   },
+   "tket": {
+    "two_qubit_out": 113,
+    "depth_out": 73,
+    "time_ms": 746.85
+   },
+   "qiskit": {
+    "two_qubit_out": 71,
+    "two_qubit_mean": 71,
+    "depth_out": 46,
+    "time_ms": 15.56
+   }
+  },
+  {
+   "id": "random-8-line-s13",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 13,
+   "two_qubit_in": 25,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 92,
+    "depth_out": 53,
+    "time_ms": 6.23
+   },
+   "tket": {
+    "two_qubit_out": 93,
+    "depth_out": 46,
+    "time_ms": 517.62
+   },
+   "qiskit": {
+    "two_qubit_out": 78,
+    "two_qubit_mean": 78.4,
+    "depth_out": 42,
+    "time_ms": 23.24
+   }
+  },
+  {
+   "id": "random-8-line-s14",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 14,
+   "two_qubit_in": 22,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 89,
+    "depth_out": 49,
+    "time_ms": 7.61
+   },
+   "tket": {
+    "two_qubit_out": 55,
+    "depth_out": 29,
+    "time_ms": 539.37
+   },
+   "qiskit": {
+    "two_qubit_out": 60,
+    "two_qubit_mean": 65.2,
+    "depth_out": 33,
+    "time_ms": 29.9
+   }
+  },
+  {
+   "id": "random-8-line-s15",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 15,
+   "two_qubit_in": 21,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 78,
+    "depth_out": 50,
+    "time_ms": 5.23
+   },
+   "tket": {
+    "two_qubit_out": 55,
+    "depth_out": 39,
+    "time_ms": 493.69
+   },
+   "qiskit": {
+    "two_qubit_out": 48,
+    "two_qubit_mean": 48.8,
+    "depth_out": 33,
+    "time_ms": 24.19
+   }
+  },
+  {
+   "id": "random-8-line-s16",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 16,
+   "two_qubit_in": 23,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 95,
+    "depth_out": 60,
+    "time_ms": 7.67
+   },
+   "tket": {
+    "two_qubit_out": 100,
+    "depth_out": 62,
+    "time_ms": 647.96
+   },
+   "qiskit": {
+    "two_qubit_out": 74,
+    "two_qubit_mean": 81.8,
+    "depth_out": 48,
+    "time_ms": 25.89
+   }
+  },
+  {
+   "id": "random-8-line-s17",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 17,
+   "two_qubit_in": 25,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 86,
+    "depth_out": 51,
+    "time_ms": 6.93
+   },
+   "tket": {
+    "two_qubit_out": 61,
+    "depth_out": 43,
+    "time_ms": 595.52
+   },
+   "qiskit": {
+    "two_qubit_out": 75,
+    "two_qubit_mean": 77.4,
+    "depth_out": 45,
+    "time_ms": 24.55
+   }
+  },
+  {
+   "id": "random-8-line-s18",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 18,
+   "two_qubit_in": 20,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 66,
+    "depth_out": 35,
+    "time_ms": 6.15
+   },
+   "tket": {
+    "two_qubit_out": 67,
+    "depth_out": 41,
+    "time_ms": 487.32
+   },
+   "qiskit": {
+    "two_qubit_out": 51,
+    "two_qubit_mean": 51.8,
+    "depth_out": 29,
+    "time_ms": 20.54
+   }
+  },
+  {
+   "id": "random-8-line-s19",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 19,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 110,
+    "depth_out": 58,
+    "time_ms": 6.66
+   },
+   "tket": {
+    "two_qubit_out": 54,
+    "depth_out": 31,
+    "time_ms": 596.97
+   },
+   "qiskit": {
+    "two_qubit_out": 61,
+    "two_qubit_mean": 67.8,
+    "depth_out": 37,
+    "time_ms": 18.56
+   }
+  },
+  {
+   "id": "random-8-line-s20",
+   "qubits": 8,
+   "chip": "line",
+   "seed": 20,
+   "two_qubit_in": 26,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 116,
+    "depth_out": 79,
+    "time_ms": 9.91
+   },
+   "tket": {
+    "two_qubit_out": 110,
+    "depth_out": 62,
+    "time_ms": 623.64
+   },
+   "qiskit": {
+    "two_qubit_out": 85,
+    "two_qubit_mean": 85.8,
+    "depth_out": 49,
+    "time_ms": 22.18
+   }
+  },
+  {
+   "id": "random-16-grid-s1",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 1,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 183,
+    "depth_out": 72,
+    "time_ms": 95.45
+   },
+   "tket": {
+    "two_qubit_out": 147,
+    "depth_out": 63,
+    "time_ms": 4176.38
+   },
+   "qiskit": {
+    "two_qubit_out": 117,
+    "two_qubit_mean": 128.6,
+    "depth_out": 48,
+    "time_ms": 66.75
+   }
+  },
+  {
+   "id": "random-16-grid-s2",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 2,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 128,
+    "depth_out": 72,
+    "time_ms": 41.56
+   },
+   "tket": {
+    "two_qubit_out": 108,
+    "depth_out": 59,
+    "time_ms": 4301.89
+   },
+   "qiskit": {
+    "two_qubit_out": 98,
+    "two_qubit_mean": 100,
+    "depth_out": 42,
+    "time_ms": 82.41
+   }
+  },
+  {
+   "id": "random-16-grid-s3",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 3,
+   "two_qubit_in": 54,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 201,
+    "depth_out": 107,
+    "time_ms": 118.1
+   },
+   "tket": {
+    "two_qubit_out": 157,
+    "depth_out": 70,
+    "time_ms": 6852.13
+   },
+   "qiskit": {
+    "two_qubit_out": 134,
+    "two_qubit_mean": 144.6,
+    "depth_out": 55,
+    "time_ms": 40.46
+   }
+  },
+  {
+   "id": "random-16-grid-s4",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 4,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 159,
+    "depth_out": 61,
+    "time_ms": 38.98
+   },
+   "tket": {
+    "two_qubit_out": 140,
+    "depth_out": 66,
+    "time_ms": 5350.95
+   },
+   "qiskit": {
+    "two_qubit_out": 112,
+    "two_qubit_mean": 113.8,
+    "depth_out": 40,
+    "time_ms": 78.07
+   }
+  },
+  {
+   "id": "random-16-grid-s5",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 5,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 161,
+    "depth_out": 81,
+    "time_ms": 39.74
+   },
+   "tket": {
+    "two_qubit_out": 164,
+    "depth_out": 105,
+    "time_ms": 4781.24
+   },
+   "qiskit": {
+    "two_qubit_out": 118,
+    "two_qubit_mean": 123.4,
+    "depth_out": 52,
+    "time_ms": 27.3
+   }
+  },
+  {
+   "id": "random-16-grid-s6",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 6,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 149,
+    "depth_out": 63,
+    "time_ms": 33.49
+   },
+   "tket": {
+    "two_qubit_out": 147,
+    "depth_out": 66,
+    "time_ms": 4870.02
+   },
+   "qiskit": {
+    "two_qubit_out": 122,
+    "two_qubit_mean": 125.8,
+    "depth_out": 64,
+    "time_ms": 52.94
+   }
+  },
+  {
+   "id": "random-16-grid-s7",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 7,
+   "two_qubit_in": 58,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 205,
+    "depth_out": 98,
+    "time_ms": 61.67
+   },
+   "tket": {
+    "two_qubit_out": 205,
+    "depth_out": 89,
+    "time_ms": 4332.11
+   },
+   "qiskit": {
+    "two_qubit_out": 154,
+    "two_qubit_mean": 159.2,
+    "depth_out": 80,
+    "time_ms": 45.29
+   }
+  },
+  {
+   "id": "random-16-grid-s8",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 8,
+   "two_qubit_in": 45,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 139,
+    "depth_out": 62,
+    "time_ms": 26.95
+   },
+   "tket": {
+    "two_qubit_out": 138,
+    "depth_out": 64,
+    "time_ms": 4910.44
+   },
+   "qiskit": {
+    "two_qubit_out": 93,
+    "two_qubit_mean": 101.2,
+    "depth_out": 38,
+    "time_ms": 127.89
+   }
+  },
+  {
+   "id": "random-16-grid-s9",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 9,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 157,
+    "depth_out": 77,
+    "time_ms": 56.67
+   },
+   "tket": {
+    "two_qubit_out": 175,
+    "depth_out": 91,
+    "time_ms": 6226.13
+   },
+   "qiskit": {
+    "two_qubit_out": 129,
+    "two_qubit_mean": 137,
+    "depth_out": 69,
+    "time_ms": 61.59
+   }
+  },
+  {
+   "id": "random-16-grid-s10",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 10,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 178,
+    "depth_out": 84,
+    "time_ms": 26.45
+   },
+   "tket": {
+    "two_qubit_out": 175,
+    "depth_out": 71,
+    "time_ms": 4646.48
+   },
+   "qiskit": {
+    "two_qubit_out": 118,
+    "two_qubit_mean": 125.6,
+    "depth_out": 61,
+    "time_ms": 37.85
+   }
+  },
+  {
+   "id": "random-16-grid-s11",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 11,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 142,
+    "depth_out": 72,
+    "time_ms": 35.25
+   },
+   "tket": {
+    "two_qubit_out": 145,
+    "depth_out": 75,
+    "time_ms": 4302.88
+   },
+   "qiskit": {
+    "two_qubit_out": 108,
+    "two_qubit_mean": 114.8,
+    "depth_out": 50,
+    "time_ms": 19.11
+   }
+  },
+  {
+   "id": "random-16-grid-s12",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 12,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 194,
+    "depth_out": 69,
+    "time_ms": 55.35
+   },
+   "tket": {
+    "two_qubit_out": 153,
+    "depth_out": 68,
+    "time_ms": 5431.82
+   },
+   "qiskit": {
+    "two_qubit_out": 123,
+    "two_qubit_mean": 130.8,
+    "depth_out": 58,
+    "time_ms": 107.02
+   }
+  },
+  {
+   "id": "random-16-grid-s13",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 13,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 140,
+    "depth_out": 63,
+    "time_ms": 82.49
+   },
+   "tket": {
+    "two_qubit_out": 124,
+    "depth_out": 70,
+    "time_ms": 5249.69
+   },
+   "qiskit": {
+    "two_qubit_out": 96,
+    "two_qubit_mean": 98.6,
+    "depth_out": 43,
+    "time_ms": 147.01
+   }
+  },
+  {
+   "id": "random-16-grid-s14",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 14,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 109,
+    "depth_out": 54,
+    "time_ms": 37.02
+   },
+   "tket": {
+    "two_qubit_out": 78,
+    "depth_out": 31,
+    "time_ms": 1058.54
+   },
+   "qiskit": {
+    "two_qubit_out": 82,
+    "two_qubit_mean": 87.2,
+    "depth_out": 35,
+    "time_ms": 87.81
+   }
+  },
+  {
+   "id": "random-16-grid-s15",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 15,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 186,
+    "depth_out": 84,
+    "time_ms": 22.19
+   },
+   "tket": {
+    "two_qubit_out": 142,
+    "depth_out": 73,
+    "time_ms": 4647.12
+   },
+   "qiskit": {
+    "two_qubit_out": 106,
+    "two_qubit_mean": 116.2,
+    "depth_out": 54,
+    "time_ms": 39.94
+   }
+  },
+  {
+   "id": "random-16-grid-s16",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 16,
+   "two_qubit_in": 39,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 114,
+    "depth_out": 57,
+    "time_ms": 33.53
+   },
+   "tket": {
+    "two_qubit_out": 108,
+    "depth_out": 50,
+    "time_ms": 3005.84
+   },
+   "qiskit": {
+    "two_qubit_out": 79,
+    "two_qubit_mean": 83,
+    "depth_out": 40,
+    "time_ms": 68.83
+   }
+  },
+  {
+   "id": "random-16-grid-s17",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 17,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 165,
+    "depth_out": 72,
+    "time_ms": 32.92
+   },
+   "tket": {
+    "two_qubit_out": 135,
+    "depth_out": 55,
+    "time_ms": 4413.38
+   },
+   "qiskit": {
+    "two_qubit_out": 116,
+    "two_qubit_mean": 120.8,
+    "depth_out": 55,
+    "time_ms": 63.8
+   }
+  },
+  {
+   "id": "random-16-grid-s18",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 18,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 128,
+    "depth_out": 43,
+    "time_ms": 62.42
+   },
+   "tket": {
+    "two_qubit_out": 118,
+    "depth_out": 56,
+    "time_ms": 4173.08
+   },
+   "qiskit": {
+    "two_qubit_out": 95,
+    "two_qubit_mean": 102.2,
+    "depth_out": 39,
+    "time_ms": 99.97
+   }
+  },
+  {
+   "id": "random-16-grid-s19",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 19,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 193,
+    "depth_out": 94,
+    "time_ms": 55.89
+   },
+   "tket": {
+    "two_qubit_out": 137,
+    "depth_out": 69,
+    "time_ms": 4991.9
+   },
+   "qiskit": {
+    "two_qubit_out": 118,
+    "two_qubit_mean": 127,
+    "depth_out": 54,
+    "time_ms": 89.78
+   }
+  },
+  {
+   "id": "random-16-grid-s20",
+   "qubits": 16,
+   "chip": "grid",
+   "seed": 20,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 142,
+    "depth_out": 68,
+    "time_ms": 23.11
+   },
+   "tket": {
+    "two_qubit_out": 109,
+    "depth_out": 49,
+    "time_ms": 4489.65
+   },
+   "qiskit": {
+    "two_qubit_out": 109,
+    "two_qubit_mean": 114.4,
+    "depth_out": 46,
+    "time_ms": 136.35
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s1",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 1,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 281,
+    "depth_out": 124,
+    "time_ms": 29.32
+   },
+   "tket": {
+    "two_qubit_out": 308,
+    "depth_out": 145,
+    "time_ms": 5483.76
+   },
+   "qiskit": {
+    "two_qubit_out": 199,
+    "two_qubit_mean": 210.4,
+    "depth_out": 69,
+    "time_ms": 162.97
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s2",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 2,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 257,
+    "depth_out": 108,
+    "time_ms": 61.65
+   },
+   "tket": {
+    "two_qubit_out": 190,
+    "depth_out": 95,
+    "time_ms": 6183.71
+   },
+   "qiskit": {
+    "two_qubit_out": 151,
+    "two_qubit_mean": 156.8,
+    "depth_out": 63,
+    "time_ms": 72.15
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s3",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 3,
+   "two_qubit_in": 54,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 321,
+    "depth_out": 127,
+    "time_ms": 135.04
+   },
+   "tket": {
+    "two_qubit_out": 334,
+    "depth_out": 154,
+    "time_ms": 3763.99
+   },
+   "qiskit": {
+    "two_qubit_out": 236,
+    "two_qubit_mean": 244.2,
+    "depth_out": 111,
+    "time_ms": 113.59
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s4",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 4,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 200,
+    "depth_out": 68,
+    "time_ms": 62.94
+   },
+   "tket": {
+    "two_qubit_out": 213,
+    "depth_out": 105,
+    "time_ms": 4405.88
+   },
+   "qiskit": {
+    "two_qubit_out": 165,
+    "two_qubit_mean": 169.6,
+    "depth_out": 57,
+    "time_ms": 75.71
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s5",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 5,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 275,
+    "depth_out": 105,
+    "time_ms": 123.99
+   },
+   "tket": {
+    "two_qubit_out": 327,
+    "depth_out": 150,
+    "time_ms": 3355.03
+   },
+   "qiskit": {
+    "two_qubit_out": 204,
+    "two_qubit_mean": 211,
+    "depth_out": 76,
+    "time_ms": 106.76
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s6",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 6,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 273,
+    "depth_out": 130,
+    "time_ms": 114.22
+   },
+   "tket": {
+    "two_qubit_out": 352,
+    "depth_out": 155,
+    "time_ms": 7746.83
+   },
+   "qiskit": {
+    "two_qubit_out": 198,
+    "two_qubit_mean": 212,
+    "depth_out": 80,
+    "time_ms": 104.33
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s7",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 7,
+   "two_qubit_in": 58,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 306,
+    "depth_out": 140,
+    "time_ms": 78.52
+   },
+   "tket": {
+    "two_qubit_out": 316,
+    "depth_out": 144,
+    "time_ms": 6298.22
+   },
+   "qiskit": {
+    "two_qubit_out": 239,
+    "two_qubit_mean": 252.8,
+    "depth_out": 97,
+    "time_ms": 117.25
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s8",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 8,
+   "two_qubit_in": 45,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 238,
+    "depth_out": 92,
+    "time_ms": 71.71
+   },
+   "tket": {
+    "two_qubit_out": 224,
+    "depth_out": 99,
+    "time_ms": 4865.68
+   },
+   "qiskit": {
+    "two_qubit_out": 145,
+    "two_qubit_mean": 156.4,
+    "depth_out": 61,
+    "time_ms": 83.67
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s9",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 9,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 320,
+    "depth_out": 121,
+    "time_ms": 55.43
+   },
+   "tket": {
+    "two_qubit_out": 295,
+    "depth_out": 156,
+    "time_ms": 2204.46
+   },
+   "qiskit": {
+    "two_qubit_out": 214,
+    "two_qubit_mean": 221,
+    "depth_out": 107,
+    "time_ms": 35.06
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s10",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 10,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 280,
+    "depth_out": 117,
+    "time_ms": 107.78
+   },
+   "tket": {
+    "two_qubit_out": 242,
+    "depth_out": 94,
+    "time_ms": 3396.07
+   },
+   "qiskit": {
+    "two_qubit_out": 198,
+    "two_qubit_mean": 208,
+    "depth_out": 77,
+    "time_ms": 137.97
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s11",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 11,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 245,
+    "depth_out": 115,
+    "time_ms": 56.9
+   },
+   "tket": {
+    "two_qubit_out": 275,
+    "depth_out": 112,
+    "time_ms": 5236.96
+   },
+   "qiskit": {
+    "two_qubit_out": 186,
+    "two_qubit_mean": 189.2,
+    "depth_out": 77,
+    "time_ms": 149.38
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s12",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 12,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 231,
+    "depth_out": 106,
+    "time_ms": 36.63
+   },
+   "tket": {
+    "two_qubit_out": 265,
+    "depth_out": 109,
+    "time_ms": 4080.37
+   },
+   "qiskit": {
+    "two_qubit_out": 181,
+    "two_qubit_mean": 192.8,
+    "depth_out": 73,
+    "time_ms": 63.52
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s13",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 13,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 242,
+    "depth_out": 112,
+    "time_ms": 26.07
+   },
+   "tket": {
+    "two_qubit_out": 221,
+    "depth_out": 108,
+    "time_ms": 6049.81
+   },
+   "qiskit": {
+    "two_qubit_out": 146,
+    "two_qubit_mean": 151.2,
+    "depth_out": 56,
+    "time_ms": 51.45
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s14",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 14,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 175,
+    "depth_out": 69,
+    "time_ms": 52.45
+   },
+   "tket": {
+    "two_qubit_out": 138,
+    "depth_out": 57,
+    "time_ms": 5040.79
+   },
+   "qiskit": {
+    "two_qubit_out": 132,
+    "two_qubit_mean": 136.6,
+    "depth_out": 49,
+    "time_ms": 88.63
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s15",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 15,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 306,
+    "depth_out": 113,
+    "time_ms": 103.98
+   },
+   "tket": {
+    "two_qubit_out": 203,
+    "depth_out": 96,
+    "time_ms": 4547.8
+   },
+   "qiskit": {
+    "two_qubit_out": 190,
+    "two_qubit_mean": 194,
+    "depth_out": 63,
+    "time_ms": 90.73
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s16",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 16,
+   "two_qubit_in": 39,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 177,
+    "depth_out": 88,
+    "time_ms": 96.47
+   },
+   "tket": {
+    "two_qubit_out": 199,
+    "depth_out": 93,
+    "time_ms": 4443.67
+   },
+   "qiskit": {
+    "two_qubit_out": 129,
+    "two_qubit_mean": 139.8,
+    "depth_out": 58,
+    "time_ms": 107.75
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s17",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 17,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 214,
+    "depth_out": 93,
+    "time_ms": 50.31
+   },
+   "tket": {
+    "two_qubit_out": 212,
+    "depth_out": 99,
+    "time_ms": 4618.82
+   },
+   "qiskit": {
+    "two_qubit_out": 183,
+    "two_qubit_mean": 192.2,
+    "depth_out": 88,
+    "time_ms": 140.15
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s18",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 18,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 270,
+    "depth_out": 96,
+    "time_ms": 33.15
+   },
+   "tket": {
+    "two_qubit_out": 183,
+    "depth_out": 89,
+    "time_ms": 3656.26
+   },
+   "qiskit": {
+    "two_qubit_out": 148,
+    "two_qubit_mean": 158.2,
+    "depth_out": 66,
+    "time_ms": 26.64
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s19",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 19,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 274,
+    "depth_out": 114,
+    "time_ms": 66.45
+   },
+   "tket": {
+    "two_qubit_out": 263,
+    "depth_out": 111,
+    "time_ms": 2375.69
+   },
+   "qiskit": {
+    "two_qubit_out": 199,
+    "two_qubit_mean": 208.8,
+    "depth_out": 87,
+    "time_ms": 39.62
+   }
+  },
+  {
+   "id": "random-16-heavyhex-s20",
+   "qubits": 16,
+   "chip": "heavyhex",
+   "seed": 20,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 264,
+    "depth_out": 105,
+    "time_ms": 68.66
+   },
+   "tket": {
+    "two_qubit_out": 226,
+    "depth_out": 79,
+    "time_ms": 2239.32
+   },
+   "qiskit": {
+    "two_qubit_out": 163,
+    "two_qubit_mean": 174.6,
+    "depth_out": 75,
+    "time_ms": 34.46
+   }
+  },
+  {
+   "id": "random-16-line-s1",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 1,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 378,
+    "depth_out": 129,
+    "time_ms": 45.16
+   },
+   "tket": {
+    "two_qubit_out": 430,
+    "depth_out": 181,
+    "time_ms": 3235.69
+   },
+   "qiskit": {
+    "two_qubit_out": 267,
+    "two_qubit_mean": 276.8,
+    "depth_out": 109,
+    "time_ms": 41.97
+   }
+  },
+  {
+   "id": "random-16-line-s2",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 2,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 250,
+    "depth_out": 89,
+    "time_ms": 72.96
+   },
+   "tket": {
+    "two_qubit_out": 256,
+    "depth_out": 108,
+    "time_ms": 2827.69
+   },
+   "qiskit": {
+    "two_qubit_out": 192,
+    "two_qubit_mean": 197.8,
+    "depth_out": 70,
+    "time_ms": 78.22
+   }
+  },
+  {
+   "id": "random-16-line-s3",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 3,
+   "two_qubit_in": 54,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 377,
+    "depth_out": 165,
+    "time_ms": 51.39
+   },
+   "tket": {
+    "two_qubit_out": 443,
+    "depth_out": 197,
+    "time_ms": 3636.66
+   },
+   "qiskit": {
+    "two_qubit_out": 338,
+    "two_qubit_mean": 352.8,
+    "depth_out": 104,
+    "time_ms": 140.78
+   }
+  },
+  {
+   "id": "random-16-line-s4",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 4,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 366,
+    "depth_out": 130,
+    "time_ms": 186.13
+   },
+   "tket": {
+    "two_qubit_out": 342,
+    "depth_out": 134,
+    "time_ms": 1874.38
+   },
+   "qiskit": {
+    "two_qubit_out": 237,
+    "two_qubit_mean": 237.8,
+    "depth_out": 80,
+    "time_ms": 52.48
+   }
+  },
+  {
+   "id": "random-16-line-s5",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 5,
+   "two_qubit_in": 50,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 416,
+    "depth_out": 187,
+    "time_ms": 47.51
+   },
+   "tket": {
+    "two_qubit_out": 432,
+    "depth_out": 202,
+    "time_ms": 3759.52
+   },
+   "qiskit": {
+    "two_qubit_out": 316,
+    "two_qubit_mean": 321,
+    "depth_out": 162,
+    "time_ms": 76.84
+   }
+  },
+  {
+   "id": "random-16-line-s6",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 6,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 381,
+    "depth_out": 140,
+    "time_ms": 43.29
+   },
+   "tket": {
+    "two_qubit_out": 448,
+    "depth_out": 205,
+    "time_ms": 2995.19
+   },
+   "qiskit": {
+    "two_qubit_out": 290,
+    "two_qubit_mean": 301.2,
+    "depth_out": 93,
+    "time_ms": 83.3
+   }
+  },
+  {
+   "id": "random-16-line-s7",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 7,
+   "two_qubit_in": 58,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 438,
+    "depth_out": 169,
+    "time_ms": 98.8
+   },
+   "tket": {
+    "two_qubit_out": 497,
+    "depth_out": 233,
+    "time_ms": 3355.68
+   },
+   "qiskit": {
+    "two_qubit_out": 366,
+    "two_qubit_mean": 376.4,
+    "depth_out": 134,
+    "time_ms": 115.41
+   }
+  },
+  {
+   "id": "random-16-line-s8",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 8,
+   "two_qubit_in": 45,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 262,
+    "depth_out": 140,
+    "time_ms": 43.73
+   },
+   "tket": {
+    "two_qubit_out": 414,
+    "depth_out": 208,
+    "time_ms": 3928.32
+   },
+   "qiskit": {
+    "two_qubit_out": 231,
+    "two_qubit_mean": 239.4,
+    "depth_out": 98,
+    "time_ms": 101.17
+   }
+  },
+  {
+   "id": "random-16-line-s9",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 9,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 400,
+    "depth_out": 144,
+    "time_ms": 96.36
+   },
+   "tket": {
+    "two_qubit_out": 420,
+    "depth_out": 163,
+    "time_ms": 5380.26
+   },
+   "qiskit": {
+    "two_qubit_out": 338,
+    "two_qubit_mean": 342.8,
+    "depth_out": 127,
+    "time_ms": 77.36
+   }
+  },
+  {
+   "id": "random-16-line-s10",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 10,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 391,
+    "depth_out": 194,
+    "time_ms": 93.33
+   },
+   "tket": {
+    "two_qubit_out": 425,
+    "depth_out": 167,
+    "time_ms": 3904.29
+   },
+   "qiskit": {
+    "two_qubit_out": 273,
+    "two_qubit_mean": 276.2,
+    "depth_out": 96,
+    "time_ms": 72.76
+   }
+  },
+  {
+   "id": "random-16-line-s11",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 11,
+   "two_qubit_in": 49,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 317,
+    "depth_out": 131,
+    "time_ms": 88.67
+   },
+   "tket": {
+    "two_qubit_out": 414,
+    "depth_out": 186,
+    "time_ms": 2719.25
+   },
+   "qiskit": {
+    "two_qubit_out": 255,
+    "two_qubit_mean": 262,
+    "depth_out": 99,
+    "time_ms": 47.73
+   }
+  },
+  {
+   "id": "random-16-line-s12",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 12,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 402,
+    "depth_out": 155,
+    "time_ms": 159.05
+   },
+   "tket": {
+    "two_qubit_out": 466,
+    "depth_out": 181,
+    "time_ms": 4149.25
+   },
+   "qiskit": {
+    "two_qubit_out": 283,
+    "two_qubit_mean": 287.4,
+    "depth_out": 119,
+    "time_ms": 99.8
+   }
+  },
+  {
+   "id": "random-16-line-s13",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 13,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 305,
+    "depth_out": 132,
+    "time_ms": 34.42
+   },
+   "tket": {
+    "two_qubit_out": 293,
+    "depth_out": 118,
+    "time_ms": 5059.3
+   },
+   "qiskit": {
+    "two_qubit_out": 210,
+    "two_qubit_mean": 218.6,
+    "depth_out": 71,
+    "time_ms": 108.17
+   }
+  },
+  {
+   "id": "random-16-line-s14",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 14,
+   "two_qubit_in": 43,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 289,
+    "depth_out": 135,
+    "time_ms": 82.42
+   },
+   "tket": {
+    "two_qubit_out": 272,
+    "depth_out": 100,
+    "time_ms": 4416.03
+   },
+   "qiskit": {
+    "two_qubit_out": 175,
+    "two_qubit_mean": 180.6,
+    "depth_out": 54,
+    "time_ms": 73.79
+   }
+  },
+  {
+   "id": "random-16-line-s15",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 15,
+   "two_qubit_in": 53,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 324,
+    "depth_out": 137,
+    "time_ms": 69.05
+   },
+   "tket": {
+    "two_qubit_out": 303,
+    "depth_out": 118,
+    "time_ms": 3583.0
+   },
+   "qiskit": {
+    "two_qubit_out": 260,
+    "two_qubit_mean": 267,
+    "depth_out": 83,
+    "time_ms": 76.52
+   }
+  },
+  {
+   "id": "random-16-line-s16",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 16,
+   "two_qubit_in": 39,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 289,
+    "depth_out": 103,
+    "time_ms": 108.23
+   },
+   "tket": {
+    "two_qubit_out": 248,
+    "depth_out": 124,
+    "time_ms": 3540.69
+   },
+   "qiskit": {
+    "two_qubit_out": 199,
+    "two_qubit_mean": 204.2,
+    "depth_out": 79,
+    "time_ms": 99.72
+   }
+  },
+  {
+   "id": "random-16-line-s17",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 17,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 325,
+    "depth_out": 140,
+    "time_ms": 142.66
+   },
+   "tket": {
+    "two_qubit_out": 362,
+    "depth_out": 171,
+    "time_ms": 5291.61
+   },
+   "qiskit": {
+    "two_qubit_out": 253,
+    "two_qubit_mean": 256.2,
+    "depth_out": 97,
+    "time_ms": 111.47
+   }
+  },
+  {
+   "id": "random-16-line-s18",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 18,
+   "two_qubit_in": 47,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 321,
+    "depth_out": 110,
+    "time_ms": 93.49
+   },
+   "tket": {
+    "two_qubit_out": 344,
+    "depth_out": 151,
+    "time_ms": 6471.93
+   },
+   "qiskit": {
+    "two_qubit_out": 224,
+    "two_qubit_mean": 232.4,
+    "depth_out": 77,
+    "time_ms": 109.83
+   }
+  },
+  {
+   "id": "random-16-line-s19",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 19,
+   "two_qubit_in": 52,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 487,
+    "depth_out": 172,
+    "time_ms": 120.3
+   },
+   "tket": {
+    "two_qubit_out": 498,
+    "depth_out": 191,
+    "time_ms": 5273.14
+   },
+   "qiskit": {
+    "two_qubit_out": 311,
+    "two_qubit_mean": 325.8,
+    "depth_out": 107,
+    "time_ms": 105.53
+   }
+  },
+  {
+   "id": "random-16-line-s20",
+   "qubits": 16,
+   "chip": "line",
+   "seed": 20,
+   "two_qubit_in": 48,
+   "correct": true,
+   "quebit": {
+    "two_qubit_out": 327,
+    "depth_out": 162,
+    "time_ms": 107.79
+   },
+   "tket": {
+    "two_qubit_out": 459,
+    "depth_out": 201,
+    "time_ms": 4084.62
+   },
+   "qiskit": {
+    "two_qubit_out": 244,
+    "two_qubit_mean": 248.8,
+    "depth_out": 96,
+    "time_ms": 93.39
+   }
+  },
+  {
+   "id": "random-32-grid-s1",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 1,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 500,
+    "depth_out": 162,
+    "time_ms": 150.63
+   },
+   "tket": {
+    "two_qubit_out": 533,
+    "depth_out": 183,
+    "time_ms": 3741.26
+   },
+   "qiskit": {
+    "two_qubit_out": 379,
+    "two_qubit_mean": 389.8,
+    "depth_out": 78,
+    "time_ms": 78.37
+   }
+  },
+  {
+   "id": "random-32-grid-s2",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 2,
+   "two_qubit_in": 94,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 490,
+    "depth_out": 147,
+    "time_ms": 166.61
+   },
+   "tket": {
+    "two_qubit_out": 564,
+    "depth_out": 162,
+    "time_ms": 3892.02
+   },
+   "qiskit": {
+    "two_qubit_out": 365,
+    "two_qubit_mean": 384.6,
+    "depth_out": 112,
+    "time_ms": 77.42
+   }
+  },
+  {
+   "id": "random-32-grid-s3",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 3,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 551,
+    "depth_out": 200,
+    "time_ms": 188.46
+   },
+   "tket": {
+    "two_qubit_out": 573,
+    "depth_out": 166,
+    "time_ms": 3991.52
+   },
+   "qiskit": {
+    "two_qubit_out": 408,
+    "two_qubit_mean": 420.6,
+    "depth_out": 120,
+    "time_ms": 84.06
+   }
+  },
+  {
+   "id": "random-32-grid-s4",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 4,
+   "two_qubit_in": 102,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 504,
+    "depth_out": 164,
+    "time_ms": 148.94
+   },
+   "tket": {
+    "two_qubit_out": 625,
+    "depth_out": 230,
+    "time_ms": 21994.85
+   },
+   "qiskit": {
+    "two_qubit_out": 429,
+    "two_qubit_mean": 443.2,
+    "depth_out": 165,
+    "time_ms": 81.76
+   }
+  },
+  {
+   "id": "random-32-grid-s5",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 5,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 472,
+    "depth_out": 137,
+    "time_ms": 171.94
+   },
+   "tket": {
+    "two_qubit_out": 490,
+    "depth_out": 178,
+    "time_ms": 3637.51
+   },
+   "qiskit": {
+    "two_qubit_out": 375,
+    "two_qubit_mean": 383,
+    "depth_out": 118,
+    "time_ms": 76.0
+   }
+  },
+  {
+   "id": "random-32-grid-s6",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 6,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 500,
+    "depth_out": 172,
+    "time_ms": 170.37
+   },
+   "tket": {
+    "two_qubit_out": 578,
+    "depth_out": 213,
+    "time_ms": 3921.22
+   },
+   "qiskit": {
+    "two_qubit_out": 396,
+    "two_qubit_mean": 416.4,
+    "depth_out": 126,
+    "time_ms": 93.82
+   }
+  },
+  {
+   "id": "random-32-grid-s7",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 7,
+   "two_qubit_in": 87,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 428,
+    "depth_out": 134,
+    "time_ms": 138.27
+   },
+   "tket": {
+    "two_qubit_out": 506,
+    "depth_out": 165,
+    "time_ms": 3482.73
+   },
+   "qiskit": {
+    "two_qubit_out": 316,
+    "two_qubit_mean": 324.2,
+    "depth_out": 116,
+    "time_ms": 50.43
+   }
+  },
+  {
+   "id": "random-32-grid-s8",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 8,
+   "two_qubit_in": 104,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 498,
+    "depth_out": 168,
+    "time_ms": 184.56
+   },
+   "tket": {
+    "two_qubit_out": 555,
+    "depth_out": 155,
+    "time_ms": 3832.97
+   },
+   "qiskit": {
+    "two_qubit_out": 415,
+    "two_qubit_mean": 427.4,
+    "depth_out": 141,
+    "time_ms": 89.7
+   }
+  },
+  {
+   "id": "random-32-grid-s9",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 9,
+   "two_qubit_in": 89,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 455,
+    "depth_out": 166,
+    "time_ms": 120.51
+   },
+   "tket": {
+    "two_qubit_out": 404,
+    "depth_out": 146,
+    "time_ms": 3616.66
+   },
+   "qiskit": {
+    "two_qubit_out": 346,
+    "two_qubit_mean": 355.2,
+    "depth_out": 99,
+    "time_ms": 83.95
+   }
+  },
+  {
+   "id": "random-32-grid-s10",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 10,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 550,
+    "depth_out": 178,
+    "time_ms": 141.4
+   },
+   "tket": {
+    "two_qubit_out": 535,
+    "depth_out": 160,
+    "time_ms": 4339.25
+   },
+   "qiskit": {
+    "two_qubit_out": 402,
+    "two_qubit_mean": 412.2,
+    "depth_out": 130,
+    "time_ms": 78.22
+   }
+  },
+  {
+   "id": "random-32-grid-s11",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 11,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 491,
+    "depth_out": 138,
+    "time_ms": 141.5
+   },
+   "tket": {
+    "two_qubit_out": 476,
+    "depth_out": 189,
+    "time_ms": 3909.44
+   },
+   "qiskit": {
+    "two_qubit_out": 389,
+    "two_qubit_mean": 394.4,
+    "depth_out": 116,
+    "time_ms": 78.58
+   }
+  },
+  {
+   "id": "random-32-grid-s12",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 12,
+   "two_qubit_in": 112,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 616,
+    "depth_out": 204,
+    "time_ms": 308.0
+   },
+   "tket": {
+    "two_qubit_out": 752,
+    "depth_out": 250,
+    "time_ms": 4224.79
+   },
+   "qiskit": {
+    "two_qubit_out": 518,
+    "two_qubit_mean": 530.2,
+    "depth_out": 133,
+    "time_ms": 96.3
+   }
+  },
+  {
+   "id": "random-32-grid-s13",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 13,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 479,
+    "depth_out": 185,
+    "time_ms": 133.05
+   },
+   "tket": {
+    "two_qubit_out": 558,
+    "depth_out": 178,
+    "time_ms": 4000.47
+   },
+   "qiskit": {
+    "two_qubit_out": 370,
+    "two_qubit_mean": 392,
+    "depth_out": 132,
+    "time_ms": 65.22
+   }
+  },
+  {
+   "id": "random-32-grid-s14",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 14,
+   "two_qubit_in": 84,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 442,
+    "depth_out": 129,
+    "time_ms": 163.24
+   },
+   "tket": {
+    "two_qubit_out": 468,
+    "depth_out": 169,
+    "time_ms": 25925.35
+   },
+   "qiskit": {
+    "two_qubit_out": 329,
+    "two_qubit_mean": 336.2,
+    "depth_out": 97,
+    "time_ms": 59.88
+   }
+  },
+  {
+   "id": "random-32-grid-s15",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 15,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 459,
+    "depth_out": 178,
+    "time_ms": 162.07
+   },
+   "tket": {
+    "two_qubit_out": 456,
+    "depth_out": 143,
+    "time_ms": 7317.6
+   },
+   "qiskit": {
+    "two_qubit_out": 357,
+    "two_qubit_mean": 369.8,
+    "depth_out": 134,
+    "time_ms": 92.46
+   }
+  },
+  {
+   "id": "random-32-grid-s16",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 16,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 509,
+    "depth_out": 164,
+    "time_ms": 154.14
+   },
+   "tket": {
+    "two_qubit_out": 496,
+    "depth_out": 164,
+    "time_ms": 3826.42
+   },
+   "qiskit": {
+    "two_qubit_out": 360,
+    "two_qubit_mean": 378.6,
+    "depth_out": 101,
+    "time_ms": 70.71
+   }
+  },
+  {
+   "id": "random-32-grid-s17",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 17,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 495,
+    "depth_out": 142,
+    "time_ms": 190.17
+   },
+   "tket": {
+    "two_qubit_out": 518,
+    "depth_out": 182,
+    "time_ms": 4167.26
+   },
+   "qiskit": {
+    "two_qubit_out": 415,
+    "two_qubit_mean": 423,
+    "depth_out": 127,
+    "time_ms": 81.59
+   }
+  },
+  {
+   "id": "random-32-grid-s18",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 18,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 486,
+    "depth_out": 159,
+    "time_ms": 173.87
+   },
+   "tket": {
+    "two_qubit_out": 469,
+    "depth_out": 150,
+    "time_ms": 8213.36
+   },
+   "qiskit": {
+    "two_qubit_out": 413,
+    "two_qubit_mean": 421.6,
+    "depth_out": 135,
+    "time_ms": 85.96
+   }
+  },
+  {
+   "id": "random-32-grid-s19",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 19,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 508,
+    "depth_out": 193,
+    "time_ms": 211.78
+   },
+   "tket": {
+    "two_qubit_out": 576,
+    "depth_out": 168,
+    "time_ms": 4236.44
+   },
+   "qiskit": {
+    "two_qubit_out": 388,
+    "two_qubit_mean": 405.2,
+    "depth_out": 102,
+    "time_ms": 81.29
+   }
+  },
+  {
+   "id": "random-32-grid-s20",
+   "qubits": 32,
+   "chip": "grid",
+   "seed": 20,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 543,
+    "depth_out": 187,
+    "time_ms": 191.51
+   },
+   "tket": {
+    "two_qubit_out": 531,
+    "depth_out": 174,
+    "time_ms": 3797.69
+   },
+   "qiskit": {
+    "two_qubit_out": 339,
+    "two_qubit_mean": 349.6,
+    "depth_out": 93,
+    "time_ms": 73.76
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s1",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 1,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 761,
+    "depth_out": 193,
+    "time_ms": 222.36
+   },
+   "tket": {
+    "two_qubit_out": 912,
+    "depth_out": 294,
+    "time_ms": 3799.02
+   },
+   "qiskit": {
+    "two_qubit_out": 564,
+    "two_qubit_mean": 589.6,
+    "depth_out": 147,
+    "time_ms": 93.37
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s2",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 2,
+   "two_qubit_in": 94,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 688,
+    "depth_out": 164,
+    "time_ms": 193.28
+   },
+   "tket": {
+    "two_qubit_out": 775,
+    "depth_out": 216,
+    "time_ms": 3756.89
+   },
+   "qiskit": {
+    "two_qubit_out": 568,
+    "two_qubit_mean": 592,
+    "depth_out": 190,
+    "time_ms": 88.48
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s3",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 3,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 759,
+    "depth_out": 201,
+    "time_ms": 219.43
+   },
+   "tket": {
+    "two_qubit_out": 817,
+    "depth_out": 276,
+    "time_ms": 4016.07
+   },
+   "qiskit": {
+    "two_qubit_out": 605,
+    "two_qubit_mean": 625.6,
+    "depth_out": 168,
+    "time_ms": 83.6
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s4",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 4,
+   "two_qubit_in": 102,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 902,
+    "depth_out": 243,
+    "time_ms": 169.77
+   },
+   "tket": {
+    "two_qubit_out": 839,
+    "depth_out": 292,
+    "time_ms": 4306.66
+   },
+   "qiskit": {
+    "two_qubit_out": 644,
+    "two_qubit_mean": 671.4,
+    "depth_out": 182,
+    "time_ms": 100.14
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s5",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 5,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 700,
+    "depth_out": 196,
+    "time_ms": 288.62
+   },
+   "tket": {
+    "two_qubit_out": 820,
+    "depth_out": 201,
+    "time_ms": 31471.32
+   },
+   "qiskit": {
+    "two_qubit_out": 542,
+    "two_qubit_mean": 579.8,
+    "depth_out": 127,
+    "time_ms": 89.06
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s6",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 6,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 903,
+    "depth_out": 274,
+    "time_ms": 192.73
+   },
+   "tket": {
+    "two_qubit_out": 996,
+    "depth_out": 317,
+    "time_ms": 32402.32
+   },
+   "qiskit": {
+    "two_qubit_out": 638,
+    "two_qubit_mean": 654.8,
+    "depth_out": 186,
+    "time_ms": 87.74
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s7",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 7,
+   "two_qubit_in": 87,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 630,
+    "depth_out": 190,
+    "time_ms": 166.68
+   },
+   "tket": {
+    "two_qubit_out": 727,
+    "depth_out": 221,
+    "time_ms": 3489.77
+   },
+   "qiskit": {
+    "two_qubit_out": 427,
+    "two_qubit_mean": 488.6,
+    "depth_out": 95,
+    "time_ms": 75.53
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s8",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 8,
+   "two_qubit_in": 104,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 812,
+    "depth_out": 230,
+    "time_ms": 188.24
+   },
+   "tket": {
+    "two_qubit_out": 984,
+    "depth_out": 295,
+    "time_ms": 32134.02
+   },
+   "qiskit": {
+    "two_qubit_out": 628,
+    "two_qubit_mean": 667.6,
+    "depth_out": 184,
+    "time_ms": 125.97
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s9",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 9,
+   "two_qubit_in": 89,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 591,
+    "depth_out": 147,
+    "time_ms": 155.19
+   },
+   "tket": {
+    "two_qubit_out": 772,
+    "depth_out": 221,
+    "time_ms": 3512.2
+   },
+   "qiskit": {
+    "two_qubit_out": 535,
+    "two_qubit_mean": 558.4,
+    "depth_out": 138,
+    "time_ms": 77.01
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s10",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 10,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 777,
+    "depth_out": 264,
+    "time_ms": 190.53
+   },
+   "tket": {
+    "two_qubit_out": 929,
+    "depth_out": 321,
+    "time_ms": 4015.86
+   },
+   "qiskit": {
+    "two_qubit_out": 605,
+    "two_qubit_mean": 631.8,
+    "depth_out": 176,
+    "time_ms": 80.38
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s11",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 11,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 756,
+    "depth_out": 261,
+    "time_ms": 173.82
+   },
+   "tket": {
+    "two_qubit_out": 865,
+    "depth_out": 293,
+    "time_ms": 3896.29
+   },
+   "qiskit": {
+    "two_qubit_out": 569,
+    "two_qubit_mean": 601,
+    "depth_out": 166,
+    "time_ms": 97.59
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s12",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 12,
+   "two_qubit_in": 112,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 964,
+    "depth_out": 278,
+    "time_ms": 237.7
+   },
+   "tket": {
+    "two_qubit_out": 1019,
+    "depth_out": 304,
+    "time_ms": 4265.1
+   },
+   "qiskit": {
+    "two_qubit_out": 785,
+    "two_qubit_mean": 794,
+    "depth_out": 182,
+    "time_ms": 106.34
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s13",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 13,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 725,
+    "depth_out": 268,
+    "time_ms": 164.58
+   },
+   "tket": {
+    "two_qubit_out": 815,
+    "depth_out": 276,
+    "time_ms": 41648.99
+   },
+   "qiskit": {
+    "two_qubit_out": 602,
+    "two_qubit_mean": 616.4,
+    "depth_out": 177,
+    "time_ms": 79.3
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s14",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 14,
+   "two_qubit_in": 84,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 597,
+    "depth_out": 166,
+    "time_ms": 156.16
+   },
+   "tket": {
+    "two_qubit_out": 705,
+    "depth_out": 176,
+    "time_ms": 3614.74
+   },
+   "qiskit": {
+    "two_qubit_out": 503,
+    "two_qubit_mean": 521.4,
+    "depth_out": 133,
+    "time_ms": 64.25
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s15",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 15,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 715,
+    "depth_out": 251,
+    "time_ms": 191.95
+   },
+   "tket": {
+    "two_qubit_out": 765,
+    "depth_out": 254,
+    "time_ms": 43924.09
+   },
+   "qiskit": {
+    "two_qubit_out": 545,
+    "two_qubit_mean": 573.8,
+    "depth_out": 172,
+    "time_ms": 86.95
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s16",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 16,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 875,
+    "depth_out": 272,
+    "time_ms": 185.2
+   },
+   "tket": {
+    "two_qubit_out": 752,
+    "depth_out": 274,
+    "time_ms": 3851.16
+   },
+   "qiskit": {
+    "two_qubit_out": 566,
+    "two_qubit_mean": 586.4,
+    "depth_out": 175,
+    "time_ms": 64.38
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s17",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 17,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 817,
+    "depth_out": 259,
+    "time_ms": 204.08
+   },
+   "tket": {
+    "two_qubit_out": 870,
+    "depth_out": 251,
+    "time_ms": 4375.79
+   },
+   "qiskit": {
+    "two_qubit_out": 620,
+    "two_qubit_mean": 634,
+    "depth_out": 162,
+    "time_ms": 119.05
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s18",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 18,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 726,
+    "depth_out": 212,
+    "time_ms": 203.51
+   },
+   "tket": {
+    "two_qubit_out": 847,
+    "depth_out": 255,
+    "time_ms": 64480.63
+   },
+   "qiskit": {
+    "two_qubit_out": 634,
+    "two_qubit_mean": 651.2,
+    "depth_out": 190,
+    "time_ms": 194.35
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s19",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 19,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 784,
+    "depth_out": 199,
+    "time_ms": 238.97
+   },
+   "tket": {
+    "two_qubit_out": 792,
+    "depth_out": 213,
+    "time_ms": 4362.25
+   },
+   "qiskit": {
+    "two_qubit_out": 562,
+    "two_qubit_mean": 596.8,
+    "depth_out": 120,
+    "time_ms": 85.79
+   }
+  },
+  {
+   "id": "random-32-heavyhex-s20",
+   "qubits": 32,
+   "chip": "heavyhex",
+   "seed": 20,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 606,
+    "depth_out": 141,
+    "time_ms": 297.65
+   },
+   "tket": {
+    "two_qubit_out": 763,
+    "depth_out": 185,
+    "time_ms": 3960.37
+   },
+   "qiskit": {
+    "two_qubit_out": 521,
+    "two_qubit_mean": 538,
+    "depth_out": 132,
+    "time_ms": 163.83
+   }
+  },
+  {
+   "id": "random-32-line-s1",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 1,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1465,
+    "depth_out": 376,
+    "time_ms": 319.9
+   },
+   "tket": {
+    "two_qubit_out": 2117,
+    "depth_out": 845,
+    "time_ms": 3953.72
+   },
+   "qiskit": {
+    "two_qubit_out": 1125,
+    "two_qubit_mean": 1174,
+    "depth_out": 233,
+    "time_ms": 124.7
+   }
+  },
+  {
+   "id": "random-32-line-s2",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 2,
+   "two_qubit_in": 94,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1258,
+    "depth_out": 356,
+    "time_ms": 347.26
+   },
+   "tket": {
+    "two_qubit_out": 2192,
+    "depth_out": 712,
+    "time_ms": 5134.58
+   },
+   "qiskit": {
+    "two_qubit_out": 1034,
+    "two_qubit_mean": 1082.2,
+    "depth_out": 170,
+    "time_ms": 148.99
+   }
+  },
+  {
+   "id": "random-32-line-s3",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 3,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1425,
+    "depth_out": 333,
+    "time_ms": 488.64
+   },
+   "tket": {
+    "two_qubit_out": 1863,
+    "depth_out": 635,
+    "time_ms": 28242.74
+   },
+   "qiskit": {
+    "two_qubit_out": 1299,
+    "two_qubit_mean": 1320.2,
+    "depth_out": 228,
+    "time_ms": 121.23
+   }
+  },
+  {
+   "id": "random-32-line-s4",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 4,
+   "two_qubit_in": 102,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1870,
+    "depth_out": 511,
+    "time_ms": 386.28
+   },
+   "tket": {
+    "two_qubit_out": 2297,
+    "depth_out": 712,
+    "time_ms": 4593.01
+   },
+   "qiskit": {
+    "two_qubit_out": 1350,
+    "two_qubit_mean": 1368,
+    "depth_out": 342,
+    "time_ms": 137.82
+   }
+  },
+  {
+   "id": "random-32-line-s5",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 5,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1302,
+    "depth_out": 496,
+    "time_ms": 371.34
+   },
+   "tket": {
+    "two_qubit_out": 2009,
+    "depth_out": 636,
+    "time_ms": 4433.04
+   },
+   "qiskit": {
+    "two_qubit_out": 1159,
+    "two_qubit_mean": 1181,
+    "depth_out": 303,
+    "time_ms": 138.1
+   }
+  },
+  {
+   "id": "random-32-line-s6",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 6,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1414,
+    "depth_out": 422,
+    "time_ms": 308.01
+   },
+   "tket": {
+    "two_qubit_out": 2047,
+    "depth_out": 635,
+    "time_ms": 27524.66
+   },
+   "qiskit": {
+    "two_qubit_out": 1259,
+    "two_qubit_mean": 1283.2,
+    "depth_out": 254,
+    "time_ms": 112.67
+   }
+  },
+  {
+   "id": "random-32-line-s7",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 7,
+   "two_qubit_in": 87,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1280,
+    "depth_out": 323,
+    "time_ms": 240.13
+   },
+   "tket": {
+    "two_qubit_out": 1555,
+    "depth_out": 478,
+    "time_ms": 28356.21
+   },
+   "qiskit": {
+    "two_qubit_out": 952,
+    "two_qubit_mean": 969.6,
+    "depth_out": 197,
+    "time_ms": 125.24
+   }
+  },
+  {
+   "id": "random-32-line-s8",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 8,
+   "two_qubit_in": 104,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1627,
+    "depth_out": 472,
+    "time_ms": 340.14
+   },
+   "tket": {
+    "two_qubit_out": 2368,
+    "depth_out": 717,
+    "time_ms": 4463.07
+   },
+   "qiskit": {
+    "two_qubit_out": 1186,
+    "two_qubit_mean": 1243.8,
+    "depth_out": 293,
+    "time_ms": 132.31
+   }
+  },
+  {
+   "id": "random-32-line-s9",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 9,
+   "two_qubit_in": 89,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1449,
+    "depth_out": 379,
+    "time_ms": 319.31
+   },
+   "tket": {
+    "two_qubit_out": 1677,
+    "depth_out": 641,
+    "time_ms": 3689.94
+   },
+   "qiskit": {
+    "two_qubit_out": 1063,
+    "two_qubit_mean": 1079.4,
+    "depth_out": 211,
+    "time_ms": 98.28
+   }
+  },
+  {
+   "id": "random-32-line-s10",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 10,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1607,
+    "depth_out": 426,
+    "time_ms": 307.06
+   },
+   "tket": {
+    "two_qubit_out": 1940,
+    "depth_out": 733,
+    "time_ms": 4461.62
+   },
+   "qiskit": {
+    "two_qubit_out": 1145,
+    "two_qubit_mean": 1211.8,
+    "depth_out": 291,
+    "time_ms": 124.41
+   }
+  },
+  {
+   "id": "random-32-line-s11",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 11,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1350,
+    "depth_out": 320,
+    "time_ms": 362.36
+   },
+   "tket": {
+    "two_qubit_out": 1996,
+    "depth_out": 743,
+    "time_ms": 4215.94
+   },
+   "qiskit": {
+    "two_qubit_out": 1136,
+    "two_qubit_mean": 1189.2,
+    "depth_out": 222,
+    "time_ms": 123.32
+   }
+  },
+  {
+   "id": "random-32-line-s12",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 12,
+   "two_qubit_in": 112,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2081,
+    "depth_out": 472,
+    "time_ms": 562.26
+   },
+   "tket": {
+    "two_qubit_out": 2424,
+    "depth_out": 745,
+    "time_ms": 27704.8
+   },
+   "qiskit": {
+    "two_qubit_out": 1626,
+    "two_qubit_mean": 1660.6,
+    "depth_out": 365,
+    "time_ms": 146.86
+   }
+  },
+  {
+   "id": "random-32-line-s13",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 13,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1737,
+    "depth_out": 424,
+    "time_ms": 366.23
+   },
+   "tket": {
+    "two_qubit_out": 1694,
+    "depth_out": 599,
+    "time_ms": 3940.29
+   },
+   "qiskit": {
+    "two_qubit_out": 1176,
+    "two_qubit_mean": 1212,
+    "depth_out": 326,
+    "time_ms": 127.54
+   }
+  },
+  {
+   "id": "random-32-line-s14",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 14,
+   "two_qubit_in": 84,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1205,
+    "depth_out": 323,
+    "time_ms": 293.27
+   },
+   "tket": {
+    "two_qubit_out": 1626,
+    "depth_out": 574,
+    "time_ms": 3590.11
+   },
+   "qiskit": {
+    "two_qubit_out": 912,
+    "two_qubit_mean": 954.4,
+    "depth_out": 193,
+    "time_ms": 115.56
+   }
+  },
+  {
+   "id": "random-32-line-s15",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 15,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1457,
+    "depth_out": 398,
+    "time_ms": 302.42
+   },
+   "tket": {
+    "two_qubit_out": 1830,
+    "depth_out": 616,
+    "time_ms": 4175.66
+   },
+   "qiskit": {
+    "two_qubit_out": 1015,
+    "two_qubit_mean": 1058.6,
+    "depth_out": 233,
+    "time_ms": 128.07
+   }
+  },
+  {
+   "id": "random-32-line-s16",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 16,
+   "two_qubit_in": 95,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1299,
+    "depth_out": 434,
+    "time_ms": 286.43
+   },
+   "tket": {
+    "two_qubit_out": 1804,
+    "depth_out": 670,
+    "time_ms": 4113.95
+   },
+   "qiskit": {
+    "two_qubit_out": 1145,
+    "two_qubit_mean": 1160.2,
+    "depth_out": 274,
+    "time_ms": 131.02
+   }
+  },
+  {
+   "id": "random-32-line-s17",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 17,
+   "two_qubit_in": 99,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1866,
+    "depth_out": 563,
+    "time_ms": 389.39
+   },
+   "tket": {
+    "two_qubit_out": 2021,
+    "depth_out": 587,
+    "time_ms": 25744.82
+   },
+   "qiskit": {
+    "two_qubit_out": 1214,
+    "two_qubit_mean": 1282.6,
+    "depth_out": 222,
+    "time_ms": 152.22
+   }
+  },
+  {
+   "id": "random-32-line-s18",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 18,
+   "two_qubit_in": 96,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1484,
+    "depth_out": 415,
+    "time_ms": 335.14
+   },
+   "tket": {
+    "two_qubit_out": 1869,
+    "depth_out": 578,
+    "time_ms": 4070.86
+   },
+   "qiskit": {
+    "two_qubit_out": 1271,
+    "two_qubit_mean": 1314,
+    "depth_out": 295,
+    "time_ms": 139.43
+   }
+  },
+  {
+   "id": "random-32-line-s19",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 19,
+   "two_qubit_in": 97,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1303,
+    "depth_out": 355,
+    "time_ms": 345.41
+   },
+   "tket": {
+    "two_qubit_out": 1805,
+    "depth_out": 539,
+    "time_ms": 26749.33
+   },
+   "qiskit": {
+    "two_qubit_out": 1170,
+    "two_qubit_mean": 1199.2,
+    "depth_out": 247,
+    "time_ms": 124.41
+   }
+  },
+  {
+   "id": "random-32-line-s20",
+   "qubits": 32,
+   "chip": "line",
+   "seed": 20,
+   "two_qubit_in": 91,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1317,
+    "depth_out": 358,
+    "time_ms": 447.98
+   },
+   "tket": {
+    "two_qubit_out": 1877,
+    "depth_out": 511,
+    "time_ms": 4055.24
+   },
+   "qiskit": {
+    "two_qubit_out": 981,
+    "two_qubit_mean": 1035.2,
+    "depth_out": 210,
+    "time_ms": 134.24
+   }
+  },
+  {
+   "id": "random-64-grid-s1",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 1,
+   "two_qubit_in": 209,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1453,
+    "depth_out": 326,
+    "time_ms": 1563.32
+   },
+   "tket": {
+    "two_qubit_out": 1737,
+    "depth_out": 432,
+    "time_ms": 10094.88
+   },
+   "qiskit": {
+    "two_qubit_out": 1243,
+    "two_qubit_mean": 1274.8,
+    "depth_out": 235,
+    "time_ms": 205.02
+   }
+  },
+  {
+   "id": "random-64-grid-s2",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 2,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1505,
+    "depth_out": 364,
+    "time_ms": 2371.75
+   },
+   "tket": {
+    "two_qubit_out": 1550,
+    "depth_out": 401,
+    "time_ms": 7556.24
+   },
+   "qiskit": {
+    "two_qubit_out": 1202,
+    "two_qubit_mean": 1241.4,
+    "depth_out": 269,
+    "time_ms": 242.34
+   }
+  },
+  {
+   "id": "random-64-grid-s3",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 3,
+   "two_qubit_in": 170,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1210,
+    "depth_out": 244,
+    "time_ms": 1372.73
+   },
+   "tket": {
+    "two_qubit_out": 1342,
+    "depth_out": 274,
+    "time_ms": 6328.91
+   },
+   "qiskit": {
+    "two_qubit_out": 975,
+    "two_qubit_mean": 998.2,
+    "depth_out": 185,
+    "time_ms": 227.3
+   }
+  },
+  {
+   "id": "random-64-grid-s4",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 4,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1432,
+    "depth_out": 390,
+    "time_ms": 1305.31
+   },
+   "tket": {
+    "two_qubit_out": 1540,
+    "depth_out": 407,
+    "time_ms": 8053.03
+   },
+   "qiskit": {
+    "two_qubit_out": 1200,
+    "two_qubit_mean": 1235.8,
+    "depth_out": 262,
+    "time_ms": 209.7
+   }
+  },
+  {
+   "id": "random-64-grid-s5",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 5,
+   "two_qubit_in": 185,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1388,
+    "depth_out": 324,
+    "time_ms": 1255.54
+   },
+   "tket": {
+    "two_qubit_out": 1574,
+    "depth_out": 374,
+    "time_ms": 48275.54
+   },
+   "qiskit": {
+    "two_qubit_out": 1123,
+    "two_qubit_mean": 1164.2,
+    "depth_out": 216,
+    "time_ms": 238.69
+   }
+  },
+  {
+   "id": "random-64-grid-s6",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 6,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1433,
+    "depth_out": 391,
+    "time_ms": 1354.91
+   },
+   "tket": {
+    "two_qubit_out": 1698,
+    "depth_out": 418,
+    "time_ms": 7920.38
+   },
+   "qiskit": {
+    "two_qubit_out": 1248,
+    "two_qubit_mean": 1277.2,
+    "depth_out": 237,
+    "time_ms": 170.8
+   }
+  },
+  {
+   "id": "random-64-grid-s7",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 7,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1312,
+    "depth_out": 273,
+    "time_ms": 1451.34
+   },
+   "tket": {
+    "two_qubit_out": 1428,
+    "depth_out": 308,
+    "time_ms": 7731.76
+   },
+   "qiskit": {
+    "two_qubit_out": 1098,
+    "two_qubit_mean": 1149.4,
+    "depth_out": 219,
+    "time_ms": 288.9
+   }
+  },
+  {
+   "id": "random-64-grid-s8",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 8,
+   "two_qubit_in": 195,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1333,
+    "depth_out": 326,
+    "time_ms": 1117.68
+   },
+   "tket": {
+    "two_qubit_out": 1668,
+    "depth_out": 417,
+    "time_ms": 7859.15
+   },
+   "qiskit": {
+    "two_qubit_out": 1181,
+    "two_qubit_mean": 1220.8,
+    "depth_out": 271,
+    "time_ms": 278.68
+   }
+  },
+  {
+   "id": "random-64-grid-s9",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 9,
+   "two_qubit_in": 187,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1316,
+    "depth_out": 279,
+    "time_ms": 958.97
+   },
+   "tket": {
+    "two_qubit_out": 1363,
+    "depth_out": 408,
+    "time_ms": 7109.91
+   },
+   "qiskit": {
+    "two_qubit_out": 1113,
+    "two_qubit_mean": 1132.6,
+    "depth_out": 249,
+    "time_ms": 224.83
+   }
+  },
+  {
+   "id": "random-64-grid-s10",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 10,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1410,
+    "depth_out": 320,
+    "time_ms": 1136.96
+   },
+   "tket": {
+    "two_qubit_out": 1451,
+    "depth_out": 342,
+    "time_ms": 8143.7
+   },
+   "qiskit": {
+    "two_qubit_out": 1199,
+    "two_qubit_mean": 1214.6,
+    "depth_out": 249,
+    "time_ms": 225.93
+   }
+  },
+  {
+   "id": "random-64-grid-s11",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 11,
+   "two_qubit_in": 201,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1555,
+    "depth_out": 361,
+    "time_ms": 1470.95
+   },
+   "tket": {
+    "two_qubit_out": 1629,
+    "depth_out": 335,
+    "time_ms": 7836.19
+   },
+   "qiskit": {
+    "two_qubit_out": 1197,
+    "two_qubit_mean": 1239.2,
+    "depth_out": 213,
+    "time_ms": 277.47
+   }
+  },
+  {
+   "id": "random-64-grid-s12",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 12,
+   "two_qubit_in": 205,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1604,
+    "depth_out": 359,
+    "time_ms": 1226.87
+   },
+   "tket": {
+    "two_qubit_out": 1681,
+    "depth_out": 391,
+    "time_ms": 7802.01
+   },
+   "qiskit": {
+    "two_qubit_out": 1337,
+    "two_qubit_mean": 1360.4,
+    "depth_out": 263,
+    "time_ms": 295.43
+   }
+  },
+  {
+   "id": "random-64-grid-s13",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 13,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1486,
+    "depth_out": 310,
+    "time_ms": 1318.58
+   },
+   "tket": {
+    "two_qubit_out": 1603,
+    "depth_out": 350,
+    "time_ms": 7610.95
+   },
+   "qiskit": {
+    "two_qubit_out": 1215,
+    "two_qubit_mean": 1235.8,
+    "depth_out": 258,
+    "time_ms": 281.7
+   }
+  },
+  {
+   "id": "random-64-grid-s14",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 14,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1328,
+    "depth_out": 324,
+    "time_ms": 1710.1
+   },
+   "tket": {
+    "two_qubit_out": 1342,
+    "depth_out": 327,
+    "time_ms": 7266.11
+   },
+   "qiskit": {
+    "two_qubit_out": 1058,
+    "two_qubit_mean": 1108.2,
+    "depth_out": 208,
+    "time_ms": 197.47
+   }
+  },
+  {
+   "id": "random-64-grid-s15",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 15,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1310,
+    "depth_out": 341,
+    "time_ms": 1078.97
+   },
+   "tket": {
+    "two_qubit_out": 1435,
+    "depth_out": 302,
+    "time_ms": 7319.85
+   },
+   "qiskit": {
+    "two_qubit_out": 1135,
+    "two_qubit_mean": 1161.4,
+    "depth_out": 205,
+    "time_ms": 225.76
+   }
+  },
+  {
+   "id": "random-64-grid-s16",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 16,
+   "two_qubit_in": 182,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1297,
+    "depth_out": 342,
+    "time_ms": 1058.09
+   },
+   "tket": {
+    "two_qubit_out": 1408,
+    "depth_out": 281,
+    "time_ms": 7110.09
+   },
+   "qiskit": {
+    "two_qubit_out": 1070,
+    "two_qubit_mean": 1092.8,
+    "depth_out": 257,
+    "time_ms": 217.21
+   }
+  },
+  {
+   "id": "random-64-grid-s17",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 17,
+   "two_qubit_in": 197,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1454,
+    "depth_out": 287,
+    "time_ms": 1417.77
+   },
+   "tket": {
+    "two_qubit_out": 1697,
+    "depth_out": 357,
+    "time_ms": 8153.83
+   },
+   "qiskit": {
+    "two_qubit_out": 1189,
+    "two_qubit_mean": 1211.6,
+    "depth_out": 217,
+    "time_ms": 233.39
+   }
+  },
+  {
+   "id": "random-64-grid-s18",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 18,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1373,
+    "depth_out": 364,
+    "time_ms": 1055.17
+   },
+   "tket": {
+    "two_qubit_out": 1564,
+    "depth_out": 383,
+    "time_ms": 8256.69
+   },
+   "qiskit": {
+    "two_qubit_out": 1224,
+    "two_qubit_mean": 1236.8,
+    "depth_out": 287,
+    "time_ms": 218.14
+   }
+  },
+  {
+   "id": "random-64-grid-s19",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 19,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1166,
+    "depth_out": 250,
+    "time_ms": 1428.91
+   },
+   "tket": {
+    "two_qubit_out": 1372,
+    "depth_out": 299,
+    "time_ms": 7367.7
+   },
+   "qiskit": {
+    "two_qubit_out": 1044,
+    "two_qubit_mean": 1060.2,
+    "depth_out": 216,
+    "time_ms": 252.04
+   }
+  },
+  {
+   "id": "random-64-grid-s20",
+   "qubits": 64,
+   "chip": "grid",
+   "seed": 20,
+   "two_qubit_in": 180,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1278,
+    "depth_out": 324,
+    "time_ms": 1510.77
+   },
+   "tket": {
+    "two_qubit_out": 1421,
+    "depth_out": 277,
+    "time_ms": 7339.59
+   },
+   "qiskit": {
+    "two_qubit_out": 1074,
+    "two_qubit_mean": 1111.8,
+    "depth_out": 221,
+    "time_ms": 220.01
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s1",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 1,
+   "two_qubit_in": 209,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2406,
+    "depth_out": 575,
+    "time_ms": 1396.56
+   },
+   "tket": {
+    "two_qubit_out": 2903,
+    "depth_out": 700,
+    "time_ms": 8654.69
+   },
+   "qiskit": {
+    "two_qubit_out": 2122,
+    "two_qubit_mean": 2152.4,
+    "depth_out": 329,
+    "time_ms": 277.45
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s2",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 2,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2486,
+    "depth_out": 515,
+    "time_ms": 2010.75
+   },
+   "tket": {
+    "two_qubit_out": 2532,
+    "depth_out": 617,
+    "time_ms": 8294.75
+   },
+   "qiskit": {
+    "two_qubit_out": 1962,
+    "two_qubit_mean": 2011.6,
+    "depth_out": 314,
+    "time_ms": 303.02
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s3",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 3,
+   "two_qubit_in": 170,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 1847,
+    "depth_out": 333,
+    "time_ms": 1761.13
+   },
+   "tket": {
+    "two_qubit_out": 2377,
+    "depth_out": 592,
+    "time_ms": 6967.95
+   },
+   "qiskit": {
+    "two_qubit_out": 1593,
+    "two_qubit_mean": 1641,
+    "depth_out": 262,
+    "time_ms": 299.13
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s4",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 4,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2335,
+    "depth_out": 533,
+    "time_ms": 1692.2
+   },
+   "tket": {
+    "two_qubit_out": 2552,
+    "depth_out": 609,
+    "time_ms": 8768.85
+   },
+   "qiskit": {
+    "two_qubit_out": 2028,
+    "two_qubit_mean": 2036.6,
+    "depth_out": 346,
+    "time_ms": 266.73
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s5",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 5,
+   "two_qubit_in": 185,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2376,
+    "depth_out": 498,
+    "time_ms": 1730.48
+   },
+   "tket": {
+    "two_qubit_out": 2643,
+    "depth_out": 627,
+    "time_ms": 8027.44
+   },
+   "qiskit": {
+    "two_qubit_out": 1884,
+    "two_qubit_mean": 1944.8,
+    "depth_out": 301,
+    "time_ms": 288.33
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s6",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 6,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2222,
+    "depth_out": 493,
+    "time_ms": 1498.89
+   },
+   "tket": {
+    "two_qubit_out": 2954,
+    "depth_out": 698,
+    "time_ms": 9309.69
+   },
+   "qiskit": {
+    "two_qubit_out": 1956,
+    "two_qubit_mean": 2090.6,
+    "depth_out": 314,
+    "time_ms": 274.5
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s7",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 7,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2163,
+    "depth_out": 491,
+    "time_ms": 2198.94
+   },
+   "tket": {
+    "two_qubit_out": 2862,
+    "depth_out": 618,
+    "time_ms": 8423.84
+   },
+   "qiskit": {
+    "two_qubit_out": 1867,
+    "two_qubit_mean": 1914,
+    "depth_out": 275,
+    "time_ms": 293.59
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s8",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 8,
+   "two_qubit_in": 195,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2201,
+    "depth_out": 458,
+    "time_ms": 1878.86
+   },
+   "tket": {
+    "two_qubit_out": 2769,
+    "depth_out": 554,
+    "time_ms": 9396.8
+   },
+   "qiskit": {
+    "two_qubit_out": 2007,
+    "two_qubit_mean": 2029.8,
+    "depth_out": 371,
+    "time_ms": 313.45
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s9",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 9,
+   "two_qubit_in": 187,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2245,
+    "depth_out": 522,
+    "time_ms": 1373.21
+   },
+   "tket": {
+    "two_qubit_out": 2709,
+    "depth_out": 644,
+    "time_ms": 7919.43
+   },
+   "qiskit": {
+    "two_qubit_out": 1844,
+    "two_qubit_mean": 1897.6,
+    "depth_out": 348,
+    "time_ms": 298.96
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s10",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 10,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2488,
+    "depth_out": 636,
+    "time_ms": 1582.57
+   },
+   "tket": {
+    "two_qubit_out": 2841,
+    "depth_out": 711,
+    "time_ms": 8946.97
+   },
+   "qiskit": {
+    "two_qubit_out": 2008,
+    "two_qubit_mean": 2023.6,
+    "depth_out": 298,
+    "time_ms": 281.05
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s11",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 11,
+   "two_qubit_in": 201,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2632,
+    "depth_out": 585,
+    "time_ms": 1786.16
+   },
+   "tket": {
+    "two_qubit_out": 2851,
+    "depth_out": 686,
+    "time_ms": 9258.41
+   },
+   "qiskit": {
+    "two_qubit_out": 1948,
+    "two_qubit_mean": 2040,
+    "depth_out": 306,
+    "time_ms": 313.61
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s12",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 12,
+   "two_qubit_in": 205,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2480,
+    "depth_out": 558,
+    "time_ms": 1743.21
+   },
+   "tket": {
+    "two_qubit_out": 2796,
+    "depth_out": 650,
+    "time_ms": 8981.59
+   },
+   "qiskit": {
+    "two_qubit_out": 2125,
+    "two_qubit_mean": 2193.2,
+    "depth_out": 303,
+    "time_ms": 343.26
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s13",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 13,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2616,
+    "depth_out": 604,
+    "time_ms": 1542.88
+   },
+   "tket": {
+    "two_qubit_out": 2693,
+    "depth_out": 684,
+    "time_ms": 8548.57
+   },
+   "qiskit": {
+    "two_qubit_out": 2020,
+    "two_qubit_mean": 2056.2,
+    "depth_out": 328,
+    "time_ms": 313.84
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s14",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 14,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2288,
+    "depth_out": 522,
+    "time_ms": 1432.56
+   },
+   "tket": {
+    "two_qubit_out": 2390,
+    "depth_out": 590,
+    "time_ms": 8044.06
+   },
+   "qiskit": {
+    "two_qubit_out": 1736,
+    "two_qubit_mean": 1773.4,
+    "depth_out": 297,
+    "time_ms": 314.54
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s15",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 15,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2347,
+    "depth_out": 442,
+    "time_ms": 1459.24
+   },
+   "tket": {
+    "two_qubit_out": 2731,
+    "depth_out": 521,
+    "time_ms": 9036.83
+   },
+   "qiskit": {
+    "two_qubit_out": 1905,
+    "two_qubit_mean": 1949,
+    "depth_out": 293,
+    "time_ms": 267.85
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s16",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 16,
+   "two_qubit_in": 182,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2122,
+    "depth_out": 446,
+    "time_ms": 1283.55
+   },
+   "tket": {
+    "two_qubit_out": 2673,
+    "depth_out": 491,
+    "time_ms": 8945.62
+   },
+   "qiskit": {
+    "two_qubit_out": 1759,
+    "two_qubit_mean": 1812.2,
+    "depth_out": 300,
+    "time_ms": 257.62
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s17",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 17,
+   "two_qubit_in": 197,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2395,
+    "depth_out": 725,
+    "time_ms": 1922.71
+   },
+   "tket": {
+    "two_qubit_out": 2815,
+    "depth_out": 615,
+    "time_ms": 8804.66
+   },
+   "qiskit": {
+    "two_qubit_out": 1954,
+    "two_qubit_mean": 2010.6,
+    "depth_out": 332,
+    "time_ms": 346.01
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s18",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 18,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2383,
+    "depth_out": 513,
+    "time_ms": 1589.08
+   },
+   "tket": {
+    "two_qubit_out": 2595,
+    "depth_out": 639,
+    "time_ms": 8716.02
+   },
+   "qiskit": {
+    "two_qubit_out": 2004,
+    "two_qubit_mean": 2073.8,
+    "depth_out": 331,
+    "time_ms": 353.05
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s19",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 19,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2059,
+    "depth_out": 455,
+    "time_ms": 1533.11
+   },
+   "tket": {
+    "two_qubit_out": 2594,
+    "depth_out": 513,
+    "time_ms": 8435.82
+   },
+   "qiskit": {
+    "two_qubit_out": 1666,
+    "two_qubit_mean": 1722,
+    "depth_out": 293,
+    "time_ms": 334.56
+   }
+  },
+  {
+   "id": "random-64-heavyhex-s20",
+   "qubits": 64,
+   "chip": "heavyhex",
+   "seed": 20,
+   "two_qubit_in": 180,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 2211,
+    "depth_out": 454,
+    "time_ms": 1554.24
+   },
+   "tket": {
+    "two_qubit_out": 2518,
+    "depth_out": 563,
+    "time_ms": 8697.32
+   },
+   "qiskit": {
+    "two_qubit_out": 1759,
+    "two_qubit_mean": 1804.6,
+    "depth_out": 266,
+    "time_ms": 264.85
+   }
+  },
+  {
+   "id": "random-64-line-s1",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 1,
+   "two_qubit_in": 209,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 7133,
+    "depth_out": 1153,
+    "time_ms": 3426.6
+   },
+   "tket": {
+    "two_qubit_out": 8947,
+    "depth_out": 2167,
+    "time_ms": 12908.8
+   },
+   "qiskit": {
+    "two_qubit_out": 5481,
+    "two_qubit_mean": 5661.2,
+    "depth_out": 658,
+    "time_ms": 752.0
+   }
+  },
+  {
+   "id": "random-64-line-s2",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 2,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 5958,
+    "depth_out": 1092,
+    "time_ms": 3990.64
+   },
+   "tket": {
+    "two_qubit_out": 8548,
+    "depth_out": 2246,
+    "time_ms": 12597.6
+   },
+   "qiskit": {
+    "two_qubit_out": 5106,
+    "two_qubit_mean": 5190.2,
+    "depth_out": 735,
+    "time_ms": 686.86
+   }
+  },
+  {
+   "id": "random-64-line-s3",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 3,
+   "two_qubit_in": 170,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 4920,
+    "depth_out": 745,
+    "time_ms": 3187.26
+   },
+   "tket": {
+    "two_qubit_out": 8047,
+    "depth_out": 1887,
+    "time_ms": 10296.56
+   },
+   "qiskit": {
+    "two_qubit_out": 4302,
+    "two_qubit_mean": 4348.2,
+    "depth_out": 628,
+    "time_ms": 481.74
+   }
+  },
+  {
+   "id": "random-64-line-s4",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 4,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6351,
+    "depth_out": 1234,
+    "time_ms": 2705.66
+   },
+   "tket": {
+    "two_qubit_out": 8171,
+    "depth_out": 1979,
+    "time_ms": 11295.21
+   },
+   "qiskit": {
+    "two_qubit_out": 5366,
+    "two_qubit_mean": 5399.4,
+    "depth_out": 829,
+    "time_ms": 789.07
+   }
+  },
+  {
+   "id": "random-64-line-s5",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 5,
+   "two_qubit_in": 185,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6805,
+    "depth_out": 1323,
+    "time_ms": 3941.42
+   },
+   "tket": {
+    "two_qubit_out": 8758,
+    "depth_out": 2855,
+    "time_ms": 11529.46
+   },
+   "qiskit": {
+    "two_qubit_out": 5117,
+    "two_qubit_mean": 5224.8,
+    "depth_out": 576,
+    "time_ms": 649.5
+   }
+  },
+  {
+   "id": "random-64-line-s6",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 6,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 5970,
+    "depth_out": 1163,
+    "time_ms": 5042.07
+   },
+   "tket": {
+    "two_qubit_out": 8059,
+    "depth_out": 2207,
+    "time_ms": 9752.98
+   },
+   "qiskit": {
+    "two_qubit_out": 5352,
+    "two_qubit_mean": 5425.2,
+    "depth_out": 824,
+    "time_ms": 419.09
+   }
+  },
+  {
+   "id": "random-64-line-s7",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 7,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6403,
+    "depth_out": 1143,
+    "time_ms": 4620.52
+   },
+   "tket": {
+    "two_qubit_out": 8461,
+    "depth_out": 2046,
+    "time_ms": 10537.47
+   },
+   "qiskit": {
+    "two_qubit_out": 5005,
+    "two_qubit_mean": 5094.4,
+    "depth_out": 666,
+    "time_ms": 653.96
+   }
+  },
+  {
+   "id": "random-64-line-s8",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 8,
+   "two_qubit_in": 195,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6768,
+    "depth_out": 1402,
+    "time_ms": 3653.42
+   },
+   "tket": {
+    "two_qubit_out": 8705,
+    "depth_out": 2257,
+    "time_ms": 10365.6
+   },
+   "qiskit": {
+    "two_qubit_out": 5402,
+    "two_qubit_mean": 5491.6,
+    "depth_out": 795,
+    "time_ms": 696.66
+   }
+  },
+  {
+   "id": "random-64-line-s9",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 9,
+   "two_qubit_in": 187,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6434,
+    "depth_out": 1043,
+    "time_ms": 2654.32
+   },
+   "tket": {
+    "two_qubit_out": 8418,
+    "depth_out": 2395,
+    "time_ms": 9840.7
+   },
+   "qiskit": {
+    "two_qubit_out": 4931,
+    "two_qubit_mean": 5041,
+    "depth_out": 686,
+    "time_ms": 492.88
+   }
+  },
+  {
+   "id": "random-64-line-s10",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 10,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6117,
+    "depth_out": 1353,
+    "time_ms": 2904.44
+   },
+   "tket": {
+    "two_qubit_out": 9337,
+    "depth_out": 2529,
+    "time_ms": 12545.18
+   },
+   "qiskit": {
+    "two_qubit_out": 5168,
+    "two_qubit_mean": 5329,
+    "depth_out": 784,
+    "time_ms": 479.75
+   }
+  },
+  {
+   "id": "random-64-line-s11",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 11,
+   "two_qubit_in": 201,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 5971,
+    "depth_out": 1405,
+    "time_ms": 5137.31
+   },
+   "tket": {
+    "two_qubit_out": 8900,
+    "depth_out": 2268,
+    "time_ms": 10138.02
+   },
+   "qiskit": {
+    "two_qubit_out": 5165,
+    "two_qubit_mean": 5261.4,
+    "depth_out": 723,
+    "time_ms": 431.47
+   }
+  },
+  {
+   "id": "random-64-line-s12",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 12,
+   "two_qubit_in": 205,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 7320,
+    "depth_out": 1552,
+    "time_ms": 4654.56
+   },
+   "tket": {
+    "two_qubit_out": 9022,
+    "depth_out": 2845,
+    "time_ms": 10999.04
+   },
+   "qiskit": {
+    "two_qubit_out": 5767,
+    "two_qubit_mean": 5850.4,
+    "depth_out": 810,
+    "time_ms": 648.07
+   }
+  },
+  {
+   "id": "random-64-line-s13",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 13,
+   "two_qubit_in": 199,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 7050,
+    "depth_out": 1301,
+    "time_ms": 3640.49
+   },
+   "tket": {
+    "two_qubit_out": 9732,
+    "depth_out": 3044,
+    "time_ms": 11197.8
+   },
+   "qiskit": {
+    "two_qubit_out": 5281,
+    "two_qubit_mean": 5432.8,
+    "depth_out": 659,
+    "time_ms": 670.7
+   }
+  },
+  {
+   "id": "random-64-line-s14",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 14,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6114,
+    "depth_out": 1203,
+    "time_ms": 3200.52
+   },
+   "tket": {
+    "two_qubit_out": 8329,
+    "depth_out": 2171,
+    "time_ms": 9713.39
+   },
+   "qiskit": {
+    "two_qubit_out": 4760,
+    "two_qubit_mean": 4837,
+    "depth_out": 688,
+    "time_ms": 524.32
+   }
+  },
+  {
+   "id": "random-64-line-s15",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 15,
+   "two_qubit_in": 189,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 7473,
+    "depth_out": 1393,
+    "time_ms": 3108.58
+   },
+   "tket": {
+    "two_qubit_out": 8340,
+    "depth_out": 2100,
+    "time_ms": 11591.81
+   },
+   "qiskit": {
+    "two_qubit_out": 5150,
+    "two_qubit_mean": 5282.2,
+    "depth_out": 703,
+    "time_ms": 548.64
+   }
+  },
+  {
+   "id": "random-64-line-s16",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 16,
+   "two_qubit_in": 182,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 5070,
+    "depth_out": 940,
+    "time_ms": 4530.21
+   },
+   "tket": {
+    "two_qubit_out": 8095,
+    "depth_out": 2117,
+    "time_ms": 9950.83
+   },
+   "qiskit": {
+    "two_qubit_out": 4479,
+    "two_qubit_mean": 4525,
+    "depth_out": 583,
+    "time_ms": 386.12
+   }
+  },
+  {
+   "id": "random-64-line-s17",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 17,
+   "two_qubit_in": 197,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6928,
+    "depth_out": 1427,
+    "time_ms": 4933.59
+   },
+   "tket": {
+    "two_qubit_out": 8974,
+    "depth_out": 2434,
+    "time_ms": 10808.93
+   },
+   "qiskit": {
+    "two_qubit_out": 5150,
+    "two_qubit_mean": 5295.4,
+    "depth_out": 648,
+    "time_ms": 748.54
+   }
+  },
+  {
+   "id": "random-64-line-s18",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 18,
+   "two_qubit_in": 196,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6858,
+    "depth_out": 1413,
+    "time_ms": 3612.13
+   },
+   "tket": {
+    "two_qubit_out": 8866,
+    "depth_out": 1989,
+    "time_ms": 10685.58
+   },
+   "qiskit": {
+    "two_qubit_out": 5398,
+    "two_qubit_mean": 5502.4,
+    "depth_out": 902,
+    "time_ms": 627.65
+   }
+  },
+  {
+   "id": "random-64-line-s19",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 19,
+   "two_qubit_in": 181,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6498,
+    "depth_out": 1203,
+    "time_ms": 3005.47
+   },
+   "tket": {
+    "two_qubit_out": 7329,
+    "depth_out": 1682,
+    "time_ms": 9504.86
+   },
+   "qiskit": {
+    "two_qubit_out": 4647,
+    "two_qubit_mean": 4745.4,
+    "depth_out": 593,
+    "time_ms": 486.53
+   }
+  },
+  {
+   "id": "random-64-line-s20",
+   "qubits": 64,
+   "chip": "line",
+   "seed": 20,
+   "two_qubit_in": 180,
+   "correct": null,
+   "quebit": {
+    "two_qubit_out": 6751,
+    "depth_out": 1139,
+    "time_ms": 3005.33
+   },
+   "tket": {
+    "two_qubit_out": 9387,
+    "depth_out": 2314,
+    "time_ms": 11237.05
+   },
+   "qiskit": {
+    "two_qubit_out": 4716,
+    "two_qubit_mean": 4809.2,
+    "depth_out": 545,
+    "time_ms": 558.25
+   }
+  }
+ ]
+}

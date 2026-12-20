@@ -292,6 +292,54 @@ def swapmerge(circuit: Circuit, chip: Chip) -> Compiled:
     return Compiled(final, routed.placement, stages, routed)
 
 
+# Settings for running commuting gates in any order. experiments/commute.py compared no focus
+# with a focus of 1, 2 and 3, in the final pass only or in every pass; this was the best.
+COMMUTE = {"commute": True, "focus": 1}
+
+
+@model(
+    "commute",
+    "Commuting gates",
+    "The SWAP merging model, with one more freedom in the final routing pass: gates that give the same "
+    "result in either order (such as CZ gates, or CX gates sharing a control) may run in any order, "
+    "so the router does whichever is nearest first.",
+)
+def commute(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+
+    def router(gates: Circuit, on: Chip, placement: list[int]):
+        return route_per_qubit(gates, on, placement, **PER_QUBIT)
+
+    # The placement search is the round-trip model's: written order, no bonus.
+    start = improve_by_exchange(pair_weights(tidy), chip, list(range(chip.num_qubits)))
+    start = round_trips(router, tidy, chip, start, trips=2)
+    routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS, **COMMUTE)
+    merged = merge_swaps(routed.circuit)
+    final = cancel(merged)
+    swaps = sum(routed.inserted)
+    paired = (two_qubit_count(routed.circuit) + 2 * swaps - two_qubit_count(merged)) // 2
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            "A starting placement was chosen first, then SWAPs (highlighted) were added. Gates that commute "
+            "were run nearest first, so gates that share a qubit may be in a different order than written.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            f"{paired} of {swaps} SWAPs were merged with the gate next to them: the pair is written as two CX "
+            "instead of four. The other SWAPs are written out as three CX each.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
 # --- listing ----------------------------------------------------------------
 
 
