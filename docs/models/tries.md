@@ -5,7 +5,7 @@ order: 8
 
 # Best of 8 tries
 
-**Key:** `tries` · **Result:** 35,282 two-qubit gates, depth 10,688, 44.5 s
+**Key:** `tries` · **Result:** 35,282 two-qubit gates, depth 10,688, 42.9 s
 
 The first model to finish ahead of Qiskit on the benchmark total (35,632). It adds no new routing idea. It runs the [commuting gates model](commute.md) several times with small random differences and keeps the best.
 
@@ -69,7 +69,7 @@ The pattern is the same one seen against TKET earlier: this compiler does better
 A few things to keep in mind before reading "ahead of Qiskit" as more than it is.
 
 - **Both sides get several tries.** Qiskit's figure is the best of 5 seeds at optimisation level 3. Ours is the best of 8. Giving Qiskit more seeds would improve its figure too.
-- **Qiskit is much faster.** Its 5.9 s is the time for one seed, so about 30 s for the five. This model takes 44.5 s, in plain Python.
+- **Qiskit is much faster.** Its 5.9 s is the time for one seed, so about 30 s for the five. This model takes 42.9 s, in plain Python.
 - **Qiskit's circuits are still shallower.** Depth 9,645 against 10,688. This model only chooses on gate count.
 - **The suite was used for tuning.** The held-out table above is the fairer test, and there the lead is 3%, coming entirely from the larger circuits.
 

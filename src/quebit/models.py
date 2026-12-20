@@ -31,7 +31,7 @@ from pathlib import Path
 from quebit.chunk_router import route_chunked
 from quebit.circuit import Circuit, depth, two_qubit_count
 from quebit.compiler import Chip, Compiled, Stage, cancel, compile_circuit, expand_swaps, merge_swaps, route
-from quebit.placement import improve_by_exchange, pair_weights, round_trips
+from quebit.placement import exact_fit, greedy, improve_by_exchange, pair_weights, round_trips
 from quebit.qubit_router import route_per_qubit
 
 DEFAULT_MODEL = "naive"
@@ -440,18 +440,8 @@ def mixed_plans(tidy: Circuit, chip: Chip) -> list[tuple[list[int], list[random.
     return plans
 
 
-@model(
-    "mixed",
-    "Mixed starts",
-    "Best of many tries, like the model before it, but the tries start from different kinds of placement: "
-    "the usual search, the plain default layout, a search from the mirrored layout, and a search that reorders "
-    "commuting gates. Small circuits get more tries, because each one is cheap. Contains every try of the "
-    "best-of-8 model, so it is never worse than it.",
-)
-def mixed(circuit: Circuit, chip: Chip) -> Compiled:
-    tidy = cancel(circuit)
-    plans = mixed_plans(tidy, chip)
-
+def _fewest_gates(circuit: Circuit, tidy: Circuit, chip: Chip, plans: list[tuple[list[int], list[random.Random | None]]]) -> Compiled:
+    """Make every try in `plans` and keep the one with the fewest two-qubit gates."""
     best, total = None, 0
     for start, finals in plans:
         for ties in finals:
@@ -484,6 +474,19 @@ def mixed(circuit: Circuit, chip: Chip) -> Compiled:
         Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
     ]
     return Compiled(final, routed.placement, stages, routed)
+
+
+@model(
+    "mixed",
+    "Mixed starts",
+    "Best of many tries, like the model before it, but the tries start from different kinds of placement: "
+    "the usual search, the plain default layout, a search from the mirrored layout, and a search that reorders "
+    "commuting gates. Small circuits get more tries, because each one is cheap. Contains every try of the "
+    "best-of-8 model, so it is never worse than it.",
+)
+def mixed(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    return _fewest_gates(circuit, tidy, chip, mixed_plans(tidy, chip))
 
 
 # The depth-aware model's final passes take turns between these router settings, and it keeps
@@ -536,6 +539,29 @@ def shallow(circuit: Circuit, chip: Chip) -> Compiled:
         Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
     ]
     return Compiled(final, routed.placement, stages, routed)
+
+
+def fitted_plans(tidy: Circuit, chip: Chip) -> list[tuple[list[int], list[random.Random | None]]]:
+    """The mixed starts model's tries, plus two that start from a layout built from the circuit."""
+    plans = mixed_plans(tidy, chip)
+    weights = pair_weights(tidy)
+    fit = exact_fit(weights, chip)
+    if fit is not None:  # every pair already on a connection: one pass, and it adds no SWAPs
+        plans.append((fit, [None]))
+    plans.append((greedy(weights, chip), [None]))
+    return plans
+
+
+@model(
+    "fitted",
+    "Fitted starts",
+    "The mixed starts model plus two tries that start from a layout built from the circuit: one where every "
+    "pair of interacting qubits already sits on a connection, when such a layout exists, and one that places "
+    "qubits one at a time next to their partners. It no longer depends on how the circuit's qubits are numbered.",
+)
+def fitted(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    return _fewest_gates(circuit, tidy, chip, fitted_plans(tidy, chip))
 
 
 # --- listing ----------------------------------------------------------------

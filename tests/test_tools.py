@@ -125,7 +125,7 @@ def test_chunk_router_adds_nothing_when_nothing_is_blocked():
 
 
 def test_chunk_model_is_correct_on_small_circuits():
-    """Simulates, so it is skipped until sim.apply_gate is written."""
+    """Simulates the circuit before and after compiling, from a random starting state."""
     from quebit import models
     from quebit.bench import random_circuit
     from quebit.compiler import Chip
@@ -211,7 +211,7 @@ def test_per_qubit_router_output_fits_the_chip_and_keeps_every_gate(settings):
 
 
 def test_per_qubit_model_is_correct_on_small_circuits():
-    """Simulates, so it is skipped until sim.apply_gate is written."""
+    """Simulates the circuit before and after compiling, from a random starting state."""
     from quebit import models
     from quebit.bench import random_circuit
     from quebit.compiler import Chip
@@ -258,7 +258,7 @@ def test_round_trip_finds_the_layout_a_chain_needs():
 
 
 def test_round_trip_model_is_correct_on_small_circuits():
-    """Simulates, so it is skipped until sim.apply_gate is written."""
+    """Simulates the circuit before and after compiling, from a random starting state."""
     from quebit import models
     from quebit.bench import random_circuit
     from quebit.compiler import Chip
@@ -605,3 +605,113 @@ def test_bridging_never_changes_what_a_circuit_does():
         compiled = SimpleNamespace(circuit=cancel(merge_swaps(routed.circuit)), routed=routed, placement=routed.placement)
         assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
     assert bridged > 30  # bridges were really used
+
+
+def test_held_out_circuits_are_the_suite_scrambled_plus_new_random_ones():
+    from quebit.bench import held_out, held_out_part, suite
+    from quebit.circuit import two_qubit_count
+
+    cases, originals = held_out(), suite()
+    assert len({case.id for case in cases}) == len(cases) == 121
+    assert [case.id for case in held_out()] == [case.id for case in cases]  # the same circuits every time
+    assert held_out()[40].circuit == cases[40].circuit
+    for original, case in zip(originals, cases):  # same gates, different qubit numbers
+        assert held_out_part(case.id) == "scrambled"
+        assert [g.name for g in case.circuit] == [g.name for g in original.circuit]
+        assert two_qubit_count(case.circuit) == two_qubit_count(original.circuit)
+    assert any(case.circuit != original.circuit for original, case in zip(originals, cases))
+    assert all(held_out_part(case.id) == "new_random" for case in cases[len(originals) :])
+    assert not {case.id for case in cases} & {case.id for case in originals}
+
+
+def test_held_out_results_keep_one_entry_per_model(tmp_path):
+    from quebit.bench import held_out, load_held_out, record_held_out
+
+    small = [i for i, case in enumerate(held_out()) if case.qubits == 8]  # the quick ones
+    first = record_held_out("naive", tmp_path, only=small)
+    record_held_out("naive", tmp_path, only=small)
+    data = load_held_out(tmp_path)
+    assert list(data["models"]) == ["naive"]
+    assert first["all_legal"] and len(first["cases"]) == len(small) == 22
+    assert first["verified"] == {"passed": 22, "failed": 0, "not_checked": 0}  # 8 qubits is small enough to simulate
+    totals = first["totals"]
+    assert totals["all"]["two_qubit_out"] == totals["scrambled"]["two_qubit_out"] + totals["new_random"]["two_qubit_out"]
+    assert totals["scrambled"]["two_qubit_out"] > 0 and totals["new_random"]["two_qubit_out"] > 0
+
+
+def test_the_suite_can_describe_itself_for_the_interface():
+    from quebit.bench import CHIP_SPECS, CHIPS, describe_case, describe_suites
+    from quebit.web.worker import build_chip
+
+    listing = describe_suites()
+    assert [sum(c["part"] == part for c in listing["cases"]) for part in ("suite", "scrambled", "new_random")] == [66, 66, 55]
+    assert len(listing["families"]) == 6 and all(f["description"] for f in listing["families"])
+    for key, make in CHIPS.items():  # the chip the interface draws is the chip the benchmark uses
+        assert sorted(build_chip(CHIP_SPECS[key])[0].connections) == sorted(make().connections)
+
+    chain = describe_case("ghz-chain-16-line")
+    assert chain["two_qubit_in"] == len(chain["pairs"]) == 15 and all(p["distance"] == 1 for p in chain["pairs"])
+    assert parse(chain["text"]) == [Gate(g["name"], tuple(g["qubits"])) for g in chain["gate_list"]]
+    scrambled = describe_case("ghz-chain-16-line-scrambled")
+    assert len(scrambled["pairs"]) == 15 and any(p["distance"] > 1 for p in scrambled["pairs"])
+    with pytest.raises(ValueError):
+        describe_case("no-such-circuit")
+
+
+def test_exact_fit_lays_a_scrambled_chain_out_with_no_swaps():
+    import random
+
+    from quebit.bench import CHIPS, ghz_chain
+    from quebit.compiler import cancel
+    from quebit.placement import exact_fit, greedy, pair_weights
+    from quebit.qubit_router import route_per_qubit
+
+    chip = CHIPS[16, "grid"]()
+    labels = list(range(16))
+    random.Random(4).shuffle(labels)
+    circuit = cancel([Gate(g.name, tuple(labels[q] for q in g.qubits)) for g in ghz_chain(16)])
+    weights = pair_weights(circuit)
+
+    fit = exact_fit(weights, chip)
+    assert fit is not None and sorted(fit) == list(range(16))
+    assert all(chip.connected(fit[a], fit[b]) for a in weights for b in weights[a])
+    assert sum(route_per_qubit(circuit, chip, fit, gates_per_qubit=1, later_weight=0.25).inserted) == 0
+    assert sorted(greedy(weights, chip)) == list(range(16))
+    # A hub with 15 partners cannot fit anywhere on a grid, where no qubit has more than 4 neighbours.
+    assert exact_fit({0: {q: 1.0 for q in range(1, 16)}, **{q: {0: 1.0} for q in range(1, 16)}}, chip) is None
+
+
+def test_fitted_model_is_exactly_right_and_never_worse_than_mixed_starts():
+    from quebit import models
+    from quebit.bench import ghz_chain, random_circuit
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+    from quebit.verify import equivalent
+
+    for chip in (Chip.line(6), Chip.grid(2, 3)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(2)] + [ghz_chain(n)[::-1]]:
+            compiled = models.get("fitted").compile(circuit, chip)
+            assert equivalent(circuit, compiled, chip) is True
+            assert two_qubit_count(compiled.circuit) <= two_qubit_count(models.get("mixed").compile(circuit, chip).circuit)
+
+
+def test_accuracy_estimate_counts_gate_errors_and_waiting():
+    import math
+
+    from quebit.fidelity import DEVICES, expected_errors, gates_per_layer, success
+
+    device = DEVICES["heron"]
+    # 10 gates in 10 layers on 2 qubits: both qubits are busy the whole time, so only gates count.
+    busy = expected_errors(10, 10, 2, device)
+    assert busy["waiting"] == 0 and busy["total"] == pytest.approx(10 * device.two_qubit_error)
+    # The same gates spread over 20 layers on 4 qubits: 80 qubit-layers, 20 of them busy.
+    spread = expected_errors(10, 20, 4, device)
+    assert spread["gates"] == busy["gates"] and spread["waiting"] == pytest.approx(60 * device.idle_error_per_layer)
+    assert success(10, 20, 4, device) == pytest.approx(math.exp(-spread["total"]))
+    assert success(10, 20, 4, device) < success(10, 10, 2, device) < 1
+    assert success(0, 0, 4, device) == 1
+    # Fewer gates and less depth are both always better.
+    assert success(9, 20, 4, device) > success(10, 20, 4, device) < success(10, 19, 4, device)
+    assert gates_per_layer(64, device) == pytest.approx(2 * gates_per_layer(32, device))
+    assert all(0 < d.idle_error_per_layer < d.two_qubit_error < 0.05 for d in DEVICES.values())

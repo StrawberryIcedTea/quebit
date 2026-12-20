@@ -1,8 +1,10 @@
 "use client";
 
+import { AccuracyTable } from "@/components/accuracy-table";
 import { Dot, Legend } from "@/components/charts/chart-kit";
 import { FamilyChart } from "@/components/charts/family-chart";
 import { TimeChart } from "@/components/charts/time-chart";
+import { HeldOutTable } from "@/components/held-out-table";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Code, Empty, ErrorNotice } from "@/components/shared/notice";
@@ -51,7 +53,7 @@ function ContenderCard({ contender, fewest }: { contender: Contender; fewest: bo
 }
 
 export default function IndustryPage() {
-  const { bench, error } = useBench();
+  const { bench, heldOut, error } = useBench();
   const header = <PageHeader title="Industry baselines" description={DESCRIPTION} />;
 
   if (error) {
@@ -199,6 +201,10 @@ export default function IndustryPage() {
         </CardContent>
       </Card>
 
+      <AccuracyTable contenders={all} caseIds={caseIds} />
+
+      <HeldOutTable bench={bench} heldOut={heldOut} />
+
       <Card>
         <CardHeader>
           <CardTitle>How far to trust these numbers</CardTitle>
@@ -212,6 +218,9 @@ export default function IndustryPage() {
             <li>
               <b className="font-semibold">Qiskit’s routing is randomised</b>, so its figure is the best of 5 seeds. Our models are deterministic unless a model says
               otherwise.
+            </li>
+            <li>
+              <b className="font-semibold">Our settings were tuned on this suite.</b> The table above, on circuits nothing was tuned on, is the fairer comparison.
             </li>
             <li>
               <b className="font-semibold">The suite is small and home-made.</b> The standard public suites (QASMBench, MQT Bench, QUEKO) are not loaded yet, so nothing

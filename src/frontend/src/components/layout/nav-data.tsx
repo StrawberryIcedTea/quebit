@@ -1,4 +1,4 @@
-import { BookOpen, ChartColumn, ChartLine, Route, Workflow } from "lucide-react";
+import { BookOpen, ChartColumn, ChartLine, LayoutGrid, Route, Workflow } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: React.ReactNode };
 export type NavGroup = { label: string; items: NavItem[] };
@@ -15,6 +15,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Measure",
     items: [
+      { href: "/suite", label: "Benchmark suite", icon: <LayoutGrid /> },
       { href: "/benchmarks", label: "Iterations", icon: <ChartLine /> },
       { href: "/industry", label: "Industry baselines", icon: <ChartColumn /> },
     ],

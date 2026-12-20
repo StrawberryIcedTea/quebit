@@ -16,6 +16,7 @@ import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 DATA_DIR = Path("benchmarks")
 
@@ -47,7 +48,14 @@ class Handler(BaseHTTPRequestHandler):
             runs = read_json("runs.json", [])
             for run in runs:
                 run.setdefault("model", "naive")  # recorded before models existed
-            self.send_json({"runs": runs, "baselines": read_json("baselines.json", None)})
+            self.send_json({"runs": runs, "baselines": read_json("baselines.json", None), "held_out": read_json("held_out.json", None)})
+        elif path == "/api/suite":
+            self.send_json(run_module("quebit.bench", ["--cases"]))
+        elif path == "/api/suite/case":
+            case_id = parse_qs(urlparse(self.path).query).get("id", [""])[0]
+            self.send_json(run_module("quebit.bench", ["--case", case_id]) if case_id else {"error": "which circuit? give ?id="})
+        elif path == "/api/devices":
+            self.send_json(run_module("quebit.fidelity", ["--json"]))
         elif path == "/api/models":
             self.send_json(run_module("quebit.models", ["--json"]))
         elif path.startswith("/api/"):

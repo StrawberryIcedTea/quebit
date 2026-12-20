@@ -26,6 +26,8 @@ type CompilerActions = {
   setText: (text: string) => void;
   setModel: (key: string) => void;
   setPreset: (key: string) => void;
+  /** Replace the circuit and the chip in one go, and compile. */
+  load: (text: string, chip: ChipSpec) => void;
   setShape: (shape: ChipShape) => void;
   setChipSize: (field: "n" | "rows" | "cols", value: number) => void;
   setStage: (index: number) => void;
@@ -128,6 +130,7 @@ export function CompilerProvider({ children }: { children: React.ReactNode }) {
         const preset = PRESETS.find((p) => p.key === key);
         if (preset) run({ ...latest.current, preset: preset.key, text: preset.text, chip: preset.chip });
       },
+      load: (text, chip) => run({ ...latest.current, preset: "", text, chip }),
       setShape: (shape) => {
         // Keep roughly the same number of qubits when the shape changes.
         const n = builtQubits.current ?? requestedQubits(latest.current.chip);

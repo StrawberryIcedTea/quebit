@@ -24,30 +24,35 @@ def apply_gate(state: np.ndarray, gate: np.ndarray, qubits: Sequence[int]) -> np
 
     `gate` is a 2**k x 2**k unitary. `qubits` lists the k distinct qubits it
     acts on; qubits[0] is the least significant bit of the gate's own index
-    (see gates.py). Qubits not listed must be left untouched.
+    (see gates.py). Qubits not listed are left untouched, and `state` itself
+    is not modified.
 
-    Must not modify `state` in place.
+    How it works. A state of n qubits is 2**n numbers in a row, but it can
+    also be seen as an n-dimensional block with 2 entries along each side,
+    one side per qubit. A gate on k qubits then only mixes the entries along
+    those k sides, and does the same thing for every setting of the others.
+    numpy does that in one call, without ever building a 2**n x 2**n matrix.
 
-    TODO(you): implement. Two standard approaches, pick either:
-      1. Index arithmetic: for every assignment of the untouched qubits, gather
-         the 2**k amplitudes that differ only on `qubits`, multiply that small
-         vector by `gate`, and scatter the result back.
-      2. Tensor view: reshape the state to shape (2,)*n, contract `gate`
-         (reshaped to (2,)*2k) against the right axes with np.tensordot or
-         np.einsum, then restore the axis order. Watch out: after reshape,
-         axis 0 is the MOST significant qubit.
-    Do not build the full 2**n x 2**n matrix with np.kron; it works, but it is
-    exponentially wasteful and hides how the gate actually acts.
+    The one thing to watch: after `reshape`, side 0 is the MOST significant
+    bit of the index, which is qubit n-1. So qubit q is side n-1-q.
     """
-    raise NotImplementedError
+    n = int(np.log2(len(state)))
+    k = len(qubits)
+    block = state.reshape((2,) * n)
+    # The gate as a block with 2k sides: k for what comes out, then k for what goes in.
+    # Within each group side 0 is the gate's most significant bit, which is qubits[-1].
+    gate_block = np.asarray(gate).reshape((2,) * (2 * k))
+    sides = [n - 1 - q for q in reversed(qubits)]  # the state's side for qubits[-1], ..., qubits[0]
+    # Multiply the gate's "in" sides against those sides of the state and add up.
+    mixed = np.tensordot(gate_block, block, axes=(list(range(k, 2 * k)), sides))
+    # tensordot puts the gate's "out" sides first. Move each back to where its qubit lives.
+    return np.moveaxis(mixed, list(range(k)), sides).reshape(-1)
 
 
 def probabilities(state: np.ndarray) -> np.ndarray:
-    """Probability of each basis state on measuring every qubit (Born rule).
-
-    TODO(you): implement. One line.
-    """
-    raise NotImplementedError
+    """Probability of each basis state on measuring every qubit (Born rule):
+    the squared size of its amplitude."""
+    return np.abs(state) ** 2
 
 
 def sample(state: np.ndarray, shots: int, rng: np.random.Generator | None = None) -> Counter:

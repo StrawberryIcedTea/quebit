@@ -1,4 +1,4 @@
-import type { ApiError, BenchmarksResponse, CompileRequest, CompileResult, ModelsResponse, Run } from "@/lib/types";
+import type { ApiError, BenchmarksResponse, CompileRequest, CompileResult, DevicesResponse, ModelsResponse, Run, SuiteCaseDetail, SuiteListing } from "@/lib/types";
 
 export const UNREACHABLE = "Could not reach the QueBit server. Is `uv run quebit-web` still running?";
 
@@ -30,6 +30,9 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 export const api = {
   models: () => call<ModelsResponse>("/api/models"),
   benchmarks: () => call<BenchmarksResponse>("/api/benchmarks"),
+  devices: () => call<DevicesResponse>("/api/devices"),
+  suite: () => call<SuiteListing>("/api/suite"),
+  suiteCase: (id: string) => call<SuiteCaseDetail>(`/api/suite/case?id=${encodeURIComponent(id)}`),
   compile: (request: CompileRequest) => call<CompileResult>("/api/compile", request),
   record: (run: { label: string; notes: string; model: string }) => call<Run>("/api/runs", run),
 };

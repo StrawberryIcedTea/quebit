@@ -9,7 +9,7 @@ QueBit takes a quantum circuit and rewrites it so it can run on a real chip. On 
 
 A **model** is one complete way of doing that job. These pages describe every model tried so far, in the order they were built, including the ideas that were measured and dropped.
 
-If the words SWAP, placement or layer are new, read [the basics](concepts.md) first.
+If the words SWAP, placement or layer are new, read [the basics](concepts.md) first. To see how the models do on circuits they were not tuned on, read [the held-out suite](held-out.md). To see what gate counts and depth mean on a real chip, read [estimating accuracy](accuracy.md).
 
 ## The models
 
@@ -24,13 +24,14 @@ All figures are totals over the 66 benchmark circuits. The circuits go in with 1
 | [Round-trip placement](models/roundtrip.md) | `roundtrip` | 59,324 | 5.6× | 17,379 | 12.2 s |
 | [SWAP merging](models/swapmerge.md) | `swapmerge` | 46,558 | 4.4× | 14,653 | 11.8 s |
 | [Commuting gates](models/commute.md) | `commute` | 38,000 | 3.6× | 12,025 | 11.8 s |
-| [Best of 8 tries](models/tries.md) | `tries` | 35,282 | 3.3× | 10,688 | 44.5 s |
-| [Mixed starts](models/mixed.md) | `mixed` | 34,033 | 3.2× | 10,828 | 118.7 s |
-| [Depth-aware tries](models/shallow.md) | `shallow` | 34,553 | 3.3× | 9,551 | 120.7 s |
+| [Best of 8 tries](models/tries.md) | `tries` | 35,282 | 3.3× | 10,688 | 42.9 s |
+| [Mixed starts](models/mixed.md) | `mixed` | 34,033 | 3.2× | 10,828 | 84.4 s |
+| [Depth-aware tries](models/shallow.md) | `shallow` | 34,553 | 3.3× | 9,551 | 88.3 s |
+| [Fitted starts](models/fitted.md) | `fitted` | 33,882 | 3.2× | 10,765 | 91.6 s |
 | TKET 2.18.5 | | 68,723 | 6.5× | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | | 35,632 | 3.4× | 9,645 | 5.9 s |
 
-The mixed starts model is the current best on gate count. It produces 73% fewer two-qubit gates than the naive router, half as many as TKET and 4% fewer than Qiskit. Qiskit is still much faster and its circuits are shallower; the [model page](models/mixed.md#the-cost-and-how-fair-the-comparison-is) says how far that comparison can be trusted.
+The fitted starts model is the current best on gate count. It produces 73% fewer two-qubit gates than the naive router, half as many as TKET and 5% fewer than Qiskit. Qiskit is still much faster and its circuits are shallower; the [model page](models/mixed.md#the-cost-and-how-fair-the-comparison-is) says how far that comparison can be trusted.
 
 The [depth-aware model](models/shallow.md) gives up 1.5% of that gate count for 12% less depth, which puts it ahead of Qiskit on both gates and depth.
 
@@ -62,6 +63,7 @@ Not every idea became a model. These pages record what was measured and why it w
 - **The suite.** 66 circuits: six families, at 8, 16, 32 and 64 qubits, on line, grid and heavy-hex chips. The code is in [bench.py](../src/quebit/bench.py).
 - **Two-qubit gates.** The count after the full pipeline, with every SWAP written out as three CX gates. This is the main score.
 - **Two-qubit depth.** How many steps the circuit takes if gates on separate qubits run at the same time. Lower means the qubits spend less time waiting and losing their state.
-- **Compile time.** Total for all 66 circuits on this machine. Each circuit is compiled three times and the fastest is kept.
-- **Checks.** Every compiled circuit is checked to be legal for its chip: each two-qubit gate sits on two connected qubits. The five newest models were also simulated on every circuit of up to 16 qubits. The recorded runs themselves do not yet check that the compiled circuit computes the same thing as the original, because that needs the simulator, which is not finished.
+- **Compile time.** Total for all 66 circuits on this machine. Each circuit is compiled three times and the fastest is kept. Times depend on what else the machine is doing, so the four newest models were all timed again on a quiet machine to make them comparable.
+- **Checks.** Every compiled circuit is checked to be legal for its chip: each two-qubit gate sits on two connected qubits. Circuits on chips of up to 16 qubits are also simulated, before and after compiling, from a random starting state, to check that the compiled circuit still computes the same thing. That covers 30 of the 66 cases. Larger ones are too big to simulate and are only checked to be legal. The runs recorded before the simulator was finished show these checks as not done; the models from SWAP merging onwards were checked separately at the time, as their pages describe.
+- **Circuits nothing was tuned on.** The [held-out suite](held-out.md) is 121 more circuits, used only to check that a gain here is real.
 - **The reference tools.** Qiskit and TKET were run on this machine on the same 66 circuits. Qiskit used optimisation level 3 and the best of 5 seeds. TKET used `FullPeepholeOptimise`, `CXMappingPass` with `GraphPlacement`, `SynthesiseTket` and `RemoveRedundancies`.

@@ -6,16 +6,22 @@ Writes benchmarks/baselines.json. These are real measurements on this machine,
 on exactly the circuits and chips in bench.suite(), so they are directly
 comparable with our own runs. Re-run after changing the suite or upgrading
 Qiskit / TKET.
+
+The same tools on the held-out circuits (see bench.held_out), saved to
+benchmarks/held_out.json next to our own models' results:
+
+    uv run --group baselines quebit-baselines --held-out
 """
 
 import argparse
 import json
 import time
 from datetime import datetime, timezone
+from multiprocessing import Pool
 from pathlib import Path
 from statistics import mean
 
-from quebit.bench import DEFAULT_DATA_DIR, SUITE_VERSION, Case, suite, totals
+from quebit.bench import DEFAULT_DATA_DIR, SUITE_VERSION, Case, held_out, held_out_totals, load_held_out, save_held_out, suite, totals
 
 QISKIT_SEEDS = range(5)
 
@@ -145,6 +151,28 @@ def measure() -> dict:
     }
 
 
+def _held_out_case(job: tuple[int, int]) -> tuple[str, dict]:
+    index, tool = job
+    case = held_out()[index]
+    result = TOOLS[tool][1](case)
+    return case.id, {"two_qubit_out": result["two_qubit_out"], "depth_out": result["depth_out"]}
+
+
+def measure_held_out() -> dict:
+    """Both tools on the held-out circuits, keyed by tool. Cases run side by side, so no times are kept."""
+    out = {}
+    for number, (info, _) in enumerate(TOOLS):
+        tool = info()
+        print(f"{tool['name']} {tool['version']} on {len(held_out())} held-out circuits")
+        with Pool() as pool:
+            cases = dict(pool.map(_held_out_case, [(i, number) for i in range(len(held_out()))], chunksize=1))
+        tool["measured_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        tool["totals"] = held_out_totals(cases)
+        tool["cases"] = cases
+        out[tool["key"]] = tool
+    return out
+
+
 def load(data_dir: Path = DEFAULT_DATA_DIR) -> dict | None:
     path = data_dir / "baselines.json"
     return json.loads(path.read_text()) if path.exists() else None
@@ -153,7 +181,16 @@ def load(data_dir: Path = DEFAULT_DATA_DIR) -> dict | None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Measure Qiskit and TKET on the benchmark suite.")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    parser.add_argument("--held-out", action="store_true", help="measure the held-out circuits instead of the suite")
     args = parser.parse_args()
+    if args.held_out:
+        data = load_held_out(args.data_dir)
+        data["tools"] = measure_held_out()
+        save_held_out(data, args.data_dir)
+        for tool in data["tools"].values():
+            print(f"  {tool['name']}: {tool['totals']['all']['two_qubit_out']} two-qubit gates, depth {tool['totals']['all']['depth_out']}")
+        print(f"saved to {args.data_dir / 'held_out.json'}")
+        return
     result = measure()
     args.data_dir.mkdir(parents=True, exist_ok=True)
     (args.data_dir / "baselines.json").write_text(json.dumps(result, indent=1) + "\n")

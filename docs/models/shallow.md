@@ -5,7 +5,7 @@ order: 10
 
 # Depth-aware tries
 
-**Key:** `shallow` · **Result:** 34,553 two-qubit gates, depth 9,551, 120.7 s
+**Key:** `shallow` · **Result:** 34,553 two-qubit gates, depth 9,551, 88.3 s
 
 Every model so far counts gates and treats depth as a tie-breaker. This one trades a few gates for clearly shallower circuits. It is not a replacement for [mixed starts](mixed.md), which still has the fewest gates. It is the one to use when the time a circuit takes matters as much as the number of gates in it.
 
@@ -58,7 +58,7 @@ So a try with ten more gates wins if it is more than twenty layers shallower.
 
 ## Results
 
-1.5% more two-qubit gates than mixed starts and 12% less depth, in the same compile time.
+1.5% more two-qubit gates than mixed starts and 12% less depth, in about the same compile time (88.3 s against 84.4 s).
 
 | Family | Mixed starts (gates / depth) | Depth-aware (gates / depth) | Qiskit (gates / depth) |
 |---|---:|---:|---:|

@@ -5,7 +5,7 @@ order: 9
 
 # Mixed starts
 
-**Key:** `mixed` · **Result:** 34,033 two-qubit gates, depth 10,828, 118.7 s
+**Key:** `mixed` · **Result:** 34,033 two-qubit gates, depth 10,828, 84.4 s
 
 The current best model on gate count, and the slowest of ours. The [best-of-8 model](tries.md) makes all of its tries from one kind of starting placement. This one tries several kinds, and gives small circuits more tries.
 
@@ -58,11 +58,11 @@ A try on an 8-qubit circuit takes a few milliseconds, so there is no reason to s
 | 11 to 20 | 4 | 31 | 71 |
 | 10 or fewer | 8 | 55 | 127 |
 
-Even with 55 tries, all twelve 8-qubit benchmark circuits compile in 1.2 seconds between them. The 64-qubit ones take 95 seconds.
+Even with 55 tries, all twelve 8-qubit benchmark circuits compile in 0.8 seconds between them. The 64-qubit ones take 66 seconds.
 
 ## Results
 
-3.5% fewer two-qubit gates than the best-of-8 model, better on 40 of the 66 circuits and worse on none. It takes 2.7 times as long.
+3.5% fewer two-qubit gates than the best-of-8 model, better on 40 of the 66 circuits and worse on none. It takes twice as long.
 
 | Family | Best of 8 tries | Mixed starts | Change | Qiskit |
 |---|---:|---:|---:|---:|
@@ -114,7 +114,7 @@ This is the step that fixed small circuits. The best-of-8 model used 7% more gat
 
 ## The cost, and how fair the comparison is
 
-- **Compile time has gone up a lot.** 118.7 s for the suite, against 44.5 s for the best-of-8 model and 11.8 s for a single try. Qiskit takes about 30 s for its five seeds. Most of our time goes on the eighteen 64-qubit circuits.
+- **Compile time has doubled again.** 84.4 s for the suite, against 42.9 s for the best-of-8 model and 11.8 s for a single try. Qiskit takes about 30 s for its five seeds. Most of our time goes on the eighteen 64-qubit circuits.
 - **Qiskit gets 5 tries and this model gets 13 to 55.** More seeds would improve Qiskit's figure too, and it was not given them.
 - **Depth did not improve.** 10,828 against 10,688 for the best-of-8 model, and 9,645 for Qiskit. The model picks on gate count alone, so a try with one gate fewer wins even if it is deeper.
 - **The suite was used for tuning.** The held-out table is the fairer test.
@@ -149,7 +149,7 @@ Two kinds were measured and left out: exchange without a search, and a search wi
 
 ## What came next
 
-The [depth-aware model](shallow.md) makes the same tries but takes depth into account, in the router and in choosing which try to keep.
+The [depth-aware model](shallow.md) makes the same tries but takes depth into account, in the router and in choosing which try to keep. The [fitted starts model](fitted.md) adds two tries that start from a layout built from the circuit.
 
 ## Checking it is right
 

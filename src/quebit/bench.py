@@ -7,6 +7,13 @@ Record a run from the terminal:
 Each run is appended to benchmarks/runs.json, tagged with the model it ran. The suite is fixed on purpose:
 numbers are only comparable between iterations if the circuits never change.
 If you do change the suite, bump SUITE_VERSION.
+
+A second set of circuits, the held-out suite, is never used for tuning. Run a
+model on it to see whether a gain on the main suite is real:
+
+    uv run quebit-bench --model mixed --held-out
+
+That keeps one result per model in benchmarks/held_out.json.
 """
 
 import argparse
@@ -17,6 +24,7 @@ import sys
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from multiprocessing import Pool
 from pathlib import Path
 
 from quebit import models
@@ -108,6 +116,22 @@ CHIPS = {
 }
 
 
+# The same chips as the interface describes them, so it can draw one.
+CHIP_SPECS = {
+    (8, "line"): {"shape": "line", "n": 8},
+    (8, "grid"): {"shape": "grid", "rows": 2, "cols": 4},
+    (16, "line"): {"shape": "line", "n": 16},
+    (16, "grid"): {"shape": "grid", "rows": 4, "cols": 4},
+    (16, "heavyhex"): {"shape": "heavyhex", "rows": 2, "cols": 7},
+    (32, "line"): {"shape": "line", "n": 32},
+    (32, "grid"): {"shape": "grid", "rows": 4, "cols": 8},
+    (32, "heavyhex"): {"shape": "heavyhex", "rows": 3, "cols": 9},
+    (64, "line"): {"shape": "line", "n": 64},
+    (64, "grid"): {"shape": "grid", "rows": 8, "cols": 8},
+    (64, "heavyhex"): {"shape": "heavyhex", "rows": 5, "cols": 11},
+}
+
+
 @dataclass
 class Case:
     id: str
@@ -125,6 +149,161 @@ def suite() -> list[Case]:
         for family, (label, build) in FAMILIES.items()
         for (n, shape), make_chip in CHIPS.items()
     ]
+
+
+# --- the held-out suite -----------------------------------------------------
+# The models' settings were chosen by looking at the suite above, so a model
+# can look better on it than it really is. These circuits are never used for
+# choosing anything. They answer one question: does a gain carry over?
+#
+#   scrambled    the 66 suite circuits with their qubit numbers shuffled. The
+#                suite numbers qubits so that neighbours mostly interact,
+#                which suits the default layout; shuffling removes that help.
+#   new random   random circuits from seeds the suite does not use.
+
+HELD_OUT_VERSION = 1
+HELD_OUT_SEEDS = range(1, 6)
+
+
+def scrambled(case: Case) -> Case:
+    """The same circuit with its qubit numbers shuffled. Always the same shuffle for the same case."""
+    labels = list(range(case.qubits))
+    random.Random(f"scrambled/{case.id}").shuffle(labels)
+    circuit = [Gate(gate.name, tuple(labels[q] for q in gate.qubits)) for gate in case.circuit]
+    return Case(f"{case.id}-scrambled", case.family, case.family_label, case.qubits, case.chip_name, circuit, case.chip)
+
+
+def held_out() -> list[Case]:
+    new_random = [
+        Case(f"random-{n}-{shape}-seed{seed}", "random-new", "Random, new seeds", n, shape, random_circuit(n, seed=seed), make_chip())
+        for (n, shape), make_chip in CHIPS.items()
+        for seed in HELD_OUT_SEEDS
+    ]
+    return [scrambled(case) for case in suite()] + new_random
+
+
+def held_out_part(case_id: str) -> str:
+    return "scrambled" if case_id.endswith("-scrambled") else "new_random"
+
+
+def held_out_totals(cases: dict[str, dict]) -> dict:
+    """Totals for each part and for everything: {"scrambled": {...}, "new_random": {...}, "all": {...}}."""
+    out = {}
+    for part in ("scrambled", "new_random", "all"):
+        mine = [c for case_id, c in cases.items() if part in ("all", held_out_part(case_id))]
+        out[part] = {"two_qubit_out": sum(c["two_qubit_out"] for c in mine), "depth_out": sum(c["depth_out"] for c in mine)}
+    return out
+
+
+def _held_out_case(job: tuple[int, str]) -> tuple[str, dict]:
+    index, model = job
+    case = held_out()[index]
+    compiled = models.get(model).compile(case.circuit, case.chip)
+    return case.id, {
+        "two_qubit_out": two_qubit_count(compiled.circuit),
+        "depth_out": depth(compiled.circuit, two_qubit_only=True),
+        "legal": legal(compiled.circuit, case.chip),
+        "verified": equivalent(case.circuit, compiled, case.chip),
+    }
+
+
+def run_held_out(model: str, only: list[int] | None = None) -> dict:
+    """One model on the held-out circuits. Cases run side by side, so no compile times are taken.
+
+    `only` picks cases by their position in `held_out()`, for a quick partial run.
+    """
+    chosen = models.get(model)
+    with Pool() as pool:
+        cases = dict(pool.map(_held_out_case, [(i, model) for i in (range(len(held_out())) if only is None else only)], chunksize=1))
+    return {
+        "model": chosen.key,
+        "model_name": chosen.name,
+        "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "code_hash": chosen.code_hash(),
+        "git": git_state(),
+        "all_legal": all(c["legal"] for c in cases.values()),
+        "verified": _summarise_verification(list(cases.values())),
+        "totals": held_out_totals(cases),
+        "cases": cases,
+    }
+
+
+def load_held_out(data_dir: Path = DEFAULT_DATA_DIR) -> dict:
+    """{"version", "two_qubit_in", "models": {key: latest result}, "tools": {key: result}}."""
+    path = data_dir / "held_out.json"
+    data = json.loads(path.read_text()) if path.exists() else {}
+    if data.get("version") != HELD_OUT_VERSION:  # results for a different set of circuits cannot be mixed in
+        data = {"version": HELD_OUT_VERSION, "models": {}, "tools": {}}
+    cases = held_out()
+    data["two_qubit_in"] = {
+        part: sum(two_qubit_count(c.circuit) for c in cases if part in ("all", held_out_part(c.id))) for part in ("scrambled", "new_random", "all")
+    }
+    return data
+
+
+def save_held_out(data: dict, data_dir: Path = DEFAULT_DATA_DIR) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / "held_out.json").write_text(json.dumps(data, indent=1) + "\n")
+
+
+def record_held_out(model: str, data_dir: Path = DEFAULT_DATA_DIR, only: list[int] | None = None) -> dict:
+    """Run a model on the held-out circuits and keep it as that model's result, replacing any earlier one."""
+    result = run_held_out(model, only)
+    data = load_held_out(data_dir)
+    data["models"][result["model"]] = result
+    save_held_out(data, data_dir)
+    return result
+
+
+# --- describing the suites, for the interface --------------------------------
+
+
+def _case_summary(case: Case, part: str) -> dict:
+    return {
+        "id": case.id,
+        "part": part,  # "suite", "scrambled" or "new_random"
+        "family": case.family,
+        "family_label": case.family_label,
+        "qubits": case.qubits,
+        "chip": case.chip_name,
+        "chip_qubits": case.chip.num_qubits,
+        "gates": len(case.circuit),
+        "two_qubit_in": two_qubit_count(case.circuit),
+        "depth_in": depth(case.circuit, two_qubit_only=True),
+    }
+
+
+def describe_suites() -> dict:
+    """Every circuit of both suites, without its gates: what the Suite page lists."""
+    families = [{"key": key, "label": label, "description": " ".join((build.__doc__ or "").split())} for key, (label, build) in FAMILIES.items()]
+    cases = [_case_summary(case, "suite") for case in suite()] + [_case_summary(case, held_out_part(case.id)) for case in held_out()]
+    return {"suite_version": SUITE_VERSION, "held_out_version": HELD_OUT_VERSION, "families": families, "cases": cases}
+
+
+def describe_case(case_id: str) -> dict:
+    """One circuit in full: its gates, its chip, and which pairs of qubits it makes interact."""
+    for case, part in [(c, "suite") for c in suite()] + [(c, held_out_part(c.id)) for c in held_out()]:
+        if case.id == case_id:
+            break
+    else:
+        raise ValueError(f"no benchmark circuit is called '{case_id}'")
+    chip = dict(CHIP_SPECS[case.qubits, case.chip_name], n=case.chip.num_qubits, connections=[list(pair) for pair in case.chip.connections])
+    if case.chip.positions:
+        chip["positions"] = case.chip.positions
+    # How often each pair interacts, and how far apart they start if qubit i sits on physical qubit i.
+    distance, counts = case.chip.distances(), {}
+    for gate in case.circuit:
+        if len(gate.qubits) == 2:
+            pair = tuple(sorted(gate.qubits))
+            counts[pair] = counts.get(pair, 0) + 1
+    pairs = [{"a": a, "b": b, "gates": n, "distance": distance[a][b]} for (a, b), n in sorted(counts.items())]
+    return {
+        **_case_summary(case, part),
+        "chip_spec": chip,
+        "gate_list": [{"name": gate.name, "qubits": list(gate.qubits)} for gate in case.circuit],
+        "text": "\n".join(str(gate) for gate in case.circuit),
+        "pairs": pairs,
+    }
 
 
 # --- running ----------------------------------------------------------------
@@ -237,12 +416,25 @@ def record(label: str, notes: str = "", data_dir: Path = DEFAULT_DATA_DIR, model
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the benchmark suite and record the result.")
     parser.add_argument("--model", default=models.DEFAULT_MODEL, help=f"which model to run: {', '.join(models.MODELS)}")
-    parser.add_argument("--label", required=True, help='short name for this iteration, e.g. "v1: look-ahead"')
+    parser.add_argument("--label", help='short name for this iteration, e.g. "v1: look-ahead"')
+    parser.add_argument("--held-out", action="store_true", help="run the held-out circuits instead of the suite (no label needed)")
     parser.add_argument("--notes", default="", help="what changed in the compiler")
+    parser.add_argument("--cases", action="store_true", help="print a JSON list of every circuit in both suites")
+    parser.add_argument("--case", help="print one circuit in full as JSON, by its id")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--dry-run", action="store_true", help="run but do not save")
     parser.add_argument("--json", action="store_true", help="print the full run as JSON")
     args = parser.parse_args()
+
+    if args.cases:
+        json.dump(describe_suites(), sys.stdout)
+        return
+    if args.case:
+        try:
+            json.dump(describe_case(args.case), sys.stdout)
+        except ValueError as error:
+            json.dump({"error": str(error)}, sys.stdout)
+        return
 
     try:
         models.get(args.model)
@@ -251,6 +443,20 @@ def main() -> None:
             json.dump({"error": str(error)}, sys.stdout)
             return
         parser.error(str(error))
+    if args.held_out:
+        result = run_held_out(args.model) if args.dry_run else record_held_out(args.model, args.data_dir)
+        if args.json:
+            json.dump(result, sys.stdout)
+            return
+        print(f"{result['model_name']} on the held-out circuits  (code {result['code_hash']})")
+        for part, name in (("scrambled", "scrambled suite"), ("new_random", "new random"), ("all", "all")):
+            print(f"  {name + ':':<17}{result['totals'][part]['two_qubit_out']:>8} two-qubit gates, depth {result['totals'][part]['depth_out']}")
+        print(f"  all legal:       {result['all_legal']}")
+        if not args.dry_run:
+            print(f"  saved to {args.data_dir / 'held_out.json'}")
+        return
+    if not args.label:
+        parser.error("--label is required (unless --held-out is given)")
     if args.dry_run:
         run = run_suite(args.label, args.notes, args.model)
     else:

@@ -97,11 +97,7 @@ def compile_request(request: dict) -> dict:
     # Which tab shows the router's own output, so its SWAPs can be highlighted there.
     routed_stage = next((i for i, stage in enumerate(compiled.stages) if stage.circuit is compiled.routed.circuit), None)
     verified = equivalent(circuit, compiled, chip)
-    if verified is None:
-        too_big = chip.num_qubits > MAX_SIMULATED_QUBITS
-        why = f"chip has more than {MAX_SIMULATED_QUBITS} qubits" if too_big else "sim.apply_gate is not written yet"
-    else:
-        why = ""
+    why = f"chip has more than {MAX_SIMULATED_QUBITS} qubits" if verified is None else ""
     return {
         "model": {"key": model.key, "name": model.name},
         "chip": chip_json,
