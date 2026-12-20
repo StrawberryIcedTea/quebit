@@ -7,7 +7,7 @@ order: 7
 
 **Key:** `commute` · **Result:** 38,000 two-qubit gates, depth 12,025, 11.8 s
 
-The current best model. Every earlier router keeps two gates in their written order whenever they share a qubit. Often that order does not matter, and this model uses the freedom.
+Every earlier router keeps two gates in their written order whenever they share a qubit. Often that order does not matter, and this model uses the freedom.
 
 It is the [SWAP merging model](swapmerge.md) with one change to the final routing pass.
 
@@ -123,6 +123,10 @@ Reordering gates is only safe if the commuting rule is right, so the rule itself
 - Every pair of gates the rule calls commuting, on up to three qubits, was checked against the exact matrices: both orders give the same matrix.
 - The router with commuting switched on was compared against the exact matrix of the original on 600 random small circuits, with no differences.
 - The model's output was simulated for every benchmark and held-out circuit of up to 16 qubits, 130 in all, and each gave the same result as its input.
+
+## What came next
+
+The [best-of-8-tries model](tries.md) runs this model several times with ties broken at random and keeps the best result.
 
 ## Code
 

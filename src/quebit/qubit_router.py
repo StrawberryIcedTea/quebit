@@ -33,9 +33,16 @@ at a time. `focus` keeps the router on the nearest: the ready gates are taken
 closest first, and a gate counts as blocked now only if neither of its qubits
 already has `focus` gates. The other ready gates are treated like later gates.
 
+Several SWAPs often have exactly the same score. By default the first one
+wins, so the router always gives the same answer. Pass `rng` to pick among
+them at random instead: each seed then gives a different, equally reasonable
+routing, and a caller can try several and keep the best.
+
 The lowest score wins. Everything else (run what can run, one SWAP at a time,
 fall back to the naive walk if stuck) is the same as the chunk router.
 """
+
+import random
 
 from quebit.circuit import Circuit, Gate
 from quebit.compiler import Chip, Routed, _swap_occupants
@@ -86,6 +93,7 @@ def route_per_qubit(
     merge_bonus: float = 0.0,
     commute: bool = False,
     focus: int | None = None,
+    rng: random.Random | None = None,
 ) -> Routed:
     start = list(placement) if placement is not None else list(range(chip.num_qubits))
     where = list(start)  # where[program_qubit] = physical qubit, right now
@@ -248,7 +256,8 @@ def route_per_qubit(
             }
             - {previous_swap}  # never undo the SWAP just made
         )
-        best = min(candidates, key=lambda edge: (score(edge), edge))
+        # Equal scores: the lowest-numbered connection wins, or a random one if `rng` is given.
+        best = min(candidates, key=lambda edge: (score(edge), rng.random() if rng else 0, edge))
         moved = [f"q{occupant[p]}" for p in best]
         swap(*best, f"{circuit[blocked[0]]}, weighing the next gates of {moved[0]} and {moved[1]}")
         previous_swap = best

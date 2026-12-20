@@ -22,6 +22,7 @@ List the models from a terminal:
 import hashlib
 import inspect
 import json
+import random
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -333,6 +334,66 @@ def commute(circuit: Circuit, chip: Chip) -> Compiled:
             merged,
             f"{paired} of {swaps} SWAPs were merged with the gate next to them: the pair is written as two CX "
             "instead of four. The other SWAPs are written out as three CX each.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# How many attempts the best-of-tries model makes. A placement search is four routing passes and
+# a final pass is one, so this is 2 x (4 + 4) = 16 passes. experiments/tries_split.py measured
+# every split up to 4 searches x 8 final passes; this one gave the most for its compile time.
+TRIES = {"searches": 2, "finals": 4}
+
+
+@model(
+    "tries",
+    "Best of 8 tries",
+    "The commuting gates model run 8 times, keeping the result with the fewest two-qubit gates. The first try "
+    "is that model unchanged. In the others, when several SWAPs score the same, one is picked at random instead "
+    "of always taking the first. Two placement searches, four final routing passes from each. The seeds are fixed, "
+    "so the answer never changes.",
+)
+def tries(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    exchanged = improve_by_exchange(pair_weights(tidy), chip, list(range(chip.num_qubits)))
+    best = None
+    for search in range(TRIES["searches"]):
+        # The first search and its first final pass break ties the fixed way, which makes try
+        # number one exactly the commuting gates model. The result can then never be worse than it.
+        rng = random.Random(search) if search else None
+
+        def router(gates: Circuit, on: Chip, placement: list[int]):
+            return route_per_qubit(gates, on, placement, **PER_QUBIT, rng=rng)
+
+        start = round_trips(router, tidy, chip, exchanged, trips=2)
+        for attempt in range(TRIES["finals"]):
+            ties = random.Random(1000 * search + attempt) if search or attempt else None
+            routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS, **COMMUTE, rng=ties)
+            merged = merge_swaps(routed.circuit)
+            final = cancel(merged)
+            # Fewest two-qubit gates wins; on a tie the shallower circuit, then the earlier try.
+            score = (two_qubit_count(final), depth(final, two_qubit_only=True))
+            if best is None or score < best[0]:
+                best = (score, routed, merged, final)
+    (gates, _), routed, merged, final = best
+    total = TRIES["searches"] * TRIES["finals"]
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            f"The best of {total} tries, which ended with {gates} two-qubit gates. All but the first chose at random "
+            "between SWAPs that scored the same. SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            "A SWAP beside a gate on the same two qubits is written together with it as two CX instead of four. "
+            "The other SWAPs are written out as three CX each.",
             physical=True,
         ),
         Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
