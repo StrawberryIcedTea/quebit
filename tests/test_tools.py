@@ -479,3 +479,41 @@ def test_worker_traces_the_commuting_model():
     out = compile_request({"text": "cz 0, 3\ncz 0, 1\ncz 0, 2\ncz 1, 3", "chip": {"shape": "line", "n": 4}, "model": "commute"})
     assert out["summary"]["legal"]
     assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
+
+
+def test_random_ties_give_different_routings_and_the_same_one_for_the_same_seed():
+    import random
+
+    from quebit.bench import CHIPS, random_circuit
+    from quebit.qubit_router import route_per_qubit
+
+    chip, circuit = CHIPS[16, "grid"](), random_circuit(16, seed=3)
+
+    def routed(seed):
+        return route_per_qubit(circuit, chip, gates_per_qubit=1, later_weight=0.25, rng=random.Random(seed)).circuit
+
+    assert routed(1) == routed(1)
+    assert len({str(routed(seed)) for seed in range(6)}) > 1
+
+
+def test_best_of_tries_model_repeats_itself_and_is_exactly_right_on_small_circuits():
+    import numpy as np
+
+    from quebit import models
+    from quebit.bench import all_pairs, random_circuit
+    from quebit.circuit import two_qubit_count
+    from quebit.compiler import Chip
+
+    for chip in (Chip.line(5), Chip.grid(2, 3), Chip.star(5)):
+        n = chip.num_qubits
+        for circuit in [random_circuit(n, 40, seed) for seed in range(3)] + [all_pairs(n)]:
+            compiled = models.get("tries").compile(circuit, chip)
+            assert compiled.circuit == models.get("tries").compile(circuit, chip).circuit  # fixed seeds
+            assert all(len(g.qubits) == 1 or chip.connected(*g.qubits) for g in compiled.circuit)
+            assert np.allclose(_unitary(_on_program_wires(compiled, n), n), _unitary(circuit, n))
+
+
+def test_worker_traces_the_best_of_tries_model():
+    out = compile_request({"text": "cz 0, 3\ncz 0, 1\ncz 0, 2\ncz 1, 3", "chip": {"shape": "line", "n": 4}, "model": "tries"})
+    assert out["summary"]["legal"]
+    assert out["trace"]["steps"][-1]["placement"] == out["summary"]["placement"]
