@@ -147,6 +147,10 @@ The default layout is terrible for QAOA and good for Bernstein-Vazirani. Taking 
 
 Two kinds were measured and left out: exchange without a search, and a search without exchange. Exchange alone saved only about 20 more gates once the others were in. The search without exchange beats the usual search on Bernstein-Vazirani and fan-out, as the default layout does, but it was not measured in combination with the others, so it may still be worth adding.
 
+## What came next
+
+The [depth-aware model](shallow.md) makes the same tries but takes depth into account, in the router and in choosing which try to keep.
+
 ## Checking it is right
 
 - All 130 benchmark and held-out circuits of up to 16 qubits were simulated, and each output gave the same result as its input.

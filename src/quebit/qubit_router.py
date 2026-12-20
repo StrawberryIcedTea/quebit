@@ -38,6 +38,21 @@ wins, so the router always gives the same answer. Pass `rng` to pick among
 them at random instead: each seed then gives a different, equally reasonable
 routing, and a caller can try several and keep the best.
 
+`depth_weight` makes the router care about time as well as distance. It keeps
+a clock per physical qubit: the layer in which that qubit's last two-qubit
+gate finishes. A SWAP can only start once both its qubits are free, so a SWAP
+on two qubits that have been idle starts sooner and runs alongside the others.
+Each layer a SWAP would start later than the earliest candidate adds
+`depth_weight` to its score, up to `depth_cap` layers (None for no limit).
+With a weight of 0 the router only counts SWAPs.
+
+`bridge` (experimental) lets the router run a gate whose qubits are two
+connections apart without moving anything: a CX through the qubit in between
+costs four CX, the same as a SWAP plus the gate, but everyone stays where they
+are. It is used when the best SWAP scores worse than -1 + `bridge`, that is,
+when bringing the two qubits together would pull them away from their next
+gates. See experiments/bridge.py for what it is worth.
+
 The lowest score wins. Everything else (run what can run, one SWAP at a time,
 fall back to the naive walk if stuck) is the same as the chunk router.
 """
@@ -94,6 +109,9 @@ def route_per_qubit(
     commute: bool = False,
     focus: int | None = None,
     rng: random.Random | None = None,
+    depth_weight: float = 0.0,
+    depth_cap: int | None = 3,
+    bridge: float | None = None,
 ) -> Routed:
     start = list(placement) if placement is not None else list(range(chip.num_qubits))
     where = list(start)  # where[program_qubit] = physical qubit, right now
@@ -137,14 +155,16 @@ def route_per_qubit(
     # Per physical qubit, the last two-qubit gate or SWAP on it: (its place in `out`, is it a SWAP).
     # A SWAP on a and b can merge when both saw the same gate last and that gate is not a SWAP.
     last_two: dict[int, tuple[int, bool]] = {}
+    busy_until = [0] * chip.num_qubits  # per physical qubit: the layer its last two-qubit gate finishes in
 
     def run(i: int) -> None:
         out.append(Gate(circuit[i].name, tuple(where[q] for q in circuit[i].qubits)))
         inserted.append(False)
         serves.append(str(circuit[i]))
         if len(circuit[i].qubits) == 2:
-            for q in circuit[i].qubits:
-                last_two[where[q]] = (len(out) - 1, False)
+            a, b = (where[q] for q in circuit[i].qubits)
+            last_two[a] = last_two[b] = (len(out) - 1, False)
+            busy_until[a] = busy_until[b] = max(busy_until[a], busy_until[b]) + 1
         done[i] = True
         ready.discard(i)
         for q in circuit[i].qubits:
@@ -158,6 +178,9 @@ def route_per_qubit(
         out.append(Gate("swap", (a, b)))
         inserted.append(True)
         serves.append(why)
+        # Three layers for a SWAP on its own, one extra if it merges with the gate before it.
+        merges = a in last_two and last_two[a] == last_two.get(b) and not last_two[a][1]
+        busy_until[a] = busy_until[b] = max(busy_until[a], busy_until[b]) + (1 if merges else 3)
         last_two[a] = last_two[b] = (len(out) - 1, True)
         _swap_occupants(where, a, b)
 
@@ -257,7 +280,43 @@ def route_per_qubit(
             - {previous_swap}  # never undo the SWAP just made
         )
         # Equal scores: the lowest-numbered connection wins, or a random one if `rng` is given.
-        best = min(candidates, key=lambda edge: (score(edge), rng.random() if rng else 0, edge))
+        if depth_weight:
+            starts = {edge: max(busy_until[edge[0]], busy_until[edge[1]]) for edge in candidates}
+            earliest = min(starts.values())
+            late = (lambda edge: starts[edge] - earliest) if depth_cap is None else (lambda edge: min(starts[edge] - earliest, depth_cap))
+            timed = lambda edge: score(edge) + depth_weight * late(edge)  # noqa: E731
+        else:
+            timed = score
+        best = min(candidates, key=lambda edge: (timed(edge), rng.random() if rng else 0, edge))
+        if bridge is not None and score(best) > -1 + bridge:
+            two_apart = [i for i in blocked if circuit[i].name in ("cx", "cz") and distance[where[circuit[i].qubits[0]]][where[circuit[i].qubits[1]]] == 2]
+            if two_apart:
+                i = two_apart[0]
+                a, c = (where[q] for q in circuit[i].qubits)
+                middle = next(p for p in chip.neighbours[a] if c in chip.neighbours[p])
+                # cx a,c  =  cx a,m ; cx m,c ; cx a,m ; cx m,c.   cz is the same with an h on c either side.
+                steps = [Gate("cx", (a, middle)), Gate("cx", (middle, c)), Gate("cx", (a, middle)), Gate("cx", (middle, c))]
+                if circuit[i].name == "cz":
+                    steps = [Gate("h", (c,)), *steps, Gate("h", (c,))]
+                original = len(out)
+                for n, step in enumerate(steps):
+                    out.append(step)
+                    inserted.append(n > 0)  # the first stands for the original gate, the rest are extra
+                    serves.append(f"{circuit[i]}, bridged through physical qubit {middle}")
+                finish = max(busy_until[a], busy_until[middle], busy_until[c]) + 4
+                for p in (a, middle, c):
+                    busy_until[p] = finish
+                    last_two[p] = (original, True)  # nothing merges with a bridge
+                done[i] = True
+                ready.discard(i)
+                for q in circuit[i].qubits:
+                    left[q] -= 1
+                    if left[q] == 0 and current[q] + 1 < len(groups[q]):
+                        current[q] += 1
+                        left[q] = len(groups[q][current[q]])
+                        ready.update(j for j in groups[q][current[q]] if is_ready(j))
+                swaps_without_progress, previous_swap = 0, None
+                continue
         moved = [f"q{occupant[p]}" for p in best]
         swap(*best, f"{circuit[blocked[0]]}, weighing the next gates of {moved[0]} and {moved[1]}")
         previous_swap = best

@@ -52,6 +52,7 @@ Totals over the 66-case suite (6 circuit families, 8 to 64 qubits, line, grid an
 | Commuting gates | 38,000 | 12,025 | 11.8 s |
 | Best of 8 tries | 35,282 | 10,688 | 44.5 s |
 | **Mixed starts** | **34,033** | **10,828** | **118.7 s** |
+| Depth-aware tries | 34,553 | 9,551 | 120.7 s |
 | TKET 2.18.5 | 68,723 | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | 35,632 | 9,645 | 5.9 s |
 

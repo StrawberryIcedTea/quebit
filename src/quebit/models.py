@@ -406,16 +406,9 @@ def mixed_rounds(chip: Chip) -> int:
     return 1 if chip.num_qubits > 40 else 2 if chip.num_qubits > 20 else 4 if chip.num_qubits > 10 else 8
 
 
-@model(
-    "mixed",
-    "Mixed starts",
-    "Best of many tries, like the model before it, but the tries start from different kinds of placement: "
-    "the usual search, the plain default layout, a search from the mirrored layout, and a search that reorders "
-    "commuting gates. Small circuits get more tries, because each one is cheap. Contains every try of the "
-    "best-of-8 model, so it is never worse than it.",
-)
-def mixed(circuit: Circuit, chip: Chip) -> Compiled:
-    tidy = cancel(circuit)
+def mixed_plans(tidy: Circuit, chip: Chip) -> list[tuple[list[int], list[random.Random | None]]]:
+    """The tries of the mixed starts model: each a starting placement, and how the final
+    passes from it break ties (None = the fixed way, otherwise a seeded random choice)."""
     default = list(range(chip.num_qubits))
     exchanged = improve_by_exchange(pair_weights(tidy), chip, default)
     rounds = mixed_rounds(chip)
@@ -431,7 +424,6 @@ def mixed(circuit: Circuit, chip: Chip) -> Compiled:
     def seeds(name: str, count: int) -> list[random.Random]:
         return [random.Random(f"{name}/{i}") for i in range(count)]
 
-    # Each plan: a starting placement, and how the final passes from it break ties (None = the fixed way).
     plans: list[tuple[list[int], list[random.Random | None]]] = []
     # The eight tries of the best-of-8 model, seeded exactly as it seeds them.
     plans.append((search(exchanged), [None] + [random.Random(a) for a in range(1, TRIES["finals"])]))
@@ -445,6 +437,20 @@ def mixed(circuit: Circuit, chip: Chip) -> Compiled:
         plans.append((search(exchanged, random.Random(f"commuting search/{r}"), **COMMUTE), seeds(f"commuting/{r}", 2)))
         if r > 1:
             plans.append((search(exchanged, random.Random(r)), [random.Random(1000 * r + a) for a in range(TRIES["finals"])]))
+    return plans
+
+
+@model(
+    "mixed",
+    "Mixed starts",
+    "Best of many tries, like the model before it, but the tries start from different kinds of placement: "
+    "the usual search, the plain default layout, a search from the mirrored layout, and a search that reorders "
+    "commuting gates. Small circuits get more tries, because each one is cheap. Contains every try of the "
+    "best-of-8 model, so it is never worse than it.",
+)
+def mixed(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    plans = mixed_plans(tidy, chip)
 
     best, total = None, 0
     for start, finals in plans:
@@ -466,6 +472,58 @@ def mixed(circuit: Circuit, chip: Chip) -> Compiled:
             routed.circuit,
             f"The best of {total} tries from {len(plans)} starting placements, which ended with {gates} two-qubit gates. "
             "SWAPs are highlighted.",
+            physical=True,
+        ),
+        Stage(
+            "SWAPs merged",
+            merged,
+            "A SWAP beside a gate on the same two qubits is written together with it as two CX instead of four. "
+            "The other SWAPs are written out as three CX each.",
+            physical=True,
+        ),
+        Stage("Final", final, "One more cancellation pass. This is what would run on the chip.", physical=True),
+    ]
+    return Compiled(final, routed.placement, stages, routed)
+
+
+# The depth-aware model's final passes take turns between these router settings, and it keeps
+# the try with the lowest  gates + DEPTH_TRADE x depth.  experiments/depth_tries.py compared
+# the mixes and weights; this one matched Qiskit's depth for about 1.5% more gates than "mixed".
+DEPTH_WAYS = [{}, {"depth_weight": 0.01, "depth_cap": 12}, {"depth_weight": 0.01, "depth_cap": 30}]
+DEPTH_TRADE = 0.5
+
+
+@model(
+    "shallow",
+    "Depth-aware tries",
+    "The mixed starts model with depth taken into account. Two of every three tries use a router that prefers "
+    "SWAPs on qubits that have been idle, so SWAPs run side by side, and the try that is kept is the one with "
+    "the lowest gates plus half its depth. Same number of tries as mixed starts: a little more gates, clearly less depth.",
+)
+def shallow(circuit: Circuit, chip: Chip) -> Compiled:
+    tidy = cancel(circuit)
+    plans = mixed_plans(tidy, chip)
+    best, total = None, 0
+    for start, finals in plans:
+        for ties in finals:
+            way = DEPTH_WAYS[total % len(DEPTH_WAYS)]
+            total += 1
+            routed = route_per_qubit(tidy, chip, start, **PER_QUBIT, merge_bonus=MERGE_BONUS, **COMMUTE, rng=ties, **way)
+            merged = merge_swaps(routed.circuit)
+            final = cancel(merged)
+            gates, layers = two_qubit_count(final), depth(final, two_qubit_only=True)
+            score = (gates + DEPTH_TRADE * layers, gates)
+            if best is None or score < best[0]:
+                best = (score, routed, merged, final, gates, layers)
+    _, routed, merged, final, gates, layers = best
+    stages = [
+        Stage("Original", circuit, "The circuit as written."),
+        Stage("Cancelled", tidy, "Pairs of gates that undo each other have been removed."),
+        Stage(
+            "Placed and routed",
+            routed.circuit,
+            f"The best of {total} tries from {len(plans)} starting placements, judged on gates and depth together. "
+            f"It ended with {gates} two-qubit gates in {layers} layers. SWAPs are highlighted.",
             physical=True,
         ),
         Stage(

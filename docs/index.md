@@ -26,10 +26,13 @@ All figures are totals over the 66 benchmark circuits. The circuits go in with 1
 | [Commuting gates](models/commute.md) | `commute` | 38,000 | 3.6× | 12,025 | 11.8 s |
 | [Best of 8 tries](models/tries.md) | `tries` | 35,282 | 3.3× | 10,688 | 44.5 s |
 | [Mixed starts](models/mixed.md) | `mixed` | 34,033 | 3.2× | 10,828 | 118.7 s |
+| [Depth-aware tries](models/shallow.md) | `shallow` | 34,553 | 3.3× | 9,551 | 120.7 s |
 | TKET 2.18.5 | | 68,723 | 6.5× | 19,667 | 381.6 s |
 | Qiskit 2.6.3 | | 35,632 | 3.4× | 9,645 | 5.9 s |
 
 The mixed starts model is the current best on gate count. It produces 73% fewer two-qubit gates than the naive router, half as many as TKET and 4% fewer than Qiskit. Qiskit is still much faster and its circuits are shallower; the [model page](models/mixed.md#the-cost-and-how-fair-the-comparison-is) says how far that comparison can be trusted.
+
+The [depth-aware model](models/shallow.md) gives up 1.5% of that gate count for 12% less depth, which puts it ahead of Qiskit on both gates and depth.
 
 ## By circuit family
 
@@ -52,6 +55,7 @@ Not every idea became a model. These pages record what was measured and why it w
 
 - [Choosing a chunk size](experiments/chunk-size.md): 38 fixed sizes, sizes that change during a circuit, and a chunk built from the blocked qubits.
 - [Choosing a starting placement](experiments/placement.md): calculated placements, random starts, round trips, and averaging two placements.
+- [The bridge gate](experiments/bridge.md): running a gate through the qubit in between instead of moving anyone. Measured and not adopted.
 
 ## How the numbers are measured
 
@@ -59,5 +63,5 @@ Not every idea became a model. These pages record what was measured and why it w
 - **Two-qubit gates.** The count after the full pipeline, with every SWAP written out as three CX gates. This is the main score.
 - **Two-qubit depth.** How many steps the circuit takes if gates on separate qubits run at the same time. Lower means the qubits spend less time waiting and losing their state.
 - **Compile time.** Total for all 66 circuits on this machine. Each circuit is compiled three times and the fastest is kept.
-- **Checks.** Every compiled circuit is checked to be legal for its chip: each two-qubit gate sits on two connected qubits. The four newest models were also simulated on every circuit of up to 16 qubits. The recorded runs themselves do not yet check that the compiled circuit computes the same thing as the original, because that needs the simulator, which is not finished.
+- **Checks.** Every compiled circuit is checked to be legal for its chip: each two-qubit gate sits on two connected qubits. The five newest models were also simulated on every circuit of up to 16 qubits. The recorded runs themselves do not yet check that the compiled circuit computes the same thing as the original, because that needs the simulator, which is not finished.
 - **The reference tools.** Qiskit and TKET were run on this machine on the same 66 circuits. Qiskit used optimisation level 3 and the best of 5 seeds. TKET used `FullPeepholeOptimise`, `CXMappingPass` with `GraphPlacement`, `SynthesiseTket` and `RemoveRedundancies`.
